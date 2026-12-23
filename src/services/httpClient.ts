@@ -95,8 +95,8 @@ export async function request<T>(
   endpoint: string,
   options: RequestOptions = {}
 ): Promise<T> {
-  // 30s default tolerates a Render free-tier cold start of the backend on the first request.
-  const { timeoutMs = 30000, ...fetchOptions } = options;
+  // 75s default tolerates a Render free-tier cold start of the backend on the first request.
+  const { timeoutMs = 75000, ...fetchOptions } = options;
   const normalizedEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
   const url = `${API_BASE_URL}${normalizedEndpoint}`;
 
