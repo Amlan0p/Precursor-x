@@ -1,13 +1,5 @@
 version: "1"
 
-databases:
-  - name: precursor-x-data-base
-    databaseName: precursor_x
-    user: precursor_x_user
-    plan: free
-    region: oregon
-    postgresMajorVersion: "16"
-
 services:
   - type: web
     name: precursor-x-back-end
@@ -19,10 +11,10 @@ services:
     startCommand: alembic upgrade head && python -m app.db.seed && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/v1/health
     envVars:
+      # External PostgreSQL connection string (Neon, with ?sslmode=require).
+      # Use the DIRECT (non-pooled) URL if Alembic migrations hit PgBouncer issues.
       - key: DATABASE_URL
-        fromDatabase:
-          name: precursor-x-data-base
-          property: connectionString
+        sync: false
       - key: GROQ_API_KEY
         sync: false
       - key: GROQ_MODEL
