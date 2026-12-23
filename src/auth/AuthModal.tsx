@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShieldCheck, UserPlus, Lock, X, CheckCircle2, AlertTriangle, CloudOff } from 'lucide-react';
 import { useAuth } from './AuthProvider';
@@ -21,18 +21,37 @@ export const AuthModal: React.FC = () => {
     'idle' | 'validation_error' | 'invalid_credentials' | 'backend_unavailable' | 'session_error' | 'success'
   >('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const redirectTimerRef = useRef<number | null>(null);
 
-  if (!authModalMode) return null;
+  const clearRedirectTimer = () => {
+    if (redirectTimerRef.current !== null) {
+      window.clearTimeout(redirectTimerRef.current);
+      redirectTimerRef.current = null;
+    }
+  };
 
   const resetForm = () => {
+    clearRedirectTimer();
     setEmail('');
     setPassword('');
     setFullName('');
     setOrganization('');
     setConfirmPassword('');
+    setIsLoading(false);
     setErrorStatus('idle');
     setErrorMessage(null);
   };
+
+  // Ensure loading/error state never persists across close/reopen or mode switches
+  // (e.g. after signup -> logout -> login while AuthModal remains mounted).
+  useEffect(() => {
+    setIsLoading(false);
+    setErrorStatus('idle');
+    setErrorMessage(null);
+    return () => clearRedirectTimer();
+  }, [authModalMode]);
+
+  if (!authModalMode) return null;
 
   const handleClose = () => {
     resetForm();
@@ -54,8 +73,11 @@ export const AuthModal: React.FC = () => {
 
     try {
       await login(email.trim(), password);
+      setIsLoading(false);
       setErrorStatus('success');
-      setTimeout(() => {
+      clearRedirectTimer();
+      redirectTimerRef.current = window.setTimeout(() => {
+        redirectTimerRef.current = null;
         handleClose();
         navigate('/dashboard');
       }, 500);
@@ -131,8 +153,11 @@ export const AuthModal: React.FC = () => {
         password,
         confirm_password: confirmPassword,
       });
+      setIsLoading(false);
       setErrorStatus('success');
-      setTimeout(() => {
+      clearRedirectTimer();
+      redirectTimerRef.current = window.setTimeout(() => {
+        redirectTimerRef.current = null;
         handleClose();
         navigate('/dashboard');
       }, 600);
