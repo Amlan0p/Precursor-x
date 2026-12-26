@@ -67,13 +67,19 @@
 
 ### Safety DNA (`/safety-dna`)
 <img src="docs/screenshots/safety-dna.png" alt="PRECURSOR-X Safety DNA" width="100%" />
-<p align="center"><em>Recurring precursor patterns, stability index, mean recurrence interval, and barrier circumvention velocity.</em></p>
+<p align="center"><em>All 9 recurring precursor patterns with occurrences, affected sites, 30-day trends, mean recurrence intervals, and barrier circumvention velocity.</em></p>
 
 <br />
 
 ### Safety Memory (`/safety-memory`)
 <img src="docs/screenshots/safety-memory.png" alt="PRECURSOR-X Safety Memory" width="100%" />
 <p align="center"><em>Searchable institutional incident memory with similarity scoring, failed-barrier summaries, and one-click CAPA generation.</em></p>
+
+<br />
+
+### Knowledge Graph (`/knowledge-graph`)
+<img src="docs/screenshots/knowledge-graph-barriers.png" alt="PRECURSOR-X Knowledge Graph Barrier View" width="100%" />
+<p align="center"><em>Relational safety ontology (31 nodes, 36 causal vectors) mapping Threats &amp; Hubs → Critical Barriers → SIF Outcomes, with live failure probabilities and CAPA dispatch.</em></p>
 
 <br />
 
