@@ -506,7 +506,7 @@ export const DashboardPage: React.FC = () => {
           </div>
         ) : !topAction ? (
           <div className="bg-surface-container-low p-space-xl rounded-xl border border-surface-container-high/40 flex items-start gap-space-md">
-            <Icon name={isLoading ? 'progress_activity' : 'check_circle'} className="text-primary text-[28px] shrink-0" />
+            <Icon name={isLoading ? 'progress_activity' : 'check_circle'} className={`text-primary text-[28px] shrink-0 ${isLoading ? 'animate-spin' : ''}`} />
             <div className="min-w-0">
               <p className="font-headline-md text-headline-md text-on-surface font-semibold">
                 {isLoading ? 'Checking for priority risks…' : 'No priority actions right now'}

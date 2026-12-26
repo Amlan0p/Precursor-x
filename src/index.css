@@ -233,9 +233,6 @@ h1, h2, h3, h4 { letter-spacing: -0.015em; }
 
 button, a, input, select, textarea { transition-property: color, background-color, border-color, box-shadow; transition-duration: 180ms; }
 :focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
 
 /* ---------- Industrial backdrop ---------- */
 body { background: #0a0f19; }
@@ -339,11 +336,12 @@ button.bg-primary, button.bg-primary-container, button.bg-cyan-500 {
 
 /* Icons respond to the pointer; empty-state icons float */
 .app-icon { width: 1em; height: 1em; display: inline-block; flex-shrink: 0; vertical-align: middle; }
+.app-icon.animate-spin { transform-origin: center; }
 button .app-icon { transition: rotate .3s ease, scale .2s ease; }
 button:hover .app-icon { scale: 1.15; }
 header button[aria-label="System Settings"]:hover .app-icon { rotate: 90deg; }
 header button[aria-label="Notifications"]:hover .app-icon { rotate: -18deg; }
-main .app-icon[class*="text-[3"], main .app-icon[class*="text-[4"] { animation: float 3.5s ease-in-out infinite; }
+main .app-icon[class*="text-[3"]:not(.animate-spin), main .app-icon[class*="text-[4"]:not(.animate-spin) { animation: float 3.5s ease-in-out infinite; }
 
 /* Charts and graph */
 main svg path[fill="none"] { animation: draw 1.4s ease-out backwards; }
@@ -368,7 +366,7 @@ header .absolute.top-full, .fixed.inset-0 > div { animation: pop 0.22s ease-out 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after, body::after { animation: none !important; transition: none !important; }
+  *:not(.animate-spin), *::before, *::after, body::after { animation: none !important; transition: none !important; }
 }
 
 /* Keep small tiles from sitting against each other */
