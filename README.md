@@ -47,24 +47,51 @@
 
 ## Product Screenshots
 
-<table>
-  <tr>
-    <td width="50%">
-      <img src="docs/screenshots/operational-process.png" alt="PRECURSOR-X Operational Process" />
-      <p align="center"><strong>Closed-Loop Operational Process</strong> — Observe → Extract → Connect → Intelligence → Intervene</p>
-    </td>
-    <td width="50%">
-      <img src="docs/screenshots/enterprise-modules.png" alt="PRECURSOR-X Enterprise Modules" />
-      <p align="center"><strong>Enterprise Modules</strong> — Knowledge Graph, Risk Intelligence & CAPA Dispatch</p>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2">
-      <img src="docs/screenshots/human-governance.png" alt="PRECURSOR-X Human Oversight & Governance" />
-      <p align="center"><strong>Human Oversight & Governance</strong> — Specialist audit dock requiring human certification before committing to the safety ledger</p>
-    </td>
-  </tr>
-</table>
+### Executive Risk Command (`/dashboard`)
+<img src="docs/screenshots/dashboard.png" alt="PRECURSOR-X Executive Risk Command Dashboard" width="100%" />
+<p align="center"><em>Priority SIF risks ranked by probability, one-click CAPA dispatch, and live KPI telemetry across all 23 facilities.</em></p>
+
+<br />
+
+### AI Report Analyzer (`/report-analyzer`)
+<img src="docs/screenshots/report-analyzer.png" alt="PRECURSOR-X AI Report Analyzer" width="100%" />
+<p align="center"><em>Live Groq LLM extraction — 78% SIF risk score, annotated causal tokens, failed barriers (LOTO &amp; Gas Testing), and human-review escalation.</em></p>
+
+<br />
+
+### Risk Intelligence (`/risk-intelligence`)
+<img src="docs/screenshots/risk-intelligence.png" alt="PRECURSOR-X Risk Intelligence" width="100%" />
+<p align="center"><em>Global facility risk registry, highest-concentration alerts, multi-dimensional filters, and CSV heatmap exports.</em></p>
+
+<br />
+
+### Safety DNA (`/safety-dna`)
+<img src="docs/screenshots/safety-dna.png" alt="PRECURSOR-X Safety DNA" width="100%" />
+<p align="center"><em>Recurring precursor patterns, stability index, mean recurrence interval, and barrier circumvention velocity.</em></p>
+
+<br />
+
+### Safety Memory (`/safety-memory`)
+<img src="docs/screenshots/safety-memory.png" alt="PRECURSOR-X Safety Memory" width="100%" />
+<p align="center"><em>Searchable institutional incident memory with similarity scoring, failed-barrier summaries, and one-click CAPA generation.</em></p>
+
+<br />
+
+### What Changed? — Temporal Drift (`/what-changed`)
+<img src="docs/screenshots/what-changed.png" alt="PRECURSOR-X Temporal Drift Analysis" width="100%" />
+<p align="center"><em>Baseline vs. active window velocity divergence curve, barrier-integrity drop, and emergent failure modes.</em></p>
+
+<br />
+
+### Interventions & CAPA Register (`/interventions`)
+<img src="docs/screenshots/interventions.png" alt="PRECURSOR-X CAPA Interventions" width="100%" />
+<p align="center"><em>Track pending, active, critical, and completed Corrective &amp; Preventive Actions with approval workflows and CSV export.</em></p>
+
+<br />
+
+### Human Review Queue (`/human-review`)
+<img src="docs/screenshots/human-review.png" alt="PRECURSOR-X Human Review Queue" width="100%" />
+<p align="center"><em>Specialist triage queue for AI-flagged SIF reports with extracted causal evidence and certified audit-trail decisions.</em></p>
 
 ---
 
