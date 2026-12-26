@@ -493,88 +493,154 @@ export const SafetyDnaPage: React.FC = () => {
           <svg
             className="w-full h-full min-w-[920px] max-w-5xl"
             fill="none"
-            viewBox="0 0 960 300"
+            viewBox="0 0 980 320"
             xmlns="http://www.w3.org/2000/svg"
           >
-            {/* Splines — solid/thicker when detailed topology is enabled, dashed/thin otherwise */}
-            <path d="M 180 150 C 240 150, 250 80, 310 80" stroke="#38bdf8" strokeDasharray={showDetailedTopology ? undefined : '4 4'} strokeWidth={showDetailedTopology ? 3 : 2} className="opacity-70" />
-            <path d="M 180 150 C 240 150, 250 220, 310 220" stroke="#38bdf8" strokeDasharray={showDetailedTopology ? undefined : '4 4'} strokeWidth={showDetailedTopology ? 3 : 2} className="opacity-70" />
-            <path d="M 490 80 C 540 80, 560 150, 610 150" stroke="#3198dc" strokeWidth={showDetailedTopology ? 3 : 2} />
-            <path d="M 490 220 C 540 220, 560 150, 610 150" stroke="#3198dc" strokeWidth={showDetailedTopology ? 3 : 2} />
-            <path d="M 760 150 L 820 150" stroke="#ffb4ab" strokeWidth={showDetailedTopology ? 4 : 3} />
+            <defs>
+              <pattern id="dnaGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <circle cx="1.5" cy="1.5" r="1" fill="#243147" />
+              </pattern>
+              <filter id="dnaNodeShadow" x="-20%" y="-20%" width="140%" height="150%">
+                <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#000000" floodOpacity="0.5" />
+              </filter>
+              <filter id="dnaPulseGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <linearGradient id="dnaHazardLine" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stopColor="#38bdf8" />
+                <stop offset="100%" stopColor="#f87171" />
+              </linearGradient>
+              <marker id="dnaArrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+              </marker>
+              <marker id="dnaArrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
+              </marker>
+              <marker id="dnaArrowWhite" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#e2e8f0" />
+              </marker>
+            </defs>
+
+            {/* Subtle Dot Grid Background */}
+            <rect width="980" height="320" rx="8" fill="url(#dnaGrid)" opacity="0.6" />
+
+            {/* Column Stage Headers */}
+            <text x="108" y="24" textAnchor="middle" fill="#64748b" fontFamily="IBM Plex Mono" fontSize="9" fontWeight="600" letterSpacing="0.08em">01 · ROOT VECTOR</text>
+            <text x="392" y="24" textAnchor="middle" fill="#64748b" fontFamily="IBM Plex Mono" fontSize="9" fontWeight="600" letterSpacing="0.08em">02 · ESCALATION PATHWAY</text>
+            <text x="676" y="24" textAnchor="middle" fill="#64748b" fontFamily="IBM Plex Mono" fontSize="9" fontWeight="600" letterSpacing="0.08em">03 · DRIFT FACTOR</text>
+            <text x="890" y="24" textAnchor="middle" fill="#fca5a5" fontFamily="IBM Plex Mono" fontSize="9" fontWeight="600" letterSpacing="0.08em">04 · OUTCOME</text>
+
+            {/* Smooth Flow Edges with Directional Arrows */}
+            <path id="dnaPath1" d="M 186 168 C 248 168, 240 92, 294 92" stroke="#38bdf8" strokeDasharray={showDetailedTopology ? undefined : '5 4'} strokeWidth={showDetailedTopology ? 2.6 : 2} strokeOpacity="0.85" markerEnd="url(#dnaArrowBlue)" />
+            <path id="dnaPath2" d="M 186 168 C 248 168, 240 240, 294 240" stroke="#f87171" strokeDasharray={showDetailedTopology ? undefined : '5 4'} strokeWidth={showDetailedTopology ? 2.6 : 2} strokeOpacity="0.8" markerEnd="url(#dnaArrowRed)" />
+            <path id="dnaPath3" d="M 488 92 C 546 92, 540 168, 594 168" stroke="#38bdf8" strokeWidth={showDetailedTopology ? 2.6 : 2} strokeOpacity="0.85" markerEnd="url(#dnaArrowBlue)" />
+            <path id="dnaPath4" d="M 488 240 C 546 240, 540 168, 594 168" stroke="#e2e8f0" strokeWidth={showDetailedTopology ? 2.6 : 2} strokeOpacity="0.7" markerEnd="url(#dnaArrowWhite)" />
+            <path id="dnaPath5" d="M 756 168 L 814 168" stroke="url(#dnaHazardLine)" strokeWidth={showDetailedTopology ? 3.5 : 2.8} markerEnd="url(#dnaArrowRed)" />
+
+            {/* Subtle Traveling Signal Pulses */}
+            <circle r="3.5" fill="#38bdf8" filter="url(#dnaPulseGlow)">
+              <animateMotion dur="2.8s" repeatCount="indefinite" path="M 186 168 C 248 168, 240 92, 294 92" />
+            </circle>
+            <circle r="3.5" fill="#f87171" filter="url(#dnaPulseGlow)">
+              <animateMotion dur="3.1s" repeatCount="indefinite" path="M 186 168 C 248 168, 240 240, 294 240" />
+            </circle>
+            <circle r="3.5" fill="#f87171" filter="url(#dnaPulseGlow)">
+              <animateMotion dur="1.8s" repeatCount="indefinite" path="M 756 168 L 814 168" />
+            </circle>
 
             {/* Node 1: Root Hazard Class */}
-            <g className="cursor-pointer group" transform="translate(30, 110)">
-              <rect className="group-hover:fill-surface-container-high transition-colors" fill="#1c2028" height="80" rx="8" width="150" />
-              <rect fill="#38bdf8" height="80" rx="2" width="4" x="0" y="0" />
-              <text fill="#87929a" fontFamily="IBM Plex Mono" fontSize="10" fontWeight="600" x="14" y="24">
+            <g className="cursor-pointer group" transform="translate(26, 124)" filter="url(#dnaNodeShadow)">
+              <rect className="group-hover:fill-[#172740] transition-colors" fill="#0e192b" height="88" rx="12" stroke="#38bdf8" strokeOpacity="0.45" strokeWidth="1.2" width="160" />
+              <rect fill="#38bdf8" height="88" rx="3" width="4" x="0" y="0" />
+              <circle cx="144" cy="20" r="3.5" fill="#38bdf8" />
+              <text fill="#7dd3fc" fontFamily="IBM Plex Mono" fontSize="9.5" fontWeight="700" letterSpacing="0.05em" x="16" y="24">
                 HAZARD CLASS
               </text>
-              <text fill="#dfe2ee" fontFamily="Inter" fontSize="12" fontWeight="600" x="14" y="44">
+              <text fill="#f8fafc" fontFamily="Inter" fontSize="13" fontWeight="600" x="16" y="48">
                 {selectedPattern.triad?.hazardClass ? selectedPattern.triad.hazardClass.slice(0, 18) : 'Hazard Vector'}
               </text>
-              <text fill="#bdc8d1" fontFamily="Inter" fontSize="11" x="14" y="60">
+              <text fill="#94a3b8" fontFamily="Inter" fontSize="11" x="16" y="68">
                 Primary Root Vector
               </text>
+              <circle cx="160" cy="44" r="4.5" fill="#0e192b" stroke="#38bdf8" strokeWidth="2" />
             </g>
 
             {/* Node 2A: Trigger Node */}
-            <g className="cursor-pointer group" transform="translate(310, 40)">
-              <rect className="group-hover:fill-surface-container-high transition-colors" fill="#1c2028" height="80" rx="8" width="180" />
-              <rect fill="#38bdf8" height="80" rx="2" width="4" x="0" y="0" />
-              <text fill="#8ed5ff" fontFamily="IBM Plex Mono" fontSize="10" fontWeight="600" x="14" y="22">
+            <g className="cursor-pointer group" transform="translate(298, 48)" filter="url(#dnaNodeShadow)">
+              <rect className="group-hover:fill-[#172740] transition-colors" fill="#0e192b" height="88" rx="12" stroke="#38bdf8" strokeOpacity="0.5" strokeWidth="1.2" width="190" />
+              <rect fill="#38bdf8" height="88" rx="3" width="4" x="0" y="0" />
+              <circle cx="174" cy="20" r="3.5" fill="#38bdf8" />
+              <text fill="#7dd3fc" fontFamily="IBM Plex Mono" fontSize="9.5" fontWeight="700" letterSpacing="0.05em" x="16" y="24">
                 TRIGGER
               </text>
-              <text fill="#dfe2ee" fontFamily="Inter" fontSize="12" fontWeight="600" x="14" y="42">
+              <text fill="#f8fafc" fontFamily="Inter" fontSize="13" fontWeight="600" x="16" y="48">
                 {selectedPattern.triad?.trigger ? selectedPattern.triad.trigger.slice(0, 22) : 'Trigger Vector'}
               </text>
-              <text fill="#bdc8d1" fontFamily="Inter" fontSize="11" x="14" y="58">
+              <text fill="#94a3b8" fontFamily="Inter" fontSize="11" x="16" y="68">
                 Initiating Hazard
               </text>
+              <circle cx="0" cy="44" r="4.5" fill="#0e192b" stroke="#38bdf8" strokeWidth="2" />
+              <circle cx="190" cy="44" r="4.5" fill="#0e192b" stroke="#38bdf8" strokeWidth="2" />
             </g>
 
             {/* Node 2B: Procedural Breach */}
-            <g className="cursor-pointer group" transform="translate(310, 180)">
-              <rect className="group-hover:fill-surface-container-high transition-colors" fill="#1c2028" height="80" rx="8" width="180" />
-              <rect fill="#38bdf8" height="80" rx="2" width="4" x="0" y="0" />
-              <text fill="#ffdad6" fontFamily="IBM Plex Mono" fontSize="10" fontWeight="600" x="14" y="22">
+            <g className="cursor-pointer group" transform="translate(298, 196)" filter="url(#dnaNodeShadow)">
+              <rect className="group-hover:fill-[#26121b] transition-colors" fill="#170e16" height="88" rx="12" stroke="#f87171" strokeOpacity="0.5" strokeWidth="1.2" width="190" />
+              <rect fill="#f87171" height="88" rx="3" width="4" x="0" y="0" />
+              <circle cx="174" cy="20" r="3.5" fill="#f87171" />
+              <text fill="#fca5a5" fontFamily="IBM Plex Mono" fontSize="9.5" fontWeight="700" letterSpacing="0.05em" x="16" y="24">
                 PROCEDURAL BREACH
               </text>
-              <text fill="#dfe2ee" fontFamily="Inter" fontSize="12" fontWeight="600" x="14" y="42">
+              <text fill="#f8fafc" fontFamily="Inter" fontSize="13" fontWeight="600" x="16" y="48">
                 {selectedPattern.triad?.proceduralBreach ? selectedPattern.triad.proceduralBreach.slice(0, 22) : 'Breach Record'}
               </text>
-              <text fill="#bdc8d1" fontFamily="Inter" fontSize="11" x="14" y="58">
+              <text fill="#cbd5e1" fontFamily="Inter" fontSize="11" x="16" y="68">
                 Barrier Breakdown
               </text>
+              <circle cx="0" cy="44" r="4.5" fill="#170e16" stroke="#f87171" strokeWidth="2" />
+              <circle cx="190" cy="44" r="4.5" fill="#170e16" stroke="#e2e8f0" strokeWidth="2" />
             </g>
 
             {/* Node 3: Behavioral Variance */}
-            <g className="cursor-pointer group" transform="translate(610, 110)">
-              <rect className="group-hover:fill-surface-container-high transition-colors" fill="#1c2028" height="80" rx="8" width="150" />
-              <rect fill="#93ccff" height="80" rx="2" width="4" x="0" y="0" />
-              <text fill="#93ccff" fontFamily="IBM Plex Mono" fontSize="10" fontWeight="600" x="14" y="22">
-                BEHAVIORAL VARIANCE
+            <g className="cursor-pointer group" transform="translate(598, 124)" filter="url(#dnaNodeShadow)">
+              <rect className="group-hover:fill-[#1b283d] transition-colors" fill="#101a2a" height="88" rx="12" stroke="#e2e8f0" strokeOpacity="0.38" strokeWidth="1.2" width="158" />
+              <rect fill="#e2e8f0" height="88" rx="3" width="4" x="0" y="0" />
+              <circle cx="142" cy="20" r="3.5" fill="#e2e8f0" />
+              <text fill="#e2e8f0" fontFamily="IBM Plex Mono" fontSize="9.5" fontWeight="700" letterSpacing="0.04em" x="16" y="24">
+                BEHAVIORAL
               </text>
-              <text fill="#dfe2ee" fontFamily="Inter" fontSize="12" fontWeight="600" x="14" y="42">
-                {selectedPattern.triad?.behavioralVariance ? selectedPattern.triad.behavioralVariance.slice(0, 18) : 'Not Recorded'}
+              <text fill="#f8fafc" fontFamily="Inter" fontSize="11.5" fontWeight="600" x="16" y="48">
+                {selectedPattern.triad?.behavioralVariance
+                  ? (selectedPattern.triad.behavioralVariance.length > 19 ? `${selectedPattern.triad.behavioralVariance.slice(0, 18)}…` : selectedPattern.triad.behavioralVariance)
+                  : 'Not Recorded'}
               </text>
-              <text fill="#bdc8d1" fontFamily="Inter" fontSize="11" x="14" y="58">
+              <text fill="#94a3b8" fontFamily="Inter" fontSize="11" x="16" y="68">
                 Operational Drift
               </text>
+              <circle cx="0" cy="44" r="4.5" fill="#101a2a" stroke="#e2e8f0" strokeWidth="2" />
+              <circle cx="158" cy="44" r="4.5" fill="#101a2a" stroke="#f87171" strokeWidth="2" />
             </g>
 
             {/* Node 4: SIF Outcome */}
-            <g className="cursor-pointer group" transform="translate(820, 110)">
-              <rect className="group-hover:fill-error-container transition-colors" fill="#93000a" height="80" rx="8" width="120" />
-              <text fill="#ffdad6" fontFamily="IBM Plex Mono" fontSize="10" fontWeight="700" x="14" y="24">
+            <g className="cursor-pointer group" transform="translate(820, 124)" filter="url(#dnaNodeShadow)">
+              <rect className="group-hover:fill-[#63111c] transition-colors" fill="#420a14" height="88" rx="12" stroke="#f87171" strokeOpacity="0.85" strokeWidth="1.8" width="142" />
+              <circle cx="126" cy="20" r="4" fill="#f87171" className="animate-pulse" />
+              <text fill="#fecaca" fontFamily="IBM Plex Mono" fontSize="9.5" fontWeight="700" letterSpacing="0.05em" x="16" y="24">
                 SIF OUTCOME
               </text>
-              <text fill="#ffdad6" fontFamily="Inter" fontSize="13" fontWeight="700" x="14" y="44">
-                {selectedPattern.triad?.consequence ? selectedPattern.triad.consequence.slice(0, 14) : 'Potential SIF'}
+              <text fill="#ffffff" fontFamily="Inter" fontSize="11.5" fontWeight="700" x="16" y="48">
+                {selectedPattern.triad?.consequence
+                  ? (selectedPattern.triad.consequence.length > 16 ? `${selectedPattern.triad.consequence.slice(0, 15)}…` : selectedPattern.triad.consequence)
+                  : 'Potential SIF'}
               </text>
-              <text fill="#ffdad6" fontFamily="Inter" fontSize="11" x="14" y="60">
+              <text fill="#fecaca" fontFamily="Inter" fontSize="11" x="16" y="68">
                 Exposure Outcome
               </text>
+              <circle cx="0" cy="44" r="4.5" fill="#420a14" stroke="#f87171" strokeWidth="2" />
             </g>
           </svg>
         </div>

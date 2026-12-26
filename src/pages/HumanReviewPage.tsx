@@ -390,9 +390,9 @@ export const HumanReviewPage: React.FC = () => {
                     <span
                       className={`px-2 py-0.5 rounded font-label-code-sm text-label-code-sm font-semibold ${
                         item.status === 'PENDING_REVIEW'
-                          ? 'bg-amber-950/70 text-amber-300'
+                          ? 'bg-sky-950/70 text-sky-300 border border-sky-400/30'
                           : item.status === 'CERTIFIED'
-                          ? 'bg-emerald-950/70 text-emerald-300'
+                          ? 'bg-white/10 text-white border border-white/25'
                           : item.status === 'RECLASSIFIED'
                           ? 'bg-primary-container text-on-primary-container'
                           : 'bg-rose-950/70 text-rose-300'
@@ -548,10 +548,10 @@ export const HumanReviewPage: React.FC = () => {
                             tok.type === 'critical-precursor'
                               ? 'bg-error'
                               : tok.type === 'barrier-breach'
-                              ? 'bg-amber-400'
+                              ? 'bg-sky-400'
                               : tok.type === 'mitigating-action'
                               ? 'bg-primary'
-                              : 'bg-purple-400'
+                              : 'bg-slate-200'
                           }`}
                         ></span>
                         <span className="text-on-surface font-semibold">{tok.text}</span>

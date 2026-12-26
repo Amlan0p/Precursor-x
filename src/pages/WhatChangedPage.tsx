@@ -236,13 +236,13 @@ export const WhatChangedPage: React.FC = () => {
                 <span className="font-label-code-sm text-label-code-sm uppercase tracking-wider text-outline font-semibold">
                   Emergent Failure Modes
                 </span>
-                <span className="material-symbols-outlined text-amber-400 text-[20px]">new_releases</span>
+                <span className="material-symbols-outlined text-error text-[20px]">new_releases</span>
               </div>
               <div className="flex items-baseline gap-space-xs mt-space-md">
-                <span className="font-label-code-lg text-headline-xl text-amber-300 font-bold tracking-tight">
+                <span className="font-label-code-lg text-headline-xl text-error font-bold tracking-tight">
                   {data.emergentFailureModes}
                 </span>
-                <span className="font-label-code-sm text-label-code-sm text-amber-300 font-semibold">
+                <span className="font-label-code-sm text-label-code-sm text-error font-semibold">
                   Newly Emerged
                 </span>
               </div>
@@ -284,11 +284,11 @@ export const WhatChangedPage: React.FC = () => {
                 </h2>
               </div>
               <div className="flex items-center gap-space-md font-label-code-sm text-label-code-sm">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-0.5 bg-outline"></span> Baseline ({baselinePeriod.replace('_', ' ').toUpperCase()})
+                <span className="flex items-center gap-1.5 text-slate-200">
+                  <span className="w-3 h-0.5 bg-slate-200 rounded"></span> Baseline ({baselinePeriod.replace('_', ' ').toUpperCase()})
                 </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-1 bg-error"></span> Active ({activePeriod.replace('_', ' ').toUpperCase()} Surge)
+                <span className="flex items-center gap-1.5 text-rose-300">
+                  <span className="w-3 h-1 bg-rose-400 rounded"></span> Active ({activePeriod.replace('_', ' ').toUpperCase()} Surge)
                 </span>
               </div>
             </div>
@@ -311,49 +311,60 @@ export const WhatChangedPage: React.FC = () => {
                   renderTooltip={(pt) => (
                     <TooltipCard>
                       <TooltipLabel>{pt.timestamp ?? 'N/A'}</TooltipLabel>
-                      <TooltipRow label="Events" value={pt.events ?? 'N/A'} />
-                      <TooltipRow label="Precursor Obs." value={pt.precursorObservations ?? 'N/A'} />
+                      <TooltipRow label="Events" value={pt.events ?? 'N/A'} valueClassName="text-slate-100" />
+                      <TooltipRow label="Precursor Obs." value={pt.precursorObservations ?? 'N/A'} valueClassName="text-sky-300" />
                     </TooltipCard>
                   )}
                 >
-                <svg className="w-full h-44" preserveAspectRatio="none" viewBox="0 0 700 160">
-                  <line stroke="#31353e" strokeDasharray="3 3" strokeWidth="1" x1="0" x2="700" y1="40" y2="40" />
-                  <line stroke="#31353e" strokeDasharray="3 3" strokeWidth="1" x1="0" x2="700" y1="80" y2="80" />
-                  <line stroke="#31353e" strokeDasharray="3 3" strokeWidth="1" x1="0" x2="700" y1="120" y2="120" />
+                <svg className="w-full h-48 overflow-visible" preserveAspectRatio="none" viewBox="0 0 700 160">
+                  <defs>
+                    <filter id="surgeGlow" x="-10%" y="-30%" width="120%" height="160%">
+                      <feGaussianBlur stdDeviation="3" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+                  <line stroke="#243147" strokeDasharray="3 4" strokeWidth="1" x1="0" x2="700" y1="40" y2="40" />
+                  <line stroke="#243147" strokeDasharray="3 4" strokeWidth="1" x1="0" x2="700" y1="80" y2="80" />
+                  <line stroke="#243147" strokeDasharray="3 4" strokeWidth="1" x1="0" x2="700" y1="120" y2="120" />
 
-                  {/* Baseline Path */}
+                  {/* Baseline Path (White / Less Dangerous) */}
                   <path
                     d={data.divergenceCurve.baselinePath}
                     fill="none"
-                    stroke="#8e9099"
+                    stroke="#e2e8f0"
+                    strokeOpacity="0.65"
                     strokeDasharray="4 4"
                     strokeWidth="2"
                   />
 
-                  {/* Active Surge Path */}
+                  {/* Active Surge Path (Red / Danger) */}
                   <path
                     d={data.divergenceCurve.activePath}
                     fill="none"
-                    stroke="#ffb4ab"
+                    stroke="#f87171"
                     strokeLinecap="round"
                     strokeWidth="3.5"
+                    filter="url(#surgeGlow)"
                   />
 
                   {/* Acute Peak Point */}
                   <circle
                     cx={data.divergenceCurve.activePeakX}
                     cy={data.divergenceCurve.activePeakY}
-                    r="7"
-                    fill="#ffb4ab"
-                    className="animate-ping opacity-75"
+                    r="8"
+                    fill="#ef4444"
+                    className="animate-ping opacity-55"
                   />
                   <circle
                     cx={data.divergenceCurve.activePeakX}
                     cy={data.divergenceCurve.activePeakY}
                     r="4.5"
-                    fill="#93000a"
-                    stroke="#ffb4ab"
-                    strokeWidth="2"
+                    fill="#ffffff"
+                    stroke="#ef4444"
+                    strokeWidth="2.5"
                   />
                 </svg>
 

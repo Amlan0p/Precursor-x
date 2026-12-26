@@ -70,13 +70,14 @@ export function ChartHoverLayer<T extends HoverPoint>({
 }: ChartHoverLayerProps<T>) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [pinnedIndex, setPinnedIndex] = useState<number | null>(null);
 
-  const updateFromClientX = useCallback(
-    (clientX: number) => {
+  const nearestIndexFromClientX = useCallback(
+    (clientX: number): number | null => {
       const el = containerRef.current;
-      if (!el || points.length === 0) return;
+      if (!el || points.length === 0) return null;
       const rect = el.getBoundingClientRect();
-      if (rect.width === 0) return;
+      if (rect.width === 0) return null;
       const relX = ((clientX - rect.left) / rect.width) * viewBoxWidth;
       let nearest = 0;
       let minDist = Infinity;
@@ -87,81 +88,95 @@ export function ChartHoverLayer<T extends HoverPoint>({
           nearest = i;
         }
       });
-      setHoveredIndex(nearest);
+      return nearest;
     },
     [points, viewBoxWidth]
   );
 
-  const dismiss = useCallback(() => setHoveredIndex(null), []);
-  useDismissOnOutsideTap(containerRef, hoveredIndex != null, dismiss);
+  const activeIndex = hoveredIndex ?? pinnedIndex;
+  const dismiss = useCallback(() => {
+    setHoveredIndex(null);
+    setPinnedIndex(null);
+  }, []);
+  useDismissOnOutsideTap(containerRef, activeIndex != null, dismiss);
 
   if (disabled || points.length === 0) {
     return <div className={`relative ${className}`}>{children({ hoveredIndex: null })}</div>;
   }
 
-  const hovered = hoveredIndex != null ? points[hoveredIndex] : null;
+  const active = activeIndex != null ? points[activeIndex] : null;
 
   let tooltipStyle: React.CSSProperties = {};
   let translateX = '-50%';
-  if (hovered) {
-    const leftPct = (hovered.x / viewBoxWidth) * 100;
-    const topPct = (hovered.y / viewBoxHeight) * 100;
-    translateX = leftPct > 82 ? '-100%' : leftPct < 18 ? '0%' : '-50%';
+  let translateY = '-114%';
+  if (active) {
+    const leftPct = (active.x / viewBoxWidth) * 100;
+    const topPct = (active.y / viewBoxHeight) * 100;
+    translateX = leftPct > 80 ? '-100%' : leftPct < 20 ? '0%' : '-50%';
+    // Flip tooltip below point when near top edge so it never gets cut off
+    translateY = topPct < 28 ? '16%' : '-114%';
     tooltipStyle = {
       left: `${Math.min(Math.max(leftPct, 0), 100)}%`,
-      top: `${Math.max(topPct, 4)}%`,
+      top: `${Math.min(Math.max(topPct, 4), 94)}%`,
     };
   }
 
   return (
     <div
       ref={containerRef}
-      className={`relative touch-none ${className}`}
-      onMouseMove={(e) => updateFromClientX(e.clientX)}
+      className={`relative touch-none cursor-crosshair ${className}`}
+      onMouseMove={(e) => setHoveredIndex(nearestIndexFromClientX(e.clientX))}
       onMouseLeave={() => setHoveredIndex(null)}
+      onClick={(e) => {
+        const idx = nearestIndexFromClientX(e.clientX);
+        if (idx == null) return;
+        setPinnedIndex((prev) => (prev === idx ? null : idx));
+        setHoveredIndex(idx);
+      }}
       onTouchStart={(e) => {
         const t = e.touches[0];
-        if (t) updateFromClientX(t.clientX);
+        if (t) {
+          const idx = nearestIndexFromClientX(t.clientX);
+          setPinnedIndex(idx);
+          setHoveredIndex(idx);
+        }
       }}
       onTouchMove={(e) => {
         const t = e.touches[0];
-        if (t) updateFromClientX(t.clientX);
+        if (t) setHoveredIndex(nearestIndexFromClientX(t.clientX));
       }}
-      // Intentionally no onTouchEnd handler here: lifting the finger must not
-      // hide the tooltip. Dismissal on touch happens only via a tap outside
-      // this container (see useDismissOnOutsideTap above).
     >
-      {children({ hoveredIndex })}
-      {hovered && hoveredIndex != null && (
+      {children({ hoveredIndex: activeIndex })}
+      {active && activeIndex != null && (
         <div
-          className="absolute z-30 pointer-events-none"
+          className="absolute z-30 pointer-events-none transition-[left,top] duration-75 ease-out"
           style={{
             ...tooltipStyle,
-            transform: `translate(${translateX}, -112%)`,
+            transform: `translate(${translateX}, ${translateY})`,
           }}
         >
-          {renderTooltip(hovered, hoveredIndex)}
+          {renderTooltip(active, activeIndex)}
         </div>
       )}
     </div>
   );
 }
 
-/** Dark, telemetry-styled tooltip card shell used by all chart tooltips. */
+/** Dark, modern glass telemetry tooltip card shell used by all chart tooltips. */
 export const TooltipCard: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="min-w-[140px] max-w-[min(78vw,280px)] rounded-lg border border-cyan-500/30 bg-[#0a0e16]/95 backdrop-blur-md px-3 py-2 shadow-[0_4px_20px_rgba(0,0,0,0.55)] font-mono break-words [overflow-wrap:anywhere]">
+  <div className="min-w-[148px] max-w-[min(78vw,280px)] rounded-xl border border-sky-400/35 bg-[#0b1323]/95 backdrop-blur-md px-3.5 py-2.5 shadow-[0_8px_28px_rgba(0,0,0,0.6),0_0_0_1px_rgba(56,189,248,0.08)] font-mono tabular-nums break-words [overflow-wrap:anywhere]">
     {children}
   </div>
 );
 
 export const TooltipLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="text-[10px] uppercase tracking-wider text-slate-400 mb-1 break-words">{children}</div>
+  <div className="text-[10px] uppercase tracking-wider text-slate-300 font-semibold mb-1.5 pb-1 border-b border-sky-400/15 break-words">{children}</div>
 );
 
 export const TooltipRow: React.FC<{ label: string; value: React.ReactNode; valueClassName?: string }> = ({
   label,
   value,
-  valueClassName = 'text-cyan-300',
+  valueClassName = 'text-sky-300',
 }) => (
   <div className="flex items-start justify-between gap-3 text-[11px] leading-tight">
     <span className="text-slate-400 shrink-0">{label}</span>
@@ -173,11 +188,7 @@ export const TooltipRow: React.FC<{ label: string; value: React.ReactNode; value
  * Lighter-weight variant for charts where only a per-index x-position is
  * reliable (e.g. a curve rendered from a backend-precomputed SVG path
  * string, with a separate discrete series sharing the same x-axis domain).
- * Renders a vertical guide line at the nearest index instead of a dot,
- * since no trustworthy y-value exists for arbitrary points along the path.
- *
- * Same interaction model as ChartHoverLayer: touchend does not dismiss the
- * tooltip; only a tap outside the chart does.
+ * Supports hover, touch, and click-to-pin so clicking a region keeps its data visible.
  */
 interface ChartXGuideLayerProps<T> {
   series: T[];
@@ -198,59 +209,72 @@ export function ChartXGuideLayer<T>({
 }: ChartXGuideLayerProps<T>) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [pinnedIndex, setPinnedIndex] = useState<number | null>(null);
 
-  const updateFromClientX = useCallback(
-    (clientX: number) => {
+  const indexFromClientX = useCallback(
+    (clientX: number): number | null => {
       const el = containerRef.current;
-      if (!el || series.length === 0) return;
+      if (!el || series.length === 0) return null;
       const rect = el.getBoundingClientRect();
-      if (rect.width === 0) return;
+      if (rect.width === 0) return null;
       const frac = Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1);
-      const idx = Math.round(frac * (series.length - 1));
-      setHoveredIndex(idx);
+      return Math.round(frac * (series.length - 1));
     },
     [series]
   );
 
-  const dismiss = useCallback(() => setHoveredIndex(null), []);
-  useDismissOnOutsideTap(containerRef, hoveredIndex != null, dismiss);
+  const activeIndex = hoveredIndex ?? pinnedIndex;
+  const dismiss = useCallback(() => {
+    setHoveredIndex(null);
+    setPinnedIndex(null);
+  }, []);
+  useDismissOnOutsideTap(containerRef, activeIndex != null, dismiss);
 
   if (series.length === 0) {
     return <div className={`relative ${className}`}>{children}</div>;
   }
 
-  const guideX = hoveredIndex != null ? (hoveredIndex / Math.max(1, series.length - 1)) * 100 : null;
-  const translateX = guideX != null ? (guideX > 82 ? '-100%' : guideX < 18 ? '0%' : '-50%') : '-50%';
+  const guideX = activeIndex != null ? (activeIndex / Math.max(1, series.length - 1)) * 100 : null;
+  const translateX = guideX != null ? (guideX > 80 ? '-100%' : guideX < 20 ? '0%' : '-50%') : '-50%';
 
   return (
     <div
       ref={containerRef}
-      className={`relative touch-none ${className}`}
-      onMouseMove={(e) => updateFromClientX(e.clientX)}
+      className={`relative touch-none cursor-crosshair ${className}`}
+      onMouseMove={(e) => setHoveredIndex(indexFromClientX(e.clientX))}
       onMouseLeave={() => setHoveredIndex(null)}
+      onClick={(e) => {
+        const idx = indexFromClientX(e.clientX);
+        if (idx == null) return;
+        setPinnedIndex((prev) => (prev === idx ? null : idx));
+        setHoveredIndex(idx);
+      }}
       onTouchStart={(e) => {
         const t = e.touches[0];
-        if (t) updateFromClientX(t.clientX);
+        if (t) {
+          const idx = indexFromClientX(t.clientX);
+          setPinnedIndex(idx);
+          setHoveredIndex(idx);
+        }
       }}
       onTouchMove={(e) => {
         const t = e.touches[0];
-        if (t) updateFromClientX(t.clientX);
+        if (t) setHoveredIndex(indexFromClientX(t.clientX));
       }}
-      // No onTouchEnd dismissal — see ChartHoverLayer above for rationale.
     >
       {children}
       {guideX != null && (
         <div
-          className="absolute top-0 bottom-0 w-px bg-cyan-400/40 pointer-events-none z-20"
+          className="absolute top-0 bottom-0 w-px bg-gradient-to-b from-sky-400/10 via-sky-400/60 to-sky-400/10 pointer-events-none z-20"
           style={{ left: `${guideX}%` }}
         />
       )}
-      {guideX != null && hoveredIndex != null && (
+      {guideX != null && activeIndex != null && (
         <div
-          className="absolute z-30 pointer-events-none top-1"
+          className="absolute z-30 pointer-events-none top-1 transition-[left] duration-75 ease-out"
           style={{ left: `${guideX}%`, transform: `translate(${translateX}, 0)` }}
         >
-          {renderTooltip(series[hoveredIndex], hoveredIndex)}
+          {renderTooltip(series[activeIndex], activeIndex)}
         </div>
       )}
     </div>

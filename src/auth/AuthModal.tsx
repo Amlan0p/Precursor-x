@@ -229,8 +229,8 @@ export const AuthModal: React.FC = () => {
 
             {/* Notifications */}
             {errorStatus === 'success' && (
-              <div className="mb-4 p-3 rounded bg-emerald-950/60 border border-emerald-500/40 flex items-center gap-2 text-xs font-mono text-emerald-300">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <div className="mb-4 p-3 rounded bg-sky-950/60 border border-sky-400/40 flex items-center gap-2 text-xs font-mono text-white">
+                <CheckCircle2 className="w-4 h-4 text-sky-300 shrink-0" />
                 <span>Authentication verified. Redirecting to console...</span>
               </div>
             )}
@@ -241,8 +241,8 @@ export const AuthModal: React.FC = () => {
               </div>
             )}
             {errorStatus === 'validation_error' && (
-              <div className="mb-4 p-3 rounded bg-amber-950/60 border border-amber-500/40 flex items-start gap-2 text-xs font-mono text-amber-300">
-                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="mb-4 p-3 rounded bg-sky-950/60 border border-sky-500/40 flex items-start gap-2 text-xs font-mono text-sky-200">
+                <AlertTriangle className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                 <span>{errorMessage}</span>
               </div>
             )}
@@ -256,10 +256,10 @@ export const AuthModal: React.FC = () => {
               </div>
             )}
             {errorStatus === 'session_error' && (
-              <div className="mb-4 p-3 rounded bg-amber-950/60 border border-amber-500/60 flex items-start gap-2 text-xs font-mono text-amber-300">
-                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="mb-4 p-3 rounded bg-sky-950/60 border border-sky-500/60 flex items-start gap-2 text-xs font-mono text-sky-200">
+                <AlertTriangle className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-amber-300 font-bold">SESSION NOT ESTABLISHED</div>
+                  <div className="text-sky-300 font-bold">SESSION NOT ESTABLISHED</div>
                   <div className="text-slate-400 text-[11px] mt-0.5">{errorMessage}</div>
                 </div>
               </div>
@@ -343,14 +343,14 @@ export const AuthModal: React.FC = () => {
 
             {/* Notifications */}
             {errorStatus === 'success' && (
-              <div className="mb-4 p-3 rounded bg-emerald-950/60 border border-emerald-500/40 flex items-center gap-2 text-xs font-mono text-emerald-300">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <div className="mb-4 p-3 rounded bg-sky-950/60 border border-sky-400/40 flex items-center gap-2 text-xs font-mono text-white">
+                <CheckCircle2 className="w-4 h-4 text-sky-300 shrink-0" />
                 <span>Account created. Redirecting to the console...</span>
               </div>
             )}
             {errorStatus === 'validation_error' && (
-              <div className="mb-4 p-3 rounded bg-amber-950/60 border border-amber-500/40 flex items-start gap-2 text-xs font-mono text-amber-300">
-                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="mb-4 p-3 rounded bg-sky-950/60 border border-sky-500/40 flex items-start gap-2 text-xs font-mono text-sky-200">
+                <AlertTriangle className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                 <span>{errorMessage}</span>
               </div>
             )}
@@ -364,10 +364,10 @@ export const AuthModal: React.FC = () => {
               </div>
             )}
             {errorStatus === 'session_error' && (
-              <div className="mb-4 p-3 rounded bg-amber-950/60 border border-amber-500/60 flex items-start gap-2 text-xs font-mono text-amber-300">
-                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="mb-4 p-3 rounded bg-sky-950/60 border border-sky-500/60 flex items-start gap-2 text-xs font-mono text-sky-200">
+                <AlertTriangle className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-amber-300 font-bold">SESSION NOT ESTABLISHED</div>
+                  <div className="text-sky-300 font-bold">SESSION NOT ESTABLISHED</div>
                   <div className="text-slate-400 text-[11px] mt-0.5">{errorMessage}</div>
                 </div>
               </div>

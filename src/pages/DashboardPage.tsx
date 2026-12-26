@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { api, DashboardMetrics, FacilityItem } from '../services/api';
 import { SiteAsset, SafetyRule, DashboardPriorityAction } from '../types';
 import { ChartHoverLayer, TooltipCard, TooltipLabel, TooltipRow } from '../components/charts/ChartHoverLayer';
+import { buildMonotoneAreaPath, buildMonotoneCurvePath } from '../components/charts/chartCurves';
 import { Disclosure } from '../components/ui/Disclosure';
 import { PageHeader } from '../components/ui/PageHeader';
 import { SeverityBadge, SeverityTone, toneClasses, toneFromLabel } from '../components/ui/Severity';
@@ -191,8 +192,8 @@ export const DashboardPage: React.FC = () => {
       return { x: Math.round(x), y: Math.round(y), val, week: d.week };
     });
 
-    const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
-    const areaPath = pts.length > 0 ? `${linePath} L ${pts[pts.length - 1].x} 220 L ${pts[0].x} 220 Z` : '';
+    const linePath = buildMonotoneCurvePath(pts);
+    const areaPath = buildMonotoneAreaPath(pts, 220);
 
     let peak = pts[0];
     for (const p of pts) {
@@ -396,7 +397,13 @@ export const DashboardPage: React.FC = () => {
     const t = toneFromLabel(c);
     return t === 'good' ? 'neutral' : t; // a "Low" classification is not a verified control
   };
-  const barrierBarClass = (pct: number) => (pct < 80 ? 'bg-error' : pct < 90 ? 'bg-amber-300' : 'bg-primary-container');
+  const barrierBarClass = (pct: number) => (pct < 80 ? 'bg-error' : pct < 90 ? 'bg-sky-400' : 'bg-white');
+  const normalizeRuleBarColor = (cls?: string | null) => {
+    if (!cls) return 'bg-sky-400';
+    if (/amber|yellow|orange|gold/i.test(cls)) return 'bg-sky-400';
+    if (/emerald|green|teal/i.test(cls)) return 'bg-white';
+    return cls;
+  };
 
   const topTone: SeverityTone = topAction ? toneFromLabel(topAction.priority) === 'good' ? 'neutral' : toneFromLabel(topAction.priority) : 'neutral';
 
@@ -747,8 +754,13 @@ export const DashboardPage: React.FC = () => {
                           <TooltipCard>
                             <TooltipLabel>{p.week ?? 'N/A'}</TooltipLabel>
                             <TooltipRow
-                              label={chartView === 'freq' ? 'SIF Frequency' : 'Barrier Decay'}
+                              label={chartView === 'freq' ? 'SIF Frequency' : 'Barrier Integrity'}
                               value={p.val != null ? `${p.val}${chartView === 'freq' ? ' SIF' : '%'}` : 'N/A'}
+                              valueClassName={
+                                chartView === 'freq' && metrics?.executiveSifThreshold != null && p.val >= metrics.executiveSifThreshold
+                                  ? 'text-rose-300'
+                                  : 'text-sky-300'
+                              }
                             />
                           </TooltipCard>
                         )}
@@ -762,31 +774,36 @@ export const DashboardPage: React.FC = () => {
                             >
                               <defs>
                                 <linearGradient id="gradientSIF" x1="0" x2="0" y1="0" y2="1">
-                                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.35" />
+                                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.4" />
+                                  <stop offset="65%" stopColor="#38bdf8" stopOpacity="0.1" />
                                   <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
                                 </linearGradient>
-                                <linearGradient id="gradientBreach" x1="0" x2="0" y1="0" y2="1">
-                                  <stop offset="0%" stopColor="#ffb4ab" stopOpacity="0.4" />
-                                  <stop offset="100%" stopColor="#ffb4ab" stopOpacity="0" />
-                                </linearGradient>
+                                <filter id="dashLineGlow" x="-5%" y="-30%" width="110%" height="160%">
+                                  <feGaussianBlur stdDeviation="3" result="blur" />
+                                  <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                  </feMerge>
+                                </filter>
                               </defs>
 
                               {/* Grid Lines */}
-                              <line stroke="#31353e" strokeDasharray="4 4" strokeWidth="1" x1="0" x2="700" y1="40" y2="40" />
-                              <line stroke="#31353e" strokeDasharray="4 4" strokeWidth="1" x1="0" x2="700" y1="100" y2="100" />
-                              <line stroke="#31353e" strokeDasharray="4 4" strokeWidth="1" x1="0" x2="700" y1="160" y2="160" />
-                              <line stroke="#31353e" strokeWidth="1" x1="0" x2="700" y1="220" y2="220" />
+                              <line stroke="#243147" strokeDasharray="3 5" strokeWidth="1" x1="0" x2="700" y1="40" y2="40" />
+                              <line stroke="#243147" strokeDasharray="3 5" strokeWidth="1" x1="0" x2="700" y1="100" y2="100" />
+                              <line stroke="#243147" strokeDasharray="3 5" strokeWidth="1" x1="0" x2="700" y1="160" y2="160" />
+                              <line stroke="#334155" strokeWidth="1" x1="0" x2="700" y1="220" y2="220" />
 
                               {/* Critical Threshold Line - Drawn strictly if configured */}
                               {dynamicSvg.thresholdY != null && (
-                                <line stroke="#ffb4ab" strokeDasharray="6 6" strokeWidth="1.5" x1="0" x2="700" y1={dynamicSvg.thresholdY} y2={dynamicSvg.thresholdY} />
+                                <line stroke="#f87171" strokeOpacity="0.85" strokeDasharray="6 6" strokeWidth="1.5" x1="0" x2="700" y1={dynamicSvg.thresholdY} y2={dynamicSvg.thresholdY} />
                               )}
 
-                              {/* Hover Guide Line */}
+                              {/* Hover / Click Guide Line */}
                               {hoveredIndex != null && dynamicSvg.points[hoveredIndex] && (
                                 <line
-                                  stroke="#38bdf8"
-                                  strokeOpacity="0.35"
+                                  stroke="#7dd3fc"
+                                  strokeDasharray="3 3"
+                                  strokeOpacity="0.6"
                                   strokeWidth="1.5"
                                   x1={dynamicSvg.points[hoveredIndex].x}
                                   x2={dynamicSvg.points[hoveredIndex].x}
@@ -795,7 +812,7 @@ export const DashboardPage: React.FC = () => {
                                 />
                               )}
 
-                              {/* Dynamic Database-Driven Telemetry Curve & Area */}
+                              {/* Dynamic Smooth Telemetry Curve & Area */}
                               {dynamicSvg.areaPath && (
                                 <path
                                   d={dynamicSvg.areaPath}
@@ -809,39 +826,48 @@ export const DashboardPage: React.FC = () => {
                                   stroke="#38bdf8"
                                   strokeLinecap="round"
                                   strokeWidth="3"
+                                  filter="url(#dashLineGlow)"
                                 />
                               )}
 
-                              {/* Data Points */}
-                              {dynamicSvg.points.map((p, i) => (
-                                <circle
-                                  key={i}
-                                  cx={p.x}
-                                  cy={p.y}
-                                  r={hoveredIndex === i ? 6 : 4}
-                                  fill="#38bdf8"
-                                  stroke="#0a0e16"
-                                  strokeWidth={hoveredIndex === i ? 2 : 1.5}
-                                  className="transition-all duration-100"
-                                />
-                              ))}
+                              {/* Data Points — Red = above limit (danger), Blue = medium, White = low/safe */}
+                              {dynamicSvg.points.map((p, i) => {
+                                const limit = chartView === 'freq' ? metrics?.executiveSifThreshold : null;
+                                const isDanger = limit != null && p.val >= limit;
+                                const isLow = limit != null && p.val < limit * 0.65;
+                                const isActive = hoveredIndex === i;
+                                const fill = isDanger ? '#f87171' : isLow ? '#f8fafc' : '#38bdf8';
+                                return (
+                                  <circle
+                                    key={i}
+                                    cx={p.x}
+                                    cy={p.y}
+                                    r={isActive ? 6.5 : 4}
+                                    fill={fill}
+                                    stroke={isActive ? '#ffffff' : isDanger ? '#7f1d1d' : '#0a1220'}
+                                    strokeWidth={isActive ? 2.5 : 1.5}
+                                    className="transition-all duration-100"
+                                  />
+                                );
+                              })}
 
                               {/* Peak Marker */}
                               {dynamicSvg.peakPoint && (
                                 <>
-                                  <circle cx={dynamicSvg.peakPoint.x} cy={dynamicSvg.peakPoint.y} r="7" fill="#38bdf8" className="animate-ping opacity-60" />
-                                  <circle cx={dynamicSvg.peakPoint.x} cy={dynamicSvg.peakPoint.y} r="4" fill="#dfe2ee" stroke="#004965" strokeWidth="2" />
+                                  <circle cx={dynamicSvg.peakPoint.x} cy={dynamicSvg.peakPoint.y} r="8" fill={chartView === 'freq' && metrics?.executiveSifThreshold != null && dynamicSvg.peakPoint.val >= metrics.executiveSifThreshold ? '#f87171' : '#38bdf8'} className="animate-ping opacity-55" />
+                                  <circle cx={dynamicSvg.peakPoint.x} cy={dynamicSvg.peakPoint.y} r="4.5" fill="#ffffff" stroke={chartView === 'freq' && metrics?.executiveSifThreshold != null && dynamicSvg.peakPoint.val >= metrics.executiveSifThreshold ? '#ef4444' : '#0284c7'} strokeWidth="2" />
                                 </>
                               )}
                             </svg>
 
                             {/* Callout Annotation */}
                             {dynamicSvg.peakPoint && (
-                              <div className="absolute left-2 right-2 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:max-w-[92%] top-4 bg-surface-container-high px-space-md py-1.5 rounded shadow-md flex items-start gap-space-xs pointer-events-none">
-                                <span className="w-2 h-2 rounded-full bg-error animate-pulse shrink-0 mt-1"></span>
-                                <span className="font-label-code-sm text-label-code-sm text-on-surface font-semibold break-words">
-                                  Peak: {dynamicSvg.peakPoint.week} ({dynamicSvg.peakPoint.val} SIF)
+                              <div className="absolute left-2 right-2 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:max-w-[92%] top-2 bg-[#0d1729]/90 border border-sky-400/25 backdrop-blur-md px-space-md py-1 rounded-full shadow-lg flex items-center gap-space-xs pointer-events-none">
+                                <span className={`w-2 h-2 rounded-full animate-pulse shrink-0 ${chartView === 'freq' && metrics?.executiveSifThreshold != null && dynamicSvg.peakPoint.val >= metrics.executiveSifThreshold ? 'bg-rose-400' : 'bg-sky-400'}`}></span>
+                                <span className="font-label-code-sm text-label-code-sm text-white font-semibold break-words">
+                                  Peak: {dynamicSvg.peakPoint.week} ({dynamicSvg.peakPoint.val}{chartView === 'freq' ? ' SIF' : '%'})
                                 </span>
+                                <span className="text-[10px] text-slate-400 hidden md:inline">· Click any point to pin</span>
                               </div>
                             )}
                           </>
@@ -1055,8 +1081,8 @@ export const DashboardPage: React.FC = () => {
                     {rule.incidentsCount} incidents · <span className="text-on-surface font-semibold">{rule.percentage}%</span>
                   </span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
-                  <div className={`h-full ${rule.barColorClass} rounded-full transition-all duration-500`} style={{ width: `${rule.percentage}%` }} />
+                <div className="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+                  <div className={`h-full ${normalizeRuleBarColor(rule.barColorClass)} rounded-full transition-all duration-500`} style={{ width: `${rule.percentage}%` }} />
                 </div>
               </div>
             ))}

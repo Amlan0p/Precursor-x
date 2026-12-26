@@ -81,14 +81,14 @@ export const LandingPage: React.FC = () => {
       label: 'Risk Telemetry',
       sublabel: 'Temporal dynamics & barrier decay run chart',
       tag: '04',
-      icon: <Activity className="w-4 h-4 text-amber-400" />
+      icon: <Activity className="w-4 h-4 text-sky-400" />
     },
     {
       href: '#human-governance',
       label: 'Human Review',
       sublabel: 'Accredited specialist triage & sign-off',
       tag: '05',
-      icon: <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+      icon: <CheckCircle2 className="w-4 h-4 text-white" />
     }
   ];
 
@@ -125,11 +125,49 @@ export const LandingPage: React.FC = () => {
       {/* Interactive Dynamic Safety Intelligence Particle Field Canvas */}
       <ParticleCanvas />
 
+      {/* Progressive blur & vanish curtain beneath LandingPage top bar */}
+      <div
+        aria-hidden="true"
+        className={`fixed top-0 left-0 right-0 z-40 pointer-events-none transition-opacity duration-200 ${
+          isScrolled ? 'opacity-100' : 'opacity-0'
+        }`}
+        style={{ height: '126px' }}
+      >
+        <div
+          className="absolute inset-x-0 top-0"
+          style={{
+            height: '126px',
+            backdropFilter: 'blur(3px)',
+            WebkitBackdropFilter: 'blur(3px)',
+            maskImage: 'linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-x-0 top-0"
+          style={{
+            height: '104px',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+            maskImage: 'linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-x-0 top-0"
+          style={{
+            height: '120px',
+            background:
+              'linear-gradient(to bottom, #090d16 0%, #090d16 58%, rgba(9,13,22,0.78) 72%, rgba(9,13,22,0.34) 86%, rgba(9,13,22,0) 100%)',
+          }}
+        />
+      </div>
+
       {/* Fixed Technical Navigation Bar */}
       <header
         id="main-nav"
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-slate-800/80 ${
-          isScrolled ? 'bg-[#090d16]/95 shadow-lg backdrop-blur-md' : 'bg-[#090d16]/80 backdrop-blur-md'
+          isScrolled ? 'bg-[#090d16] shadow-lg' : 'bg-[#090d16]/85 backdrop-blur-md'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 xl:px-8 h-16 flex items-center justify-between gap-x-2 lg:gap-x-3 xl:gap-x-4">
@@ -152,7 +190,7 @@ export const LandingPage: React.FC = () => {
 
             {/* Telemetry status: only shown once there is ample room alongside the full nav, to stop it crowding "Human Review" / REQUEST ACCESS at lg/xl widths */}
             <div className="hidden 2xl:flex items-center space-x-2 pl-4 border-l border-slate-800 text-xs font-mono font-semibold tracking-wide text-slate-400 whitespace-nowrap shrink-0">
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]"></span>
+              <span className="inline-block w-2 h-2 rounded-full bg-sky-300 animate-pulse shadow-[0_0_8px_#7dd3fc]"></span>
               <span className="text-slate-300">SYSTEM ONLINE</span>
               <span className="text-slate-600">//</span>
               <span className="text-slate-400">US-EAST-1</span>
@@ -223,7 +261,7 @@ export const LandingPage: React.FC = () => {
               {/* Telemetry status badge */}
               <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-900/70 border border-slate-800 text-[11px] font-mono font-semibold tracking-wide text-slate-400">
                 <div className="flex items-center space-x-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
+                  <span className="w-2 h-2 rounded-full bg-sky-300 animate-pulse shadow-[0_0_8px_#7dd3fc]" />
                   <span className="text-slate-200 font-semibold">PRECURSOR-X OS</span>
                   <span className="text-cyan-400 text-[10px] px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/30">
                     v4.8
@@ -353,7 +391,7 @@ export const LandingPage: React.FC = () => {
                   <span>PRECURSOR ACTIVE</span>
                 </div>
                 <div className="flex items-center space-x-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span className="w-2 h-2 rounded-full bg-sky-300"></span>
                   <span>HUMAN REVIEW ON</span>
                 </div>
               </div>
@@ -369,7 +407,7 @@ export const LandingPage: React.FC = () => {
             <div className="rounded-xl border border-slate-800/90 bg-[#0f131c]/90 backdrop-blur-md p-5 shadow-2xl relative overflow-hidden">
               <div className="flex items-center justify-between pb-3 border-b border-slate-800/80 text-xs font-mono font-semibold tracking-wide">
                 <div className="flex items-center space-x-2 text-slate-300">
-                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                  <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
                   <span className="font-semibold text-white">LIVE SIF PRECURSOR GRAPH</span>
                 </div>
                 <span className="text-[10px] text-cyan-400 bg-cyan-950/70 border border-cyan-500/30 px-2 py-0.5 rounded">
@@ -377,220 +415,310 @@ export const LandingPage: React.FC = () => {
                 </span>
               </div>
 
-              {/* Abstract Connected Chain SVG — showcase-only, not wired to backend data. */}
-              {/* Desktop/tablet composition (unchanged layout, preserved as-is). */}
-              <div className="hidden sm:flex py-6 items-center justify-center relative w-full">
-                <svg viewBox="0 0 420 300" className="w-full h-auto" preserveAspectRatio="xMidYMid meet">
+              {/* Decorative Flow Graph SVG — showcase-only, not wired to backend data. */}
+              {/* Desktop/tablet composition */}
+              <div className="hidden sm:flex py-3 items-center justify-center relative w-full">
+                <svg viewBox="0 0 460 308" className="w-full h-auto" preserveAspectRatio="xMidYMid meet">
                   <defs>
-                    <linearGradient id="cyanLine" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.2" />
-                      <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.8" />
-                      <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.2" />
+                    <pattern id="heroDotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+                      <circle cx="1.2" cy="1.2" r="0.9" fill="#1e2d45" />
+                    </pattern>
+                    <radialGradient id="heroBlueGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.22" />
+                      <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
+                    </radialGradient>
+                    <radialGradient id="heroRedGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#f43f5e" stopOpacity="0.22" />
+                      <stop offset="100%" stopColor="#f43f5e" stopOpacity="0" />
+                    </radialGradient>
+                    <linearGradient id="heroLineBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#e2e8f0" stopOpacity="0.55" />
+                      <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.95" />
                     </linearGradient>
-                    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-                      <feGaussianBlur stdDeviation="4" result="blur" />
-                      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                    <linearGradient id="heroLineWhite" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.85" />
+                      <stop offset="100%" stopColor="#f8fafc" stopOpacity="0.9" />
+                    </linearGradient>
+                    <linearGradient id="heroMeterFill" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#38bdf8" />
+                      <stop offset="100%" stopColor="#f87171" />
+                    </linearGradient>
+                    <filter id="heroCardShadow" x="-15%" y="-15%" width="130%" height="145%">
+                      <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#020617" floodOpacity="0.65" />
                     </filter>
+                    <filter id="heroPulseGlow" x="-100%" y="-100%" width="300%" height="300%">
+                      <feGaussianBlur stdDeviation="2.8" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                    <marker id="heroArrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
+                    </marker>
+                    <marker id="heroArrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                    </marker>
+                    <marker id="heroArrowWhite" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f1f5f9" />
+                    </marker>
                   </defs>
 
-                  <line x1="80" y1="60" x2="210" y2="110" stroke="url(#cyanLine)" strokeWidth="2" />
-                  <line x1="210" y1="110" x2="330" y2="70" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4 2" />
-                  <line x1="210" y1="110" x2="210" y2="230" stroke="#38bdf8" strokeWidth="2" />
-                  <line x1="210" y1="110" x2="110" y2="200" stroke="#64748b" strokeWidth="1.5" />
+                  {/* Subtle dot grid & ambient glows */}
+                  <rect width="460" height="308" rx="12" fill="url(#heroDotGrid)" opacity="0.7" />
+                  <ellipse cx="232" cy="156" rx="115" ry="90" fill="url(#heroBlueGlow)" />
+                  <ellipse cx="386" cy="78" rx="85" ry="62" fill="url(#heroRedGlow)" />
 
-                  {/* Traveling Packet */}
-                  <circle r="4" fill="#38bdf8" filter="url(#glow)">
-                    <animateMotion path="M 80 60 L 210 110" dur="2.8s" repeatCount="indefinite" />
+                  {/* Stage headers */}
+                  <text x="72" y="24" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="600" letterSpacing="0.1em" fontFamily="IBM Plex Mono">
+                    SIGNALS
+                  </text>
+                  <text x="232" y="24" textAnchor="middle" fill="#7dd3fc" fontSize="8.5" fontWeight="600" letterSpacing="0.1em" fontFamily="IBM Plex Mono">
+                    DETECTION
+                  </text>
+                  <text x="386" y="24" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontWeight="600" letterSpacing="0.1em" fontFamily="IBM Plex Mono">
+                    RESPONSE
+                  </text>
+
+                  {/* Subtle vertical guide lines */}
+                  <line x1="148" y1="34" x2="148" y2="286" stroke="#1e293b" strokeWidth="1" strokeDasharray="3 5" opacity="0.6" />
+                  <line x1="312" y1="34" x2="312" y2="286" stroke="#1e293b" strokeWidth="1" strokeDasharray="3 5" opacity="0.6" />
+
+                  {/* Smooth curved Bézier flow connectors */}
+                  <path
+                    id="heroPathEvent"
+                    d="M 134 78 C 154 78, 144 142, 160 142"
+                    fill="none"
+                    stroke="url(#heroLineBlue)"
+                    strokeWidth="2"
+                    markerEnd="url(#heroArrowBlue)"
+                  />
+                  <path
+                    id="heroPathFacility"
+                    d="M 134 236 C 154 236, 144 170, 160 170"
+                    fill="none"
+                    stroke="#64748b"
+                    strokeOpacity="0.65"
+                    strokeWidth="1.6"
+                  />
+                  <path
+                    id="heroPathBarrier"
+                    d="M 304 142 C 318 142, 306 78, 322 78"
+                    fill="none"
+                    stroke="#f87171"
+                    strokeWidth="2.1"
+                    strokeDasharray="4 3"
+                    markerEnd="url(#heroArrowRed)"
+                  />
+                  <path
+                    id="heroPathIntervention"
+                    d="M 304 170 C 318 170, 306 236, 322 236"
+                    fill="none"
+                    stroke="url(#heroLineWhite)"
+                    strokeWidth="2"
+                    markerEnd="url(#heroArrowWhite)"
+                  />
+
+                  {/* Subtle ambient halo around focal connectors */}
+                  <path d="M 304 142 C 318 142, 306 78, 322 78" fill="none" stroke="#f87171" strokeOpacity="0.18" strokeWidth="6" />
+                  <path d="M 134 78 C 154 78, 144 142, 160 142" fill="none" stroke="#38bdf8" strokeOpacity="0.16" strokeWidth="5" />
+
+                  {/* Traveling signal pulses */}
+                  <circle r="3" fill="#38bdf8" filter="url(#heroPulseGlow)">
+                    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 134 78 C 154 78, 144 142, 160 142" />
                   </circle>
-                  <circle r="3" fill="#ef4444" filter="url(#glow)">
-                    <animateMotion path="M 210 110 L 330 70" dur="2.1s" repeatCount="indefinite" />
+                  <circle r="3" fill="#f87171" filter="url(#heroPulseGlow)">
+                    <animateMotion dur="2.0s" repeatCount="indefinite" path="M 304 142 C 318 142, 306 78, 322 78" />
+                  </circle>
+                  <circle r="2.8" fill="#f1f5f9" filter="url(#heroPulseGlow)">
+                    <animateMotion dur="2.9s" repeatCount="indefinite" path="M 304 170 C 318 170, 306 236, 322 236" />
                   </circle>
 
-                  {/* Node 1: Event */}
-                  <g transform="translate(80,60)">
-                    <circle r="18" fill="#0f172a" stroke="#38bdf8" strokeWidth="2" />
-                    <circle r="6" fill="#38bdf8" filter="url(#glow)" />
-                    <text y="-25" textAnchor="middle" fill="#94a3b8" fontSize="10" fontWeight="600" letterSpacing="0.05em" fontFamily="IBM Plex Mono">
+                  {/* Node 1: Event (Top-Left, White / Nominal) */}
+                  <g transform="translate(12, 46)" filter="url(#heroCardShadow)">
+                    <rect width="122" height="64" rx="11" fill="#0d1726" stroke="#cbd5e1" strokeOpacity="0.32" strokeWidth="1.2" />
+                    <rect x="0" y="9" width="3.5" height="46" rx="1.75" fill="#e2e8f0" />
+                    <text x="12" y="19" fill="#cbd5e1" fontSize="8" fontWeight="700" letterSpacing="0.06em" fontFamily="IBM Plex Mono">
                       EVENT
                     </text>
-                    <text y="30" textAnchor="middle" fill="#64748b" fontSize="9" fontWeight="600" fontFamily="IBM Plex Mono">
+                    <circle cx="109" cy="16" r="2.8" fill="#f8fafc" />
+                    <text x="12" y="36" fill="#f8fafc" fontSize="11.5" fontWeight="600" fontFamily="Inter">
                       #NM-0941
                     </text>
+                    <text x="12" y="51" fill="#94a3b8" fontSize="8.5" fontFamily="IBM Plex Mono">
+                      H2S Sensor Drift
+                    </text>
+                    <circle cx="122" cy="32" r="3.2" fill="#0d1726" stroke="#e2e8f0" strokeWidth="1.5" />
                   </g>
 
-                  {/* Node 2: Precursor (Center) */}
-                  <g transform="translate(210,110)">
-                    <circle r="26" fill="#1e1b4b" stroke="#f59e0b" strokeWidth="2" />
-                    <circle r="10" fill="#f59e0b" filter="url(#glow)" />
-                    <text
-                      y="-32"
-                      textAnchor="middle"
-                      fill="#fde68a"
-                      fontWeight="bold"
-                      fontSize="11"
-                      letterSpacing="0.04em"
-                      fontFamily="IBM Plex Mono"
-                    >
-                      PRECURSOR
-                    </text>
-                    <text y="42" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="600" fontFamily="IBM Plex Mono">
-                      PREC-219 [TK-402 H2S]
-                    </text>
-                  </g>
-
-                  {/* Node 3: Barrier */}
-                  <g transform="translate(330,70)">
-                    <circle r="18" fill="#450a0a" stroke="#ef4444" strokeWidth="2" />
-                    <circle r="6" fill="#ef4444" filter="url(#glow)" />
-                    <text y="-24" textAnchor="middle" fill="#fca5a5" fontSize="10" fontWeight="600" letterSpacing="0.05em" fontFamily="IBM Plex Mono">
-                      BARRIER
-                    </text>
-                    <text y="30" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="600" fontFamily="IBM Plex Mono">
-                      BARRIER-17 DECAY
-                    </text>
-                  </g>
-
-                  {/* Node 4: SIF Risk */}
-                  <g transform="translate(210,230)">
-                    <circle r="22" fill="#022c22" stroke="#10b981" strokeWidth="2" />
-                    <circle r="8" fill="#10b981" filter="url(#glow)" />
-                    <text y="36" textAnchor="middle" fill="#a7f3d0" fontSize="10" fontWeight="600" letterSpacing="0.05em" fontFamily="IBM Plex Mono">
-                      INTERVENTION
-                    </text>
-                    <text y="48" textAnchor="middle" fill="#6ee7b7" fontSize="9" fontWeight="600" fontFamily="IBM Plex Mono">
-                      HUMAN SIGN-OFF (SWA)
-                    </text>
-                  </g>
-
-                  {/* Node 5: Facility Context */}
-                  <g transform="translate(110,200)">
-                    <circle r="14" fill="#0f172a" stroke="#64748b" strokeWidth="1.5" />
-                    <circle r="4" fill="#64748b" />
-                    <text y="-20" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="600" letterSpacing="0.05em" fontFamily="IBM Plex Mono">
+                  {/* Node 2: Facility (Bottom-Left, Slate / Context) */}
+                  <g transform="translate(12, 204)" filter="url(#heroCardShadow)">
+                    <rect width="122" height="64" rx="11" fill="#0d1726" stroke="#94a3b8" strokeOpacity="0.28" strokeWidth="1.2" />
+                    <rect x="0" y="9" width="3.5" height="46" rx="1.75" fill="#94a3b8" />
+                    <text x="12" y="19" fill="#94a3b8" fontSize="8" fontWeight="700" letterSpacing="0.06em" fontFamily="IBM Plex Mono">
                       FACILITY
                     </text>
-                    <text y="26" textAnchor="middle" fill="#64748b" fontSize="8" fontWeight="600" fontFamily="IBM Plex Mono">
+                    <circle cx="109" cy="16" r="2.8" fill="#cbd5e1" />
+                    <text x="12" y="36" fill="#f8fafc" fontSize="11.5" fontWeight="600" fontFamily="Inter">
                       Permian TK-402
                     </text>
+                    <text x="12" y="51" fill="#94a3b8" fontSize="8.5" fontFamily="IBM Plex Mono">
+                      Turnaround · U2
+                    </text>
+                    <circle cx="122" cy="32" r="3.2" fill="#0d1726" stroke="#94a3b8" strokeWidth="1.5" />
                   </g>
 
-                  {/* Center SIF Potential Tag — sits in the open space below the Barrier
-                      connector and clear below the PRECURSOR node's own label (baseline
-                      ~y152), so it doesn't overlap the node, its text, or the edges. */}
-                  <rect x="238" y="163" width="100" height="20" rx="3" fill="#450a0a" stroke="#ef4444" strokeWidth="1" />
-                  <text
-                    x="288"
-                    y="177"
-                    textAnchor="middle"
-                    fill="#fca5a5"
-                    fontSize="9"
-                    fontWeight="bold"
-                    fontFamily="IBM Plex Mono"
-                  >
-                    87.4% POTENTIAL
-                  </text>
+                  {/* Node 3: Precursor Hub (Center, Blue Primary Focal Card) */}
+                  <g transform="translate(164, 110)" filter="url(#heroCardShadow)">
+                    <rect x="-5" y="-5" width="146" height="102" rx="15" fill="none" stroke="#38bdf8" strokeOpacity="0.55" strokeWidth="1.4" strokeDasharray="5 3" />
+                    <rect width="136" height="92" rx="12" fill="#0b2038" stroke="#38bdf8" strokeOpacity="0.88" strokeWidth="1.6" />
+                    <rect x="0" y="10" width="4" height="72" rx="2" fill="#38bdf8" />
+                    <text x="13" y="21" fill="#7dd3fc" fontSize="8.2" fontWeight="700" letterSpacing="0.06em" fontFamily="IBM Plex Mono">
+                      PRECURSOR HUB
+                    </text>
+                    <circle cx="122" cy="18" r="3.2" fill="#38bdf8" className="animate-pulse" />
+                    <text x="13" y="40" fill="#ffffff" fontSize="13" fontWeight="700" fontFamily="Inter">
+                      PREC-219
+                    </text>
+                    <text x="13" y="54" fill="#bae6fd" fontSize="8.5" fontFamily="IBM Plex Mono">
+                      Isolation Gap · H2S
+                    </text>
+                    {/* Embedded SIF risk potential bar */}
+                    <text x="13" y="70" fill="#94a3b8" fontSize="7.3" fontWeight="600" fontFamily="IBM Plex Mono">
+                      SIF POTENTIAL
+                    </text>
+                    <text x="123" y="70" textAnchor="end" fill="#fca5a5" fontSize="7.6" fontWeight="700" fontFamily="IBM Plex Mono">
+                      87.4%
+                    </text>
+                    <rect x="13" y="76" width="110" height="5" rx="2.5" fill="#172a45" />
+                    <rect x="13" y="76" width="96" height="5" rx="2.5" fill="url(#heroMeterFill)" />
+                    {/* Left & Right anchor ports */}
+                    <circle cx="0" cy="32" r="3.5" fill="#0b2038" stroke="#38bdf8" strokeWidth="1.6" />
+                    <circle cx="0" cy="60" r="3.2" fill="#0b2038" stroke="#94a3b8" strokeWidth="1.4" />
+                    <circle cx="136" cy="32" r="3.5" fill="#0b2038" stroke="#f87171" strokeWidth="1.6" />
+                    <circle cx="136" cy="60" r="3.5" fill="#0b2038" stroke="#f8fafc" strokeWidth="1.6" />
+                  </g>
+
+                  {/* Node 4: Barrier (Top-Right, Red Danger) */}
+                  <g transform="translate(326, 46)" filter="url(#heroCardShadow)">
+                    <rect width="122" height="64" rx="11" fill="#2c0f16" stroke="#f87171" strokeOpacity="0.8" strokeWidth="1.4" />
+                    <rect x="0" y="9" width="3.5" height="46" rx="1.75" fill="#f87171" />
+                    <text x="12" y="19" fill="#fca5a5" fontSize="8" fontWeight="700" letterSpacing="0.06em" fontFamily="IBM Plex Mono">
+                      BARRIER · FAIL
+                    </text>
+                    <circle cx="109" cy="16" r="3" fill="#f87171" className="animate-pulse" />
+                    <text x="12" y="36" fill="#ffffff" fontSize="11.5" fontWeight="600" fontFamily="Inter">
+                      Barrier-17
+                    </text>
+                    <text x="12" y="51" fill="#fecaca" fontSize="8.5" fontFamily="IBM Plex Mono">
+                      Decay Detected
+                    </text>
+                    <circle cx="0" cy="32" r="3.2" fill="#2c0f16" stroke="#f87171" strokeWidth="1.5" />
+                  </g>
+
+                  {/* Node 5: Intervention (Bottom-Right, White / Safe Sign-off) */}
+                  <g transform="translate(326, 204)" filter="url(#heroCardShadow)">
+                    <rect width="122" height="64" rx="11" fill="#101f33" stroke="#e2e8f0" strokeOpacity="0.45" strokeWidth="1.3" />
+                    <rect x="0" y="9" width="3.5" height="46" rx="1.75" fill="#f8fafc" />
+                    <text x="12" y="19" fill="#e2e8f0" fontSize="8" fontWeight="700" letterSpacing="0.06em" fontFamily="IBM Plex Mono">
+                      INTERVENTION
+                    </text>
+                    <circle cx="109" cy="16" r="2.8" fill="#ffffff" />
+                    <text x="12" y="36" fill="#ffffff" fontSize="11.5" fontWeight="600" fontFamily="Inter">
+                      SWA Sign-Off
+                    </text>
+                    <text x="12" y="51" fill="#cbd5e1" fontSize="8.5" fontFamily="IBM Plex Mono">
+                      Human Verified
+                    </text>
+                    <circle cx="0" cy="32" r="3.2" fill="#101f33" stroke="#f8fafc" strokeWidth="1.5" />
+                  </g>
+
+                  {/* Compact bottom telemetry strip */}
+                  <g transform="translate(12, 286)">
+                    <circle cx="4" cy="6" r="2.5" fill="#38bdf8" />
+                    <text x="12" y="9" fill="#64748b" fontSize="7.8" fontWeight="600" fontFamily="IBM Plex Mono">
+                      4 SIGNALS CORRELATED
+                    </text>
+                    <text x="436" y="9" textAnchor="end" fill="#7dd3fc" fontSize="7.8" fontWeight="600" fontFamily="IBM Plex Mono">
+                      CONFIDENCE 94.2%
+                    </text>
+                  </g>
                 </svg>
               </div>
 
-              {/* Mobile composition — same visual concept, deliberately repositioned with
-                  generous vertical spacing so node labels and the potential badge never
-                  collide on narrow viewports. Taller viewBox, bounded aspect-ratio box. */}
-              <div className="sm:hidden py-4 relative w-full" style={{ aspectRatio: '3 / 4' }}>
-                <svg viewBox="0 0 300 400" className="w-full h-full" preserveAspectRatio="xMidYMid meet">
+              {/* Mobile composition */}
+              <div className="sm:hidden py-3 relative w-full">
+                <svg viewBox="0 0 320 356" className="w-full h-auto" preserveAspectRatio="xMidYMid meet">
                   <defs>
-                    <linearGradient id="cyanLineMobile" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.2" />
-                      <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.8" />
-                      <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.2" />
+                    <pattern id="heroDotGridMobile" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <circle cx="1" cy="1" r="0.8" fill="#1e2d45" />
+                    </pattern>
+                    <linearGradient id="heroMeterFillMobile" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#38bdf8" />
+                      <stop offset="100%" stopColor="#f87171" />
                     </linearGradient>
-                    <filter id="glowMobile" x="-20%" y="-20%" width="140%" height="140%">
-                      <feGaussianBlur stdDeviation="3.5" result="blur" />
-                      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                    </filter>
                   </defs>
+                  <rect width="320" height="356" rx="10" fill="url(#heroDotGridMobile)" opacity="0.65" />
 
-                  {/* Connections: Event -> Precursor -> {Barrier, Intervention}; Facility -> Precursor */}
-                  <line x1="90" y1="60" x2="150" y2="160" stroke="url(#cyanLineMobile)" strokeWidth="2" />
-                  <line x1="150" y1="160" x2="235" y2="90" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4 2" />
-                  <line x1="150" y1="160" x2="150" y2="330" stroke="#38bdf8" strokeWidth="2" />
-                  <line x1="150" y1="160" x2="70" y2="280" stroke="#64748b" strokeWidth="1.5" />
+                  {/* Connectors */}
+                  <path d="M 82 72 C 82 96, 132 96, 132 122" fill="none" stroke="#38bdf8" strokeWidth="1.8" strokeOpacity="0.85" />
+                  <path d="M 238 72 C 238 96, 188 96, 188 122" fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeOpacity="0.65" />
+                  <path d="M 132 214 C 132 242, 82 242, 82 268" fill="none" stroke="#f87171" strokeWidth="2" strokeDasharray="4 3" />
+                  <path d="M 188 214 C 188 242, 238 242, 238 268" fill="none" stroke="#f1f5f9" strokeWidth="1.8" strokeOpacity="0.85" />
 
-                  {/* Traveling Packet */}
-                  <circle r="3.5" fill="#38bdf8" filter="url(#glowMobile)">
-                    <animateMotion path="M 90 60 L 150 160" dur="2.8s" repeatCount="indefinite" />
+                  {/* Traveling pulses */}
+                  <circle r="2.8" fill="#38bdf8">
+                    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 82 72 C 82 96, 132 96, 132 122" />
                   </circle>
-                  <circle r="3" fill="#ef4444" filter="url(#glowMobile)">
-                    <animateMotion path="M 150 160 L 235 90" dur="2.1s" repeatCount="indefinite" />
+                  <circle r="2.8" fill="#f87171">
+                    <animateMotion dur="2.0s" repeatCount="indefinite" path="M 132 214 C 132 242, 82 242, 82 268" />
                   </circle>
 
-                  {/* Node 1: Event */}
-                  <g transform="translate(90,60)">
-                    <circle r="16" fill="#0f172a" stroke="#38bdf8" strokeWidth="2" />
-                    <circle r="5" fill="#38bdf8" filter="url(#glowMobile)" />
-                    <text y="-22" textAnchor="middle" fill="#94a3b8" fontSize="10" fontWeight="600" letterSpacing="0.04em" fontFamily="IBM Plex Mono">
-                      EVENT
-                    </text>
-                    <text y="27" textAnchor="middle" fill="#64748b" fontSize="9" fontWeight="600" fontFamily="IBM Plex Mono">
-                      #NM-0941
-                    </text>
+                  {/* Top Row: Event + Facility */}
+                  <g transform="translate(14, 16)">
+                    <rect width="136" height="56" rx="10" fill="#0d1726" stroke="#cbd5e1" strokeOpacity="0.35" />
+                    <rect x="0" y="8" width="3" height="40" rx="1.5" fill="#e2e8f0" />
+                    <text x="11" y="18" fill="#cbd5e1" fontSize="7.5" fontWeight="700" fontFamily="IBM Plex Mono">EVENT</text>
+                    <text x="11" y="34" fill="#fff" fontSize="11" fontWeight="600" fontFamily="Inter">#NM-0941</text>
+                    <text x="11" y="47" fill="#94a3b8" fontSize="7.8" fontFamily="IBM Plex Mono">H2S Drift</text>
+                  </g>
+                  <g transform="translate(170, 16)">
+                    <rect width="136" height="56" rx="10" fill="#0d1726" stroke="#94a3b8" strokeOpacity="0.3" />
+                    <rect x="0" y="8" width="3" height="40" rx="1.5" fill="#94a3b8" />
+                    <text x="11" y="18" fill="#94a3b8" fontSize="7.5" fontWeight="700" fontFamily="IBM Plex Mono">FACILITY</text>
+                    <text x="11" y="34" fill="#fff" fontSize="11" fontWeight="600" fontFamily="Inter">Permian TK-402</text>
+                    <text x="11" y="47" fill="#94a3b8" fontSize="7.8" fontFamily="IBM Plex Mono">Unit 2</text>
                   </g>
 
-                  {/* Node 2: Precursor (Center) */}
-                  <g transform="translate(150,160)">
-                    <circle r="24" fill="#1e1b4b" stroke="#f59e0b" strokeWidth="2" />
-                    <circle r="9" fill="#f59e0b" filter="url(#glowMobile)" />
-                    <text y="-31" textAnchor="middle" fill="#fde68a" fontWeight="bold" fontSize="11" letterSpacing="0.03em" fontFamily="IBM Plex Mono">
-                      PRECURSOR
-                    </text>
-                    <text y="39" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontWeight="600" fontFamily="IBM Plex Mono">
-                      PREC-219 [TK-402 H2S]
-                    </text>
+                  {/* Center Precursor Hub */}
+                  <g transform="translate(52, 122)">
+                    <rect x="-4" y="-4" width="224" height="100" rx="14" fill="none" stroke="#38bdf8" strokeOpacity="0.5" strokeDasharray="5 3" />
+                    <rect width="216" height="92" rx="12" fill="#0b2038" stroke="#38bdf8" strokeWidth="1.5" />
+                    <rect x="0" y="10" width="4" height="72" rx="2" fill="#38bdf8" />
+                    <text x="14" y="21" fill="#7dd3fc" fontSize="8" fontWeight="700" fontFamily="IBM Plex Mono">PRECURSOR HUB</text>
+                    <circle cx="200" cy="18" r="3" fill="#38bdf8" className="animate-pulse" />
+                    <text x="14" y="41" fill="#fff" fontSize="13.5" fontWeight="700" fontFamily="Inter">PREC-219</text>
+                    <text x="14" y="55" fill="#bae6fd" fontSize="8.5" fontFamily="IBM Plex Mono">Isolation Gap · TK-402 H2S</text>
+                    <text x="14" y="70" fill="#94a3b8" fontSize="7.5" fontFamily="IBM Plex Mono">SIF POTENTIAL</text>
+                    <text x="202" y="70" textAnchor="end" fill="#fca5a5" fontSize="8" fontWeight="700" fontFamily="IBM Plex Mono">87.4%</text>
+                    <rect x="14" y="76" width="188" height="5" rx="2.5" fill="#172a45" />
+                    <rect x="14" y="76" width="164" height="5" rx="2.5" fill="url(#heroMeterFillMobile)" />
                   </g>
 
-                  {/* SIF Potential Tag — offset to the right of the PRECURSOR→INTERVENTION
-                      connector (which runs straight down the x=150 centerline) and clear
-                      below the PRECURSOR node's own label (baseline ~y199), so it never
-                      sits on top of the node, its label text, or any edge. Stays inside
-                      the 0–300 viewBox with margin on both sides. */}
-                  <rect x="175" y="212" width="104" height="22" rx="3" fill="#450a0a" stroke="#ef4444" strokeWidth="1" />
-                  <text x="227" y="227" textAnchor="middle" fill="#fca5a5" fontSize="9" fontWeight="bold" fontFamily="IBM Plex Mono">
-                    87.4% POTENTIAL
-                  </text>
-
-                  {/* Node 3: Barrier */}
-                  <g transform="translate(235,90)">
-                    <circle r="16" fill="#450a0a" stroke="#ef4444" strokeWidth="2" />
-                    <circle r="5" fill="#ef4444" filter="url(#glowMobile)" />
-                    <text y="-22" textAnchor="middle" fill="#fca5a5" fontSize="10" fontWeight="600" letterSpacing="0.04em" fontFamily="IBM Plex Mono">
-                      BARRIER
-                    </text>
-                    <text y="28" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontWeight="600" fontFamily="IBM Plex Mono">
-                      BARRIER-17 DECAY
-                    </text>
+                  {/* Bottom Row: Barrier + Intervention */}
+                  <g transform="translate(14, 268)">
+                    <rect width="136" height="60" rx="10" fill="#2c0f16" stroke="#f87171" strokeOpacity="0.8" />
+                    <rect x="0" y="8" width="3" height="44" rx="1.5" fill="#f87171" />
+                    <text x="11" y="19" fill="#fca5a5" fontSize="7.5" fontWeight="700" fontFamily="IBM Plex Mono">BARRIER · FAIL</text>
+                    <text x="11" y="36" fill="#fff" fontSize="11" fontWeight="600" fontFamily="Inter">Barrier-17</text>
+                    <text x="11" y="49" fill="#fecaca" fontSize="7.8" fontFamily="IBM Plex Mono">Decay Detected</text>
                   </g>
-
-                  {/* Node 5: Facility Context */}
-                  <g transform="translate(70,280)">
-                    <circle r="13" fill="#0f172a" stroke="#64748b" strokeWidth="1.5" />
-                    <circle r="4" fill="#64748b" />
-                    <text y="-19" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="600" letterSpacing="0.04em" fontFamily="IBM Plex Mono">
-                      FACILITY
-                    </text>
-                    <text y="24" textAnchor="middle" fill="#64748b" fontSize="8" fontWeight="600" fontFamily="IBM Plex Mono">
-                      Permian TK-402
-                    </text>
-                  </g>
-
-                  {/* Node 4: SIF Risk / Intervention */}
-                  <g transform="translate(150,330)">
-                    <circle r="20" fill="#022c22" stroke="#10b981" strokeWidth="2" />
-                    <circle r="7" fill="#10b981" filter="url(#glowMobile)" />
-                    <text y="34" textAnchor="middle" fill="#a7f3d0" fontSize="10" fontWeight="600" letterSpacing="0.04em" fontFamily="IBM Plex Mono">
-                      INTERVENTION
-                    </text>
-                    <text y="46" textAnchor="middle" fill="#6ee7b7" fontSize="8.5" fontWeight="600" fontFamily="IBM Plex Mono">
-                      HUMAN SIGN-OFF (SWA)
-                    </text>
+                  <g transform="translate(170, 268)">
+                    <rect width="136" height="60" rx="10" fill="#101f33" stroke="#e2e8f0" strokeOpacity="0.45" />
+                    <rect x="0" y="8" width="3" height="44" rx="1.5" fill="#f8fafc" />
+                    <text x="11" y="19" fill="#e2e8f0" fontSize="7.5" fontWeight="700" fontFamily="IBM Plex Mono">INTERVENTION</text>
+                    <text x="11" y="36" fill="#fff" fontSize="11" fontWeight="600" fontFamily="Inter">SWA Sign-Off</text>
+                    <text x="11" y="49" fill="#cbd5e1" fontSize="7.8" fontFamily="IBM Plex Mono">Human Verified</text>
                   </g>
                 </svg>
               </div>
@@ -601,7 +729,7 @@ export const LandingPage: React.FC = () => {
                   VEC-HASH: <span className="text-cyan-400">#8f01b-c12</span>
                 </span>
                 <span>
-                  CLASSIFICATION: <span className="text-amber-400 font-semibold">CRITICAL PRECURSOR</span>
+                  CLASSIFICATION: <span className="text-rose-400 font-semibold">CRITICAL PRECURSOR</span>
                 </span>
               </div>
             </div>
@@ -627,12 +755,12 @@ export const LandingPage: React.FC = () => {
               <p className="text-[11px] text-slate-500 mt-1">Near-miss logs, PTW shifts & sensor feeds</p>
             </div>
             <div className="p-6 rounded-lg bg-slate-900/40 border border-slate-800">
-              <div className="text-3xl lg:text-4xl font-mono font-bold text-amber-400">327</div>
+              <div className="text-3xl lg:text-4xl font-mono font-bold text-sky-400">327</div>
               <div className="text-xs font-mono font-bold tracking-wider mt-1 text-slate-300">PRECURSOR PATTERNS</div>
               <p className="text-[11px] text-slate-500 mt-1">Classified across 9 Life-Saving Rules</p>
             </div>
             <div className="p-6 rounded-lg bg-slate-900/40 border border-slate-800">
-              <div className="text-3xl lg:text-4xl font-mono font-bold text-emerald-400">96.4%</div>
+              <div className="text-3xl lg:text-4xl font-mono font-bold text-white">96.4%</div>
               <div className="text-xs font-mono font-bold tracking-wider mt-1 text-slate-300">BARRIER COVERAGE</div>
               <p className="text-[11px] text-slate-500 mt-1">Dynamic Bowtie & SWA intervention rate</p>
             </div>
@@ -644,7 +772,7 @@ export const LandingPage: React.FC = () => {
       <section id="how-it-works" className="py-16 sm:py-20 lg:py-24 relative z-10 border-t border-slate-800/80 bg-[#090d16]/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-3">
-            <span className="text-xs font-mono font-bold tracking-wide px-3 py-1 rounded bg-slate-800/80 text-cyan-400 border border-slate-700">
+            <span className="inline-block mb-4 text-xs font-mono font-bold tracking-wide px-3 py-1 rounded bg-slate-800/80 text-cyan-400 border border-slate-700">
               OPERATIONAL PROCESS
             </span>
             <h2 className="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-white">
@@ -727,43 +855,43 @@ export const LandingPage: React.FC = () => {
             </div>
 
             {/* Stage 04 */}
-            <div className="shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-center p-5 rounded-lg border border-amber-500/40 bg-[#16131c]/80 flex flex-col justify-between hover:border-amber-400 transition-all group">
+            <div className="shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-center p-5 rounded-lg border border-sky-400/45 bg-[#0e1b2e]/80 flex flex-col justify-between hover:border-sky-300 transition-all group">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-2xl font-mono font-extrabold text-amber-400">04</span>
-                  <span className="text-[10px] font-mono font-bold tracking-wide px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-500/30">
+                  <span className="text-2xl font-mono font-extrabold text-sky-400">04</span>
+                  <span className="text-[10px] font-mono font-bold tracking-wide px-2 py-0.5 rounded bg-sky-950/70 text-sky-300 border border-sky-400/35">
                     ANALYTICS
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-white mb-2 group-hover:text-amber-300 transition-colors">
+                <h3 className="text-base font-bold text-white mb-2 group-hover:text-sky-300 transition-colors">
                   INTELLIGENCE
                 </h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
                   Detect velocity shifts, recurring pattern genomes, turnaround surge vulnerabilities, and SIF escalation vectors.
                 </p>
               </div>
-              <div className="mt-6 pt-3 border-t border-slate-800/80 text-[10px] font-mono font-semibold text-amber-400/80">
+              <div className="mt-6 pt-3 border-t border-slate-800/80 text-[10px] font-mono font-semibold text-sky-300/90">
                 BAYESIAN SIF MODELING
               </div>
             </div>
 
             {/* Stage 05 */}
-            <div className="shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-center p-5 rounded-lg border border-emerald-500/40 bg-[#0c1a1a]/80 flex flex-col justify-between hover:border-emerald-400 transition-all group">
+            <div className="shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-center p-5 rounded-lg border border-white/30 bg-[#111b2c]/80 flex flex-col justify-between hover:border-white/60 transition-all group">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-2xl font-mono font-extrabold text-emerald-400">05</span>
-                  <span className="text-[10px] font-mono font-bold tracking-wide px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-500/30">
+                  <span className="text-2xl font-mono font-extrabold text-white">05</span>
+                  <span className="text-[10px] font-mono font-bold tracking-wide px-2 py-0.5 rounded bg-white/10 text-slate-100 border border-white/25">
                     DISPATCH
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors">
+                <h3 className="text-base font-bold text-white mb-2 group-hover:text-sky-200 transition-colors">
                   INTERVENE
                 </h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
                   Route actionable findings to immediate SWA stand-downs, automated sentry audits, CAPA triggers, and specialist sign-off.
                 </p>
               </div>
-              <div className="mt-6 pt-3 border-t border-slate-800/80 text-[10px] font-mono font-semibold text-emerald-400/80">
+              <div className="mt-6 pt-3 border-t border-slate-800/80 text-[10px] font-mono font-semibold text-slate-300">
                 HUMAN SIGN-OFF & DISPATCH
               </div>
             </div>
@@ -932,7 +1060,7 @@ export const LandingPage: React.FC = () => {
       <section id="risk-telemetry" className="py-24 relative z-10 border-t border-slate-800/80 bg-[#0c101a]/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-            <span className="text-xs font-mono font-bold tracking-wide px-3 py-1 rounded bg-slate-800 text-cyan-400 border border-slate-700">
+            <span className="inline-block mb-4 text-xs font-mono font-bold tracking-wide px-3 py-1 rounded bg-slate-800 text-cyan-400 border border-slate-700">
               TEMPORAL SIF DYNAMICS
             </span>
             <h2 className="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-white">
@@ -960,96 +1088,117 @@ export const LandingPage: React.FC = () => {
             </div>
 
             {/* SVG Chart Container */}
-            <div className="relative w-full h-80 sm:h-96">
-              <svg viewBox="0 0 1000 360" className="w-full h-full" preserveAspectRatio="none">
-                {/* Grid Lines */}
-                <line x1="80" y1="60" x2="960" y2="60" stroke="#1e293b" strokeDasharray="3 3" />
-                <line x1="80" y1="120" x2="960" y2="120" stroke="#1e293b" strokeDasharray="3 3" />
-                <line x1="80" y1="180" x2="960" y2="180" stroke="#1e293b" strokeDasharray="3 3" />
-                <line x1="80" y1="240" x2="960" y2="240" stroke="#1e293b" strokeDasharray="3 3" />
+            <div className="relative w-full">
+              <svg viewBox="0 0 1060 320" className="w-full h-auto max-h-[400px]" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="curveGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.38" />
+                    <stop offset="65%" stopColor="#38bdf8" stopOpacity="0.08" />
+                    <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.0" />
+                  </linearGradient>
+                  <linearGradient id="breachGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#38bdf8" />
+                    <stop offset="45%" stopColor="#ef4444" />
+                    <stop offset="100%" stopColor="#ef4444" />
+                  </linearGradient>
+                  <filter id="landingLineGlow" x="-5%" y="-30%" width="110%" height="160%">
+                    <feGaussianBlur stdDeviation="3.5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
 
-                {/* Y Axis Labels */}
-                <text x="70" y="64" textAnchor="end" fill="#ef4444" fontSize="11" fontFamily="IBM Plex Mono">
+                {/* Grid Lines (shifted right so left Y labels never clip) */}
+                <line x1="145" y1="60" x2="1015" y2="60" stroke="#243147" strokeDasharray="3 5" />
+                <line x1="145" y1="120" x2="1015" y2="120" stroke="#243147" strokeDasharray="3 5" />
+                <line x1="145" y1="180" x2="1015" y2="180" stroke="#243147" strokeDasharray="3 5" />
+                <line x1="145" y1="240" x2="1015" y2="240" stroke="#334155" strokeWidth="1.2" />
+
+                {/* Y Axis Labels (full clearance from x=0) */}
+                <text x="132" y="64" textAnchor="end" fill="#f87171" fontSize="11" fontWeight="600" fontFamily="IBM Plex Mono">
                   CRITICAL (180)
                 </text>
-                <text x="70" y="124" textAnchor="end" fill="#f59e0b" fontSize="11" fontFamily="IBM Plex Mono">
+                <text x="132" y="124" textAnchor="end" fill="#38bdf8" fontSize="11" fontWeight="600" fontFamily="IBM Plex Mono">
                   ELEVATED (120)
                 </text>
-                <text x="70" y="184" textAnchor="end" fill="#94a3b8" fontSize="11" fontFamily="IBM Plex Mono">
+                <text x="132" y="184" textAnchor="end" fill="#e2e8f0" fontSize="11" fontFamily="IBM Plex Mono">
                   NOMINAL (60)
                 </text>
-                <text x="70" y="244" textAnchor="end" fill="#64748b" fontSize="11" fontFamily="IBM Plex Mono">
+                <text x="132" y="244" textAnchor="end" fill="#94a3b8" fontSize="11" fontFamily="IBM Plex Mono">
                   BASELINE (0)
                 </text>
 
                 {/* Risk Escalation Upper Limit Threshold */}
                 <line
-                  x1="80"
+                  x1="145"
                   y1="100"
-                  x2="960"
+                  x2="1015"
                   y2="100"
                   stroke="#ef4444"
                   strokeWidth="1.5"
                   strokeDasharray="6 4"
-                  opacity="0.6"
+                  opacity="0.7"
                 />
-                <text x="950" y="92" textAnchor="end" fill="#ef4444" fontSize="10" fontFamily="IBM Plex Mono">
+                <text x="1012" y="92" textAnchor="end" fill="#f87171" fontSize="10" fontWeight="600" fontFamily="IBM Plex Mono">
                   EXECUTIVE RISK LIMIT (150 SIF UNITS)
                 </text>
 
-                {/* Curve Gradient */}
-                <defs>
-                  <linearGradient id="curveGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.3" />
-                    <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.0" />
-                  </linearGradient>
-                </defs>
-
-                {/* Shaded Area Under Curve */}
+                {/* Shaded Area Under Bounded Monotone Curve (never dips below y=240!) */}
                 <path
-                  d="M 80 240 Q 250 230, 420 180 T 580 70 T 700 230 T 960 240 L 960 250 L 80 250 Z"
+                  d="M 145 240 C 200 240, 245 232, 305 224 C 365 216, 415 198, 470 176 C 520 156, 565 104, 615 72 C 660 100, 710 185, 765 220 C 815 238, 865 239, 915 240 L 1015 240 L 145 240 Z"
                   fill="url(#curveGradient)"
                 />
 
-                {/* Smooth Telemetry Curve */}
+                {/* Smooth Bounded Telemetry Curve */}
                 <path
-                  d="M 80 240 Q 250 230, 420 180 T 580 70 T 700 230 T 960 240"
+                  d="M 145 240 C 200 240, 245 232, 305 224 C 365 216, 415 198, 470 176 C 520 156, 565 104, 615 72 C 660 100, 710 185, 765 220 C 815 238, 865 239, 915 240 L 1015 240"
                   fill="none"
                   stroke="#38bdf8"
                   strokeWidth="3.5"
+                  strokeLinecap="round"
+                  filter="url(#landingLineGlow)"
                 />
 
-                {/* Breach Spike Segment (Restrained Red/Orange) */}
-                <path d="M 540 100 Q 565 60, 600 75" fill="none" stroke="#ef4444" strokeWidth="4" />
-
-                {/* Data Point Nodes */}
-                <circle cx="80" cy="240" r="5" fill="#38bdf8" />
-                <circle cx="250" cy="230" r="5" fill="#38bdf8" />
-                <circle cx="420" cy="180" r="6" fill="#f59e0b" />
-                <circle cx="580" cy="70" r="8" fill="#ef4444" stroke="#ffffff" strokeWidth="2" />
-                <circle cx="700" cy="230" r="6" fill="#10b981" />
-                <circle cx="850" cy="238" r="5" fill="#38bdf8" />
-                <circle cx="960" cy="240" r="5" fill="#38bdf8" />
+                {/* Breach Spike Segment (aligned along exact peak above threshold y=100) */}
+                <path
+                  d="M 567 104 C 585 88, 600 76, 615 72 C 632 82, 648 96, 661 106"
+                  fill="none"
+                  stroke="#f87171"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
 
                 {/* Vertical Preventive Intervention Marker */}
-                <line x1="580" y1="40" x2="580" y2="280" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 2" />
+                <line x1="615" y1="42" x2="615" y2="255" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="4 3" strokeOpacity="0.85" />
 
-                <g transform="translate(580, 40)">
+                {/* Data Point Nodes — Red (danger), Blue (medium), White (low/safe) */}
+                <circle cx="145" cy="240" r="5" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
+                <circle cx="305" cy="224" r="5" fill="#e2e8f0" stroke="#0f172a" strokeWidth="2" />
+                <circle cx="470" cy="176" r="6" fill="#38bdf8" stroke="#0f172a" strokeWidth="2" />
+                <circle cx="615" cy="72" r="9" fill="#ef4444" stroke="#ffffff" strokeWidth="2.5" />
+                <circle cx="765" cy="220" r="6" fill="#e2e8f0" stroke="#0f172a" strokeWidth="2" />
+                <circle cx="915" cy="240" r="5" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+                <circle cx="1015" cy="240" r="5" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+
+                {/* Top Action Pill */}
+                <g transform="translate(615, 38)">
                   <rect
-                    x="-85"
-                    y="-28"
-                    width="170"
-                    height="26"
-                    rx="4"
-                    fill="#0f172a"
+                    x="-92"
+                    y="-26"
+                    width="184"
+                    height="24"
+                    rx="12"
+                    fill="#0d1b30"
                     stroke="#38bdf8"
                     strokeWidth="1.5"
                   />
                   <text
                     x="0"
-                    y="-11"
+                    y="-10"
                     textAnchor="middle"
-                    fill="#38bdf8"
+                    fill="#7dd3fc"
                     fontSize="10"
                     fontWeight="bold"
                     fontFamily="IBM Plex Mono"
@@ -1058,27 +1207,40 @@ export const LandingPage: React.FC = () => {
                   </text>
                 </g>
 
-                <text x="580" y="85" textAnchor="middle" fill="#fca5a5" fontSize="9" fontFamily="IBM Plex Mono">
-                  SURGE: W06 (168 SIF)
-                </text>
+                {/* Non-overlapping Peak Surge Pill (offset cleanly to the right-below peak) */}
+                <g transform="translate(698, 72)">
+                  <rect
+                    x="-62"
+                    y="-12"
+                    width="124"
+                    height="22"
+                    rx="6"
+                    fill="#3a0d16"
+                    stroke="#f87171"
+                    strokeWidth="1"
+                  />
+                  <text x="0" y="3" textAnchor="middle" fill="#fecaca" fontSize="9.5" fontWeight="600" fontFamily="IBM Plex Mono">
+                    SURGE: W06 (168 SIF)
+                  </text>
+                </g>
 
                 {/* X Axis Weeks */}
-                <text x="140" y="275" textAnchor="middle" fill="#64748b" fontSize="10" fontFamily="IBM Plex Mono">
+                <text x="165" y="274" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontFamily="IBM Plex Mono">
                   W01 Baseline
                 </text>
-                <text x="280" y="275" textAnchor="middle" fill="#64748b" fontSize="10" fontFamily="IBM Plex Mono">
+                <text x="305" y="274" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontFamily="IBM Plex Mono">
                   W03 Drift
                 </text>
-                <text x="440" y="275" textAnchor="middle" fill="#f59e0b" fontSize="10" fontFamily="IBM Plex Mono">
-                  W05 Precursor Acceleration
+                <text x="470" y="274" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="600" fontFamily="IBM Plex Mono">
+                  W05 Precursor Accel.
                 </text>
-                <text x="580" y="275" textAnchor="middle" fill="#ef4444" fontSize="10" fontFamily="IBM Plex Mono">
+                <text x="615" y="274" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="600" fontFamily="IBM Plex Mono">
                   W06 SWA Dispatch
                 </text>
-                <text x="730" y="275" textAnchor="middle" fill="#10b981" fontSize="10" fontFamily="IBM Plex Mono">
+                <text x="765" y="274" textAnchor="middle" fill="#e2e8f0" fontSize="10.5" fontFamily="IBM Plex Mono">
                   W09 Stabilization
                 </text>
-                <text x="890" y="275" textAnchor="middle" fill="#38bdf8" fontSize="10" fontFamily="IBM Plex Mono">
+                <text x="955" y="274" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="600" fontFamily="IBM Plex Mono">
                   W12 Safe State
                 </text>
               </svg>
@@ -1100,8 +1262,8 @@ export const LandingPage: React.FC = () => {
                   Unverified LOTO tagout + confined space entry combined with nitrogen purge.
                 </p>
               </div>
-              <div className="p-3 rounded bg-emerald-950/20 border border-emerald-900/40">
-                <span className="text-emerald-400 block mb-1">STAGE 3:</span>
+              <div className="p-3 rounded bg-white/[0.04] border border-white/20">
+                <span className="text-slate-100 block mb-1">STAGE 3:</span>
                 <div className="text-white font-semibold">Rapid Mitigation (-38.4%)</div>
                 <p className="text-[11px] text-slate-400 mt-1 font-sans">
                   HSE Specialist dispatch & mandatory 48-hour sniffer barrier restoration verified.
@@ -1151,7 +1313,7 @@ export const LandingPage: React.FC = () => {
                 </div>
                 <div className="flex justify-between text-slate-400">
                   <span>Centrality Hub:</span>
-                  <span className="text-amber-400 font-bold">
+                  <span className="text-sky-400 font-bold">
                     {graphSummaryStatus === 'loading'
                       ? 'Loading…'
                       : graphSummary?.centralityHub
@@ -1176,7 +1338,7 @@ export const LandingPage: React.FC = () => {
             <div className="lg:col-span-7">
               <div className="rounded-xl border border-slate-800 bg-[#0f131c] p-6 shadow-2xl relative overflow-hidden">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-800 text-xs font-mono font-semibold tracking-wide text-slate-400">
-                  <span>ONTOLOGY CANVASS // FORCE-DIRECTED (ILLUSTRATIVE SYNTHETIC TOPOLOGY)</span>
+                  <span>ONTOLOGY CANVAS // FORCE-DIRECTED (ILLUSTRATIVE SYNTHETIC TOPOLOGY)</span>
                   <span className="text-cyan-400">
                     {graphSummaryStatus === 'ready' && graphSummary && graphSummary.density !== null
                       ? `GRAPH DENSITY: ${graphSummary.density.toFixed(3)} ${graphSummary.densityLabel}`
@@ -1187,36 +1349,48 @@ export const LandingPage: React.FC = () => {
                 </div>
 
                 <div className="py-8 flex items-center justify-center">
-                  <svg viewBox="0 0 540 360" className="w-full h-auto">
+                  <svg viewBox="0 0 540 365" className="w-full h-auto">
+                    <defs>
+                      <filter id="kgGlow" x="-40%" y="-40%" width="180%" height="180%">
+                        <feGaussianBlur stdDeviation="4" result="blur" />
+                        <feMerge>
+                          <feMergeNode in="blur" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+                    </defs>
+
                     {/* Relational Lines */}
                     <line
                       x1="270"
-                      y1="180"
-                      x2="160"
-                      y2="100"
+                      y1="175"
+                      x2="145"
+                      y2="92"
                       stroke="#38bdf8"
+                      strokeOpacity="0.8"
                       strokeWidth="1.5"
                       strokeDasharray="3 3"
                     />
-                    <line x1="270" y1="180" x2="380" y2="110" stroke="#ef4444" strokeWidth="2" />
-                    <line x1="270" y1="180" x2="420" y2="240" stroke="#f59e0b" strokeWidth="1.5" />
-                    <line x1="270" y1="180" x2="320" y2="300" stroke="#10b981" strokeWidth="1.5" />
-                    <line x1="270" y1="180" x2="140" y2="250" stroke="#38bdf8" strokeWidth="1.5" />
+                    <line x1="270" y1="175" x2="395" y2="100" stroke="#f87171" strokeWidth="2.2" />
+                    <line x1="270" y1="175" x2="430" y2="232" stroke="#38bdf8" strokeWidth="1.8" />
+                    <line x1="270" y1="175" x2="315" y2="302" stroke="#e2e8f0" strokeOpacity="0.7" strokeWidth="1.6" />
+                    <line x1="270" y1="175" x2="125" y2="245" stroke="#e2e8f0" strokeOpacity="0.75" strokeWidth="1.6" />
                     <line
-                      x1="160"
-                      y1="100"
-                      x2="380"
-                      y2="110"
-                      stroke="#64748b"
-                      strokeWidth="1"
-                      strokeDasharray="2 2"
+                      x1="145"
+                      y1="92"
+                      x2="395"
+                      y2="100"
+                      stroke="#94a3b8"
+                      strokeOpacity="0.55"
+                      strokeWidth="1.2"
+                      strokeDasharray="2 3"
                     />
-                    <line x1="380" y1="110" x2="420" y2="240" stroke="#ef4444" strokeWidth="1" />
+                    <line x1="395" y1="100" x2="430" y2="232" stroke="#f87171" strokeOpacity="0.7" strokeWidth="1.2" />
 
                     {/* Central Hub Node: Precursor Cluster */}
-                    <g transform="translate(270,180)">
-                      <circle r="36" fill="#0f172a" stroke="#38bdf8" strokeWidth="3" />
-                      <circle r="14" fill="#38bdf8" opacity="0.8" />
+                    <g transform="translate(270,175)">
+                      <circle r="34" fill="#0d1b30" stroke="#38bdf8" strokeWidth="3" filter="url(#kgGlow)" />
+                      <circle r="13" fill="#38bdf8" opacity="0.28" />
                       <text
                         y="4"
                         textAnchor="middle"
@@ -1227,72 +1401,67 @@ export const LandingPage: React.FC = () => {
                       >
                         CSE-402
                       </text>
-                      <text y="48" textAnchor="middle" fill="#38bdf8" fontSize="9" fontFamily="IBM Plex Mono">
+                      <text y="50" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontWeight="600" fontFamily="IBM Plex Mono">
                         CSE Primary Hub
                       </text>
                     </g>
 
-                    {/* Node: Facility */}
-                    <g transform="translate(160,100)">
-                      <circle r="18" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-                      <text y="4" textAnchor="middle" fill="#e2e8f0" fontSize="9" fontFamily="IBM Plex Mono">
+                    {/* Node: Facility (White / Context) */}
+                    <g transform="translate(145,92)">
+                      <circle r="16" fill="#17253b" stroke="#e2e8f0" strokeWidth="2" />
+                      <circle r="5" fill="#f8fafc" />
+                      <text y="-24" textAnchor="middle" fill="#e2e8f0" fontSize="10" fontWeight="600" fontFamily="IBM Plex Mono">
                         Site B
                       </text>
-                      <text y="-25" textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="IBM Plex Mono">
+                      <text y="30" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="IBM Plex Mono">
                         FACILITY
                       </text>
                     </g>
 
-                    {/* Node: Hazard */}
-                    <g transform="translate(380,110)">
-                      <circle r="22" fill="#450a0a" stroke="#ef4444" strokeWidth="2" />
-                      <circle r="6" fill="#ef4444" />
-                      <text
-                        y="4"
-                        textAnchor="middle"
-                        fill="#fca5a5"
-                        fontSize="9"
-                        fontWeight="bold"
-                        fontFamily="IBM Plex Mono"
-                      >
+                    {/* Node: Hazard (Red / Danger) */}
+                    <g transform="translate(395,100)">
+                      <circle r="18" fill="#450a0a" stroke="#ef4444" strokeWidth="2" filter="url(#kgGlow)" />
+                      <circle r="6" fill="#f87171" />
+                      <text y="-26" textAnchor="middle" fill="#fecaca" fontSize="10" fontWeight="bold" fontFamily="IBM Plex Mono">
                         H2S Pocket
                       </text>
-                      <text y="-28" textAnchor="middle" fill="#ef4444" fontSize="8" fontFamily="IBM Plex Mono">
+                      <text y="32" textAnchor="middle" fill="#f87171" fontSize="8.5" fontFamily="IBM Plex Mono">
                         Toxic H2S Hazard
                       </text>
                     </g>
 
-                    {/* Node: Precursor */}
-                    <g transform="translate(420,240)">
-                      <circle r="20" fill="#451a03" stroke="#f59e0b" strokeWidth="2" />
-                      <circle r="5" fill="#f59e0b" />
-                      <text y="4" textAnchor="middle" fill="#fde68a" fontSize="9" fontFamily="IBM Plex Mono">
+                    {/* Node: LSR Rule / Precursor (Blue / Medium Danger) */}
+                    <g transform="translate(430,232)">
+                      <circle r="18" fill="#0b2442" stroke="#38bdf8" strokeWidth="2" />
+                      <circle r="5.5" fill="#38bdf8" />
+                      <text y="32" textAnchor="middle" fill="#bae6fd" fontSize="10" fontWeight="600" fontFamily="IBM Plex Mono">
                         Sniff Bypass
                       </text>
-                      <text y="32" textAnchor="middle" fill="#f59e0b" fontSize="8" fontFamily="IBM Plex Mono">
+                      <text y="45" textAnchor="middle" fill="#7dd3fc" fontSize="8.5" fontFamily="IBM Plex Mono">
                         Sniff Omission
                       </text>
                     </g>
 
-                    {/* Node: Barrier Decayed */}
-                    <g transform="translate(320,300)">
-                      <circle r="18" fill="#1e293b" stroke="#ef4444" strokeWidth="2" />
-                      <text y="4" textAnchor="middle" fill="#f87171" fontSize="8" fontFamily="IBM Plex Mono">
+                    {/* Node: Barrier Decayed (Red / Danger) */}
+                    <g transform="translate(315,302)">
+                      <circle r="16" fill="#3b0d14" stroke="#f87171" strokeWidth="2" />
+                      <circle r="5" fill="#f87171" />
+                      <text y="30" textAnchor="middle" fill="#fecaca" fontSize="9.5" fontWeight="600" fontFamily="IBM Plex Mono">
                         LOTO Defect
                       </text>
-                      <text y="28" textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="IBM Plex Mono">
+                      <text y="43" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontFamily="IBM Plex Mono">
                         LOTO Mechanical
                       </text>
                     </g>
 
-                    {/* Node: SWA Mitigation */}
-                    <g transform="translate(140,250)">
-                      <circle r="20" fill="#064e3b" stroke="#10b981" strokeWidth="2" />
-                      <circle r="5" fill="#10b981" />
-                      <text y="4" textAnchor="middle" fill="#a7f3d0" fontSize="9" fontFamily="IBM Plex Mono">
+                    {/* Node: SWA Mitigation (White / Less Dangerous) */}
+                    <g transform="translate(125,245)">
+                      <circle r="18" fill="#132238" stroke="#f8fafc" strokeWidth="2" />
+                      <circle r="5.5" fill="#ffffff" />
+                      <text y="32" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="600" fontFamily="IBM Plex Mono">
                         SWA Halt
                       </text>
-                      <text y="32" textAnchor="middle" fill="#10b981" fontSize="8" fontFamily="IBM Plex Mono">
+                      <text y="45" textAnchor="middle" fill="#cbd5e1" fontSize="8.5" fontFamily="IBM Plex Mono">
                         Sentry Intervention
                       </text>
                     </g>
@@ -1300,15 +1469,15 @@ export const LandingPage: React.FC = () => {
                 </div>
 
                 <div className="pt-4 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono font-semibold tracking-wide text-slate-400">
-                  <div className="flex items-center space-x-4">
-                    <span className="flex items-center">
-                      <span className="w-2 h-2 rounded-full bg-cyan-400 mr-1.5"></span>Hub / Precursor
+                  <div className="flex items-center space-x-4 flex-wrap gap-y-1">
+                    <span className="flex items-center text-slate-200">
+                      <span className="w-2 h-2 rounded-full bg-cyan-400 mr-1.5"></span>Hub / LSR Rule
                     </span>
-                    <span className="flex items-center">
+                    <span className="flex items-center text-slate-200">
                       <span className="w-2 h-2 rounded-full bg-rose-500 mr-1.5"></span>Hazard / SIF
                     </span>
-                    <span className="flex items-center">
-                      <span className="w-2 h-2 rounded-full bg-amber-400 mr-1.5"></span>LSR Rule
+                    <span className="flex items-center text-slate-200">
+                      <span className="w-2 h-2 rounded-full bg-white mr-1.5"></span>Safe / Intervention
                     </span>
                   </div>
                   <span className="text-slate-500">RELATIONAL V4.8</span>
@@ -1323,7 +1492,7 @@ export const LandingPage: React.FC = () => {
       <section id="human-governance" className="py-24 relative z-10 border-t border-slate-800/80 bg-[#090d16]/90">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <span className="text-xs font-mono font-bold tracking-wide px-3 py-1 rounded bg-slate-800 text-cyan-400 border border-slate-700">
+            <span className="inline-block mb-4 text-xs font-mono font-bold tracking-wide px-3 py-1 rounded bg-slate-800 text-cyan-400 border border-slate-700">
               REGULATORY RIGOR & ETHICS
             </span>
             <h2 className="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-white">
@@ -1358,8 +1527,8 @@ export const LandingPage: React.FC = () => {
               <div className="font-bold text-white text-sm">CERTIFICATION</div>
               <p className="text-[11px] text-slate-400 mt-2">SHA-256 cryptographic sign-off</p>
             </div>
-            <div className="p-4 rounded-lg bg-emerald-950/30 border border-emerald-800/50 text-center">
-              <div className="text-xs font-mono font-bold tracking-wide text-emerald-400 mb-1">05. SECURE</div>
+            <div className="p-4 rounded-lg bg-white/[0.05] border border-white/25 text-center">
+              <div className="text-xs font-mono font-bold tracking-wide text-white mb-1">05. SECURE</div>
               <div className="font-bold text-white text-sm">PREVENTIVE ACTION</div>
               <p className="text-[11px] text-slate-300 mt-2">Site-wide barrier mandate executed</p>
             </div>
@@ -1369,7 +1538,7 @@ export const LandingPage: React.FC = () => {
           <div className="p-6 rounded-xl border border-slate-800 bg-[#0f131c] shadow-2xl">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800 text-xs font-mono">
               <div className="flex items-center space-x-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-white"></span>
                 <span className="text-white font-semibold">HSE SPECIALIST GOVERNANCE DOCK</span>
                 <span className="text-slate-600">//</span>
                 <span className="text-cyan-400">Lead HSE Marcus Vance (#HSE-094)</span>
@@ -1401,7 +1570,7 @@ export const LandingPage: React.FC = () => {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Human Override:</span>
-                  <span className="text-emerald-400 font-bold">CONFIRMED (Critical)</span>
+                  <span className="text-sky-300 font-bold">CONFIRMED (Critical)</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Dispatched CAPA:</span>
@@ -1479,7 +1648,7 @@ export const LandingPage: React.FC = () => {
                 Operational Safety Intelligence & High-Reliability Precursor Analytics for Energy, Industrial, and Critical Infrastructure.
               </p>
               <div className="pt-2 font-mono font-semibold tracking-wide text-[10px] text-slate-400 flex items-center space-x-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span className="w-2 h-2 rounded-full bg-sky-300"></span>
                 <span>SYSTEM ONLINE v4.8</span>
               </div>
             </div>

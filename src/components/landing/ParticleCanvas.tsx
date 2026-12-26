@@ -123,14 +123,14 @@ export const ParticleCanvas: React.FC = () => {
           this.alpha = 0.65 + Math.random() * 0.25;
         }
 
-        // Types: normal (92%), amber risk (5%), red hazard (3%)
+        // Types: normal (92%), elevated blue-white (5%), red hazard (3%)
         const typeRand = Math.random();
         if (typeRand > 0.97) {
           this.type = 'hazard'; // red
           this.color = '#ef4444';
         } else if (typeRand > 0.92) {
-          this.type = 'warning'; // amber
-          this.color = '#f59e0b';
+          this.type = 'warning'; // bright white-blue
+          this.color = '#e0f2fe';
         } else {
           this.type = 'normal'; // cyan/blue
           this.color = Math.random() > 0.3 ? '#38bdf8' : '#60a5fa';
@@ -300,7 +300,7 @@ export const ParticleCanvas: React.FC = () => {
             if (p1.type === 'hazard' || p2.type === 'hazard') {
               ctx.strokeStyle = `rgba(239, 68, 68, ${Math.min(0.5, lineAlpha * 1.5)})`;
             } else if (p1.type === 'warning' || p2.type === 'warning') {
-              ctx.strokeStyle = `rgba(245, 158, 11, ${Math.min(0.45, lineAlpha * 1.3)})`;
+              ctx.strokeStyle = `rgba(224, 242, 254, ${Math.min(0.42, lineAlpha * 1.3)})`;
             } else {
               ctx.strokeStyle = `rgba(56, 189, 248, ${lineAlpha})`;
             }
@@ -314,7 +314,7 @@ export const ParticleCanvas: React.FC = () => {
                 p1.type === 'hazard' || p2.type === 'hazard'
                   ? '#ef4444'
                   : p1.type === 'warning' || p2.type === 'warning'
-                  ? '#f59e0b'
+                  ? '#e0f2fe'
                   : '#38bdf8';
               packets.push(new DataPacket(p1, p2, packetColor));
             }

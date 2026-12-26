@@ -97,6 +97,18 @@ export const AppShell: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Smooth scroll progress (0..1) for the progressive blur + vanish top curtain
+  const [topFade, setTopFade] = useState(0);
+  useEffect(() => {
+    const updateFade = () => {
+      const next = Math.min(1, Math.max(0, window.scrollY / 28));
+      setTopFade(next);
+    };
+    updateFade();
+    window.addEventListener('scroll', updateFade, { passive: true });
+    return () => window.removeEventListener('scroll', updateFade);
+  }, [location.pathname]);
+
   const navItems = [
     { label: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
     { label: 'Report Analyzer', path: '/report-analyzer', icon: 'analytics' },
@@ -115,7 +127,7 @@ export const AppShell: React.FC = () => {
   ];
 
   return (
-    <div className="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+    <div className="font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
       {/* Mobile Drawer Backdrop */}
       {mobileMenuOpen && (
         <div
@@ -126,15 +138,15 @@ export const AppShell: React.FC = () => {
 
       {/* LEFT SIDEBAR (Standard Stitch layout) */}
       <aside
-        className={`fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest flex flex-col z-50 shadow-[0_1px_8px_rgba(0,0,0,0.4)] transition-transform duration-300 ${
-          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        className={`glass fixed left-3 top-3 bottom-3 w-[17rem] rounded-3xl overflow-hidden flex flex-col z-50 transition-transform duration-300 ${
+          mobileMenuOpen ? 'translate-x-0' : '-translate-x-[110%] lg:translate-x-0'
         }`}
       >
         {/* Brand Header */}
-        <div className="h-16 px-space-xl flex items-center justify-between bg-surface-container-lowest border-b border-surface-container-high/40">
+        <div className="h-16 px-space-xl flex items-center justify-between shrink-0 border-b border-surface-container-high/40">
           <div className="flex items-center gap-space-sm">
-            <div className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary font-bold shadow-inner">
-              <span className="material-symbols-outlined text-primary text-[20px]">security</span>
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-on-primary text-[20px]">security</span>
             </div>
             <div className="flex flex-col">
               <span className="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">
@@ -168,9 +180,9 @@ export const AppShell: React.FC = () => {
                   to={item.path}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center justify-between px-space-md py-space-sm rounded-lg transition-colors group ${
+                    `flex items-center justify-between px-space-md py-2.5 rounded-full transition-colors group ${
                       isActive
-                        ? 'bg-primary-container text-on-primary-container font-semibold shadow-[0_0_12px_rgba(56,189,248,0.25)]'
+                        ? 'bg-primary-container text-on-primary-container font-semibold'
                         : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
                     }`
                   }
@@ -205,7 +217,7 @@ export const AppShell: React.FC = () => {
                         ? 'bg-primary'
                         : backendHealth.status === 'offline'
                         ? 'bg-error'
-                        : 'bg-amber-400'
+                        : 'bg-sky-300'
                     }`}
                   ></span>
                   <span
@@ -214,7 +226,7 @@ export const AppShell: React.FC = () => {
                         ? 'bg-primary-container'
                         : backendHealth.status === 'offline'
                         ? 'bg-error'
-                        : 'bg-amber-400'
+                        : 'bg-sky-300'
                     }`}
                   ></span>
                 </span>
@@ -232,7 +244,7 @@ export const AppShell: React.FC = () => {
                     ? 'text-primary'
                     : backendHealth.status === 'offline'
                     ? 'text-error'
-                    : 'text-amber-400'
+                    : 'text-sky-300'
                 }`}
               >
                 {backendHealth.status === 'connected'
@@ -265,9 +277,21 @@ export const AppShell: React.FC = () => {
       </aside>
 
       {/* MAIN VIEWPORT CONTAINER */}
-      <div className="lg:pl-72 flex flex-col min-h-screen flex-1">
+      <div className="lg:pl-[18.5rem] flex flex-col min-h-screen flex-1">
+        {/* PROGRESSIVE BLUR & VANISH CURTAIN (prevents scrolling content from passing behind top search bar) */}
+        <div
+          aria-hidden="true"
+          className="top-scroll-vanish fixed top-0 left-0 lg:left-[18rem] right-0 z-30 pointer-events-none"
+          style={{ opacity: topFade }}
+        >
+          <div className="blur-tier blur-tier-1" />
+          <div className="blur-tier blur-tier-2" />
+          <div className="blur-tier blur-tier-3" />
+          <div className="vanish-scrim" />
+        </div>
+
         {/* TOP HEADER */}
-        <header className="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.3)] border-b border-surface-container-high/30">
+        <header className="glass fixed top-3 left-3 lg:left-[18.5rem] right-3 h-16 rounded-full z-40">
           <div className="h-16 w-full px-3 sm:px-space-md lg:px-space-xl flex items-center justify-between gap-2 sm:gap-space-md">
             {/* Mobile menu button & breadcrumbs */}
             <div className="flex items-center gap-2 sm:gap-space-md flex-1 min-w-0 max-w-2xl">
@@ -286,7 +310,7 @@ export const AppShell: React.FC = () => {
                 </span>
                 <input
                   ref={searchInputRef}
-                  className="w-full bg-surface-container-low pl-8 sm:pl-10 pr-7 sm:pr-10 py-1.5 rounded-lg text-on-surface placeholder-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container transition-colors border border-transparent focus:border-primary/30"
+                  className="w-full bg-surface-container-low pl-8 sm:pl-10 pr-7 sm:pr-10 py-2.5 rounded-full text-on-surface placeholder-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container transition-colors border border-transparent focus:border-primary/30"
                   placeholder="Search incidents, precursors, facilities"
                   type="text"
                   value={searchQuery}
@@ -373,7 +397,7 @@ export const AppShell: React.FC = () => {
                       ? 'bg-primary animate-pulse'
                       : backendHealth.status === 'offline'
                       ? 'bg-error'
-                      : 'bg-amber-400 animate-ping'
+                      : 'bg-sky-300 animate-ping'
                   }`}
                 />
                 <span className="font-label-code-sm text-label-code-sm font-semibold tracking-wide">
@@ -532,7 +556,7 @@ export const AppShell: React.FC = () => {
         </header>
 
         {/* MAIN BODY CONTENT AREA */}
-        <main className="w-full pt-20 sm:pt-24 pb-space-2xl bg-surface px-3 sm:px-space-md lg:px-space-xl flex-1 flex flex-col">
+        <main className="w-full pt-[6.5rem] sm:pt-[7.5rem] pb-space-2xl px-3 sm:px-space-md lg:px-space-xl flex-1 flex flex-col">
           {backendHealth.status === 'offline' && (
             <div className="mb-6 p-4 rounded-xl bg-error-container/30 border border-error/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-on-surface shadow-md">
               <div className="flex items-center gap-3">

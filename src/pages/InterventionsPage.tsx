@@ -209,8 +209,8 @@ export const InterventionsPage: React.FC = () => {
                       item.priority === 'Critical'
                         ? 'bg-error-container text-on-error-container'
                         : item.priority === 'High'
-                        ? 'bg-amber-950/60 text-amber-300'
-                        : 'bg-surface-container text-on-surface'
+                        ? 'bg-sky-950/60 text-sky-300 border border-sky-400/30'
+                        : 'bg-white/10 text-slate-100'
                     }`}
                   >
                     {item.priority ? item.priority.toUpperCase() : 'UNSPECIFIED'}
@@ -220,12 +220,12 @@ export const InterventionsPage: React.FC = () => {
                 <span
                   className={`px-2 py-0.5 rounded-full font-label-code-sm text-label-code-sm font-semibold ${
                     item.status === 'Completed'
-                      ? 'bg-emerald-950/80 text-emerald-300'
+                      ? 'bg-white/10 text-white border border-white/25'
                       : item.status === 'Approved'
                       ? 'bg-primary-container text-on-primary-container'
                       : item.status === 'In Progress'
                       ? 'bg-primary-container text-on-primary-container'
-                      : 'bg-amber-950/60 text-amber-300'
+                      : 'bg-sky-950/60 text-sky-300 border border-sky-400/30'
                   }`}
                 >
                   {item.status}
@@ -273,7 +273,7 @@ export const InterventionsPage: React.FC = () => {
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
                       item.progressPct === 100
-                        ? 'bg-emerald-400'
+                        ? 'bg-white'
                         : item.priority === 'Critical'
                         ? 'bg-error'
                         : 'bg-primary'

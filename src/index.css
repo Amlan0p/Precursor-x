@@ -1,6 +1,17 @@
 @import "tailwindcss";
 
 @theme {
+  /* lets sm:, lg:, xl:, space-y- and gap-x- variants of the space tokens work */
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 0.75rem;
+  --spacing-space-lg: 1rem;
+  --spacing-space-xl: 1.5rem;
+  --spacing-space-2xl: 2rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.8rem;
+  --radius-xl: 1.1rem;
+  --radius-2xl: 1.35rem;
   --color-background: #0f131c;
   --color-surface: #0f131c;
   --color-surface-dim: #0f131c;
@@ -42,8 +53,8 @@
   --color-tertiary-fixed-dim: #b7c8e1;
 
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
-  --font-headline: 'Oswald', 'Inter', sans-serif;
+  --font-mono: 'Inter', system-ui, sans-serif;
+  --font-headline: 'Inter', system-ui, sans-serif;
 }
 
 /* Custom Spacing Tokens from Stitch */
@@ -107,11 +118,11 @@
 .mt-space-xl { margin-top: 1.5rem; }
 
 /* Font size & line-height tokens from Stitch */
-.font-label-code-sm { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 10px; line-height: 12px; letter-spacing: 0.06em; }
-.font-label-code-md { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: 0.03em; }
-.font-label-code-lg { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.01em; }
+.font-label-code-sm { font-family: 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: 0.06em; }
+.font-label-code-md { font-family: 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: 0.03em; }
+.font-label-code-lg { font-family: 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.01em; }
 
-.text-label-code-sm { font-size: 10px; line-height: 12px; }
+.text-label-code-sm { font-size: 11px; line-height: 14px; }
 .text-label-code-md { font-size: 11px; line-height: 14px; }
 .text-label-code-lg { font-size: 13px; line-height: 18px; }
 
@@ -123,10 +134,10 @@
 .text-body-md { font-size: 13px; line-height: 18px; }
 .text-body-lg { font-size: 15px; line-height: 22px; }
 
-.font-headline-sm { font-family: 'Oswald', 'Inter', sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.01em; }
-.font-headline-md { font-family: 'Oswald', 'Inter', sans-serif; font-size: 19px; line-height: 24px; font-weight: 500; letter-spacing: 0.01em; }
-.font-headline-lg { font-family: 'Oswald', 'Inter', sans-serif; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: 0.005em; }
-.font-headline-xl { font-family: 'Oswald', 'Inter', sans-serif; font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: 0; }
+.font-headline-sm { font-family: 'Inter', system-ui, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.01em; }
+.font-headline-md { font-family: 'Inter', system-ui, sans-serif; font-size: 19px; line-height: 24px; font-weight: 500; letter-spacing: 0.01em; }
+.font-headline-lg { font-family: 'Inter', system-ui, sans-serif; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: 0.005em; }
+.font-headline-xl { font-family: 'Inter', system-ui, sans-serif; font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: 0; }
 
 .text-headline-sm { font-size: 15px; line-height: 20px; }
 .text-headline-md { font-size: 18px; line-height: 24px; }
@@ -192,3 +203,226 @@
   pointer-events: none;
   z-index: 0;
 }
+
+/* ---------- Glass theme (blue) ---------- */
+body {
+  font-variant-numeric: tabular-nums;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(56,189,248,0.14), transparent 70%),
+    radial-gradient(50rem 40rem at -10% 110%, rgba(49,152,220,0.12), transparent 70%),
+    #0f131c fixed;
+}
+h1, h2, h3, h4 { letter-spacing: -0.015em; }
+
+/* Panels: frosted surface, hairline edge, soft depth */
+:where(div, section, article, aside).bg-surface-container-low:where(.rounded-xl, .rounded-2xl, .rounded-lg) {
+  background-color: rgba(24, 28, 36, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(142, 213, 255, 0.09), 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.glass {
+  background: rgba(10, 14, 22, 0.82);
+  border: 1px solid rgba(142, 213, 255, 0.11);
+  backdrop-filter: blur(18px) saturate(1.15);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+}
+
+/* Sentence case and calm tracking for labels */
+.uppercase { text-transform: none; }
+.tracking-wider, .tracking-widest { letter-spacing: 0.01em; }
+
+button, a, input, select, textarea { transition-property: color, background-color, border-color, box-shadow; transition-duration: 180ms; }
+:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Industrial backdrop ---------- */
+body { background: #0a0f19; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(7,11,20,0.62), rgba(7,11,20,0.30)),
+    url("./assets/industrial-bg.svg") center bottom / cover no-repeat;
+}
+
+/* Frosted glass panels */
+.glass {
+  background: rgba(10, 14, 22, 0.58);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+}
+:where(div, section, article, aside).bg-surface-container-low:where(.rounded-xl, .rounded-2xl, .rounded-lg),
+.technical-grid :where(div)[class*="bg-[#0f131c]"]:where(.rounded-xl, .rounded-lg) {
+  background-color: rgba(17, 24, 36, 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow: inset 0 0 0 1px rgba(186, 230, 253, 0.12), inset 0 1px 0 rgba(255,255,255,0.06), 0 14px 36px rgba(0,0,0,0.32);
+}
+
+/* No backdrop on the landing page */
+body:has(.technical-grid)::before, body:has(.technical-grid)::after { content: none; }
+body:has(.technical-grid) { background: #090d16; }
+
+/* ---------- Motion ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes slide-in { from { opacity: 0; translate: -18px 0; } }
+@keyframes drop-in { from { opacity: 0; translate: 0 -14px; } }
+
+/* "backwards" leaves no transform behind, so pop-ups stay positioned correctly */
+main > * > * { animation: rise 0.5s cubic-bezier(.22,1,.36,1) backwards; }
+main > * > :nth-child(2) { animation-delay: 0.07s; }
+main > * > :nth-child(3) { animation-delay: 0.14s; }
+main > * > :nth-child(4) { animation-delay: 0.21s; }
+main > * > :nth-child(n+5) { animation-delay: 0.28s; }
+aside.glass { animation: slide-in 0.6s cubic-bezier(.22,1,.36,1) backwards; }
+header.glass { animation: drop-in 0.6s cubic-bezier(.22,1,.36,1) backwards; }
+
+main section.bg-surface-container-low { transition: translate 0.25s ease, box-shadow 0.25s ease; }
+main section.bg-surface-container-low:hover {
+  translate: 0 -2px;
+  box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.28), 0 20px 44px rgba(0,0,0,0.4);
+}
+aside nav a .material-symbols-outlined { transition: scale 0.2s ease; }
+aside nav a:hover .material-symbols-outlined { scale: 1.18; }
+main button:active { scale: 0.97; }
+
+/* ---------- Motion, extended ---------- */
+@keyframes pop { from { opacity: 0; scale: 0.94; } }
+@keyframes from-left { from { opacity: 0; translate: -14px 0; } }
+@keyframes sheen { from { background-position: 200% 0; } to { background-position: -100% 0; } }
+@keyframes glow { 50% { box-shadow: 0 0 18px 2px rgba(56,189,248,0.45); } }
+@keyframes breathe { 50% { opacity: 0.55; } }
+@keyframes float { 50% { translate: 0 -5px; } }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+@keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes sweep { from { transform: translateX(-60vw); } to { transform: translateX(160vw); } }
+
+/* Slow light beam across the backdrop */
+body::after {
+  content: ""; position: fixed; top: 0; bottom: 0; left: 0; width: 40vw; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(125,211,252,0.035) 30%, rgba(125,211,252,0.06) 50%, rgba(125,211,252,0.035) 70%, transparent);
+  animation: sweep 16s linear infinite;
+}
+
+/* Navigation: items arrive in turn, active item glows */
+aside nav a { animation: from-left 0.45s ease backwards; }
+aside nav a:nth-child(1) { animation-delay: .10s; } aside nav a:nth-child(2) { animation-delay: .14s; }
+aside nav a:nth-child(3) { animation-delay: .18s; } aside nav a:nth-child(4) { animation-delay: .22s; }
+aside nav a:nth-child(5) { animation-delay: .26s; } aside nav a:nth-child(6) { animation-delay: .30s; }
+aside nav a:nth-child(7) { animation-delay: .34s; } aside nav a:nth-child(8) { animation-delay: .38s; }
+aside nav a:nth-child(9) { animation-delay: .42s; }
+aside nav a:hover { translate: 4px 0; }
+aside nav a { transition: translate .2s ease, background-color .2s ease; }
+aside nav a[aria-current="page"] { animation: glow 3s ease-in-out infinite; }
+
+/* Cards, list rows and table rows cascade in */
+main .grid > * { animation: pop 0.45s cubic-bezier(.22,1,.36,1) backwards; }
+main tbody tr { animation: from-left 0.4s ease backwards; }
+main .grid > :nth-child(2), main tbody tr:nth-child(2) { animation-delay: .08s; }
+main .grid > :nth-child(3), main tbody tr:nth-child(3) { animation-delay: .16s; }
+main .grid > :nth-child(4), main tbody tr:nth-child(4) { animation-delay: .24s; }
+main .grid > :nth-child(n+5), main tbody tr:nth-child(n+5) { animation-delay: .32s; }
+main tbody tr { transition: background-color .2s ease; }
+
+/* Buttons lift; primary buttons catch the light */
+main button:hover:not(:disabled), header button:hover { translate: 0 -1px; }
+button.bg-primary, button.bg-primary-container, button.bg-cyan-500 {
+  background-image: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: sheen 4.5s ease-in-out infinite;
+}
+
+/* Icons respond to the pointer; empty-state icons float */
+button .material-symbols-outlined { transition: rotate .3s ease, scale .2s ease; }
+button:hover .material-symbols-outlined { scale: 1.15; }
+header button[aria-label="System Settings"]:hover .material-symbols-outlined { rotate: 90deg; }
+header button[aria-label="Notifications"]:hover .material-symbols-outlined { rotate: -18deg; }
+main .material-symbols-outlined[class*="text-[3"], main .material-symbols-outlined[class*="text-[4"] { animation: float 3.5s ease-in-out infinite; }
+
+/* Charts and graph */
+main svg path[fill="none"] { animation: draw 1.4s ease-out backwards; }
+main svg line[stroke-dasharray], main svg path[stroke-dasharray] { animation: flow 1.2s linear infinite; }
+
+/* Pop-ups, menus and toasts */
+header .absolute.top-full, .fixed.inset-0 > div { animation: pop 0.22s ease-out backwards; transform-origin: top center; }
+.fixed.bottom-6[class*="rounded"] { animation: rise 0.35s ease-out backwards; }
+.fixed.inset-0 { animation: breathe-in 0.2s ease-out backwards; }
+@keyframes breathe-in { from { opacity: 0; } }
+
+/* Landing page: sections reveal as you scroll */
+.technical-grid h1 { animation: rise 0.8s cubic-bezier(.22,1,.36,1) backwards; }
+.technical-grid h1 ~ * { animation: rise 0.8s 0.18s cubic-bezier(.22,1,.36,1) backwards; }
+@supports (animation-timeline: view()) {
+  .technical-grid > section ~ section .grid > *,
+  .technical-grid > section ~ section h2 {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, body::after { animation: none !important; transition: none !important; }
+}
+
+/* Keep small tiles from sitting against each other */
+main .grid.gap-space-xs { gap: 0.5rem; }
+
+/* ---------- Progressive blur & vanish curtain beneath floating top search bar ---------- */
+.top-scroll-vanish {
+  height: 162px;
+  transition: opacity 120ms ease-out;
+  will-change: opacity;
+}
+.top-scroll-vanish .blur-tier {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+.top-scroll-vanish .blur-tier-1 {
+  height: 162px;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+}
+.top-scroll-vanish .blur-tier-2 {
+  height: 136px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
+}
+.top-scroll-vanish .blur-tier-3 {
+  height: 112px;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 100%);
+}
+/* Opaque to exact top sky tone (#070b14) by 84px (8px below the 76px pill bar) so elements vanish before touching it */
+.top-scroll-vanish .vanish-scrim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 152px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    #070b14 0%,
+    #070b14 55%,
+    rgba(7, 11, 20, 0.88) 65%,
+    rgba(7, 11, 20, 0.56) 76%,
+    rgba(7, 11, 20, 0.22) 88%,
+    rgba(7, 11, 20, 0) 100%
+  );
+}
+

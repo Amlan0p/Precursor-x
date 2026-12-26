@@ -254,41 +254,137 @@ export const KnowledgeGraphPage: React.FC = () => {
       .filter((n): n is GraphNode => Boolean(n));
   }, [edges, nodes, selectedNode]);
 
-  // Compute node coordinates based on layoutMode
-  const layoutNodes = useMemo(() => {
-    return nodes.map((n) => {
-      if (layoutMode === 'causal') {
-        // Causal sequence from Left to Right
-        let cx = n.x;
-        let cy = n.y;
-        if (n.type === 'hazard' || n.type === 'human_factor') {
-          cx = 140;
-        } else if (n.type === 'barrier') {
-          cx = 380;
-        } else if (n.type === 'outcome') {
-          cx = 640;
-          cy = 240;
-        } else if (n.type === 'asset') {
-          cx = 820;
-        }
-        return { ...n, x: cx, y: cy };
-      } else if (layoutMode === 'barrier') {
-        // Barrier-centric Tree
-        let bx = n.x;
-        let by = n.y;
-        if (n.type === 'barrier') {
-          bx = 450;
-          by = n.id === 'node-barrier-sniff' ? 140 : n.id === 'node-barrier-loto' ? 260 : 380;
-        } else if (n.type === 'hazard' || n.type === 'human_factor') {
-          bx = 180;
-        } else if (n.type === 'outcome') {
-          bx = 720;
-          by = 260;
-        }
-        return { ...n, x: bx, y: by };
+  // Adaptive non-overlapping node layout engine — handles both compact graphs and the full 31-node Neon DB ontology
+  const { layoutNodes, columnHeaders, viewW, viewH, cardW, cardH } = useMemo(() => {
+    const spreadY = (count: number, idx: number, top: number, bottom: number) => {
+      if (count <= 1) return Math.round((top + bottom) / 2);
+      const step = (bottom - top) / (count - 1);
+      return Math.round(top + idx * step);
+    };
+
+    const byType = (types: GraphNode['type'][]) => nodes.filter((n) => types.includes(n.type));
+    const placed = new Map<string, { x: number; y: number }>();
+    const headers: Array<{ x: number; label: string; color: string }> = [];
+
+    const isLarge = nodes.length > 10;
+    const cW = isLarge ? 148 : 154;
+    const cH = isLarge ? 52 : 62;
+    const subColThreshold = 7;
+
+    // Helper: splits a group into side-by-side sub-columns when count > subColThreshold
+    const toLanes = (group: { list: GraphNode[]; label: string; color: string }) => {
+      if (group.list.length === 0) return [];
+      const laneCount = group.list.length > subColThreshold ? Math.ceil(group.list.length / subColThreshold) : 1;
+      const lanes: Array<{ list: GraphNode[]; label: string; color: string; isContinuation: boolean }> = [];
+      for (let i = 0; i < laneCount; i++) {
+        const start = Math.floor((i * group.list.length) / laneCount);
+        const end = Math.floor(((i + 1) * group.list.length) / laneCount);
+        lanes.push({ list: group.list.slice(start, end), label: group.label, color: group.color, isContinuation: i > 0 });
       }
-      return n;
+      return lanes;
+    };
+
+    let w = 920;
+    let h = 520;
+
+    if (layoutMode === 'causal' || layoutMode === 'barrier') {
+      const groups =
+        layoutMode === 'causal'
+          ? [
+              { list: byType(['hazard', 'human_factor']), label: 'CAUSES & FACTORS', color: '#64748b' },
+              { list: byType(['barrier']), label: 'BARRIERS & RULES', color: '#7dd3fc' },
+              { list: byType(['outcome']), label: 'SIF OUTCOMES', color: '#fca5a5' },
+              { list: byType(['asset']), label: 'HUBS & ASSETS', color: '#cbd5e1' },
+            ]
+          : [
+              { list: byType(['hazard', 'human_factor', 'asset']), label: 'THREATS & HUBS', color: '#64748b' },
+              { list: byType(['barrier']), label: 'CRITICAL BARRIERS', color: '#7dd3fc' },
+              { list: byType(['outcome']), label: 'SIF OUTCOMES', color: '#fca5a5' },
+            ];
+
+      const lanes = groups.flatMap(toLanes);
+      const maxRows = Math.max(1, ...lanes.map((l) => l.list.length));
+      const padX = cW / 2 + 34;
+      const colStep = isLarge ? cW + 46 : 216;
+      w = Math.max(920, Math.round(padX * 2 + Math.max(0, lanes.length - 1) * colStep));
+      const topY = 82;
+      const rowStep = cH + (isLarge ? 18 : 26);
+      h = Math.max(520, Math.round(topY + Math.max(0, maxRows - 1) * rowStep + cH / 2 + 52));
+      const bottomY = h - cH / 2 - 48;
+
+      const usableW = w - padX * 2;
+      lanes.forEach((lane, li) => {
+        const cx = lanes.length === 1 ? Math.round(w / 2) : Math.round(padX + (li / (lanes.length - 1)) * usableW);
+        if (!lane.isContinuation) {
+          headers.push({ x: cx, label: lane.label, color: lane.color });
+        }
+        lane.list.forEach((n, idx) => placed.set(n.id, { x: cx, y: spreadY(lane.list.length, idx, topY, bottomY) }));
+      });
+    } else {
+      // Adaptive concentric radial orbit layout
+      const outcomes = nodes.filter((n) => n.type === 'outcome');
+      const hubs = nodes.filter((n) => n.type === 'asset');
+      const barriers = nodes.filter((n) => n.type === 'barrier');
+      const hazards = nodes.filter((n) => n.type === 'hazard' || n.type === 'human_factor');
+
+      if (!isLarge) {
+        w = 920;
+        h = 520;
+        const cx = w / 2;
+        const cy = h / 2;
+        outcomes.forEach((n, idx) => {
+          const offset = outcomes.length === 1 ? 0 : (idx - (outcomes.length - 1) / 2) * 165;
+          placed.set(n.id, { x: cx + offset, y: cy });
+        });
+        const outerNodes = nodes.filter((n) => n.type !== 'outcome');
+        outerNodes.forEach((n, idx) => {
+          const angle = (idx / Math.max(1, outerNodes.length)) * Math.PI * 2 - Math.PI / 2;
+          placed.set(n.id, {
+            x: Math.round(cx + Math.cos(angle) * 315),
+            y: Math.round(cy + Math.sin(angle) * 175),
+          });
+        });
+      } else {
+        w = 1360;
+        h = 840;
+        const cx = w / 2;
+        const cy = h / 2;
+        // Inner ring: outcomes & hubs
+        const inner = [...outcomes, ...hubs];
+        inner.forEach((n, idx) => {
+          const angle = (idx / Math.max(1, inner.length)) * Math.PI * 2 - Math.PI / 2;
+          placed.set(n.id, { x: Math.round(cx + Math.cos(angle) * 200), y: Math.round(cy + Math.sin(angle) * 125) });
+        });
+        // Middle ring: barriers
+        barriers.forEach((n, idx) => {
+          const angle = (idx / Math.max(1, barriers.length)) * Math.PI * 2 - Math.PI / 2;
+          placed.set(n.id, { x: Math.round(cx + Math.cos(angle) * 410), y: Math.round(cy + Math.sin(angle) * 255) });
+        });
+        // Outer ring: hazards & human factors
+        hazards.forEach((n, idx) => {
+          const angle = (idx / Math.max(1, hazards.length)) * Math.PI * 2 - Math.PI / 2 + 0.18;
+          placed.set(n.id, { x: Math.round(cx + Math.cos(angle) * 585), y: Math.round(cy + Math.sin(angle) * 365) });
+        });
+      }
+    }
+
+    // Safety net: ensure zero unplaced nodes ever stack at (0,0)
+    const fallbackNodes = nodes.filter((n) => !placed.has(n.id));
+    fallbackNodes.forEach((n, idx) => {
+      placed.set(n.id, { x: Math.round(w / 2), y: 120 + idx * (cH + 14) });
     });
+
+    return {
+      layoutNodes: nodes.map((n) => {
+        const pos = placed.get(n.id);
+        return pos ? { ...n, x: pos.x, y: pos.y } : n;
+      }),
+      columnHeaders: headers,
+      viewW: w,
+      viewH: h,
+      cardW: cW,
+      cardH: cH,
+    };
   }, [nodes, layoutMode]);
 
   // Dynamic Barrier Restoration Simulation via FastAPI Backend
@@ -473,13 +569,13 @@ export const KnowledgeGraphPage: React.FC = () => {
                 <span className="w-2.5 h-2.5 rounded-full bg-error"></span> SIF Consequence
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Failed Barrier
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Failed Barrier
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-primary"></span> Mitigating Action
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-purple-400"></span> Asset / Unit
+                <span className="w-2.5 h-2.5 rounded-full bg-slate-200"></span> Asset / Human Factor
               </span>
             </div>
           </div>
@@ -488,7 +584,7 @@ export const KnowledgeGraphPage: React.FC = () => {
           <div className="relative w-full rounded-lg bg-surface-container-lowest overflow-hidden h-[380px] sm:h-[540px] flex items-center justify-center border border-surface-container-high/30 select-none">
             <svg
               className={`w-full h-full touch-none ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
-              viewBox="0 0 920 520"
+              viewBox={`0 0 ${viewW} ${viewH}`}
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
@@ -497,80 +593,162 @@ export const KnowledgeGraphPage: React.FC = () => {
             >
               <defs>
                 <linearGradient id="edgeGrad" x1="0" x2="1" y1="0" y2="0">
-                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.6" />
-                  <stop offset="100%" stopColor="#ffb4ab" stopOpacity="0.8" />
+                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.65" />
+                  <stop offset="100%" stopColor="#f87171" stopOpacity="0.85" />
                 </linearGradient>
+                <filter id="nodeGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="kgCardShadow" x="-20%" y="-20%" width="140%" height="155%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#000000" floodOpacity="0.52" />
+                </filter>
+                <marker id="kgArrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                </marker>
+                <marker id="kgArrowActive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                </marker>
               </defs>
 
-              {/* Grid Background */}
-              <pattern height="40" id="graphGrid" patternUnits="userSpaceOnUse" width="40">
-                <circle cx="2" cy="2" fill="#262a33" r="1" />
+              {/* Subtle Dot Grid Background */}
+              <pattern height="28" id="graphGrid" patternUnits="userSpaceOnUse" width="28">
+                <circle cx="1.5" cy="1.5" r="1" fill="#26334a" />
               </pattern>
-              <rect fill="url(#graphGrid)" height="100%" width="100%" />
+              <rect fill="url(#graphGrid)" height="100%" width="100%" opacity="0.7" />
 
               {/* Main Pannable and Zoomable Group */}
               <g
                 transform={`translate(${pan.x}, ${pan.y}) scale(${zoomLevel})`}
-                style={{ transformOrigin: '460px 260px', transition: isDragging ? 'none' : 'transform 0.08s ease-out' }}
+                style={{ transformOrigin: `${viewW / 2}px ${viewH / 2}px`, transition: isDragging ? 'none' : 'transform 0.08s ease-out' }}
               >
-                {/* Connecting Edges (drawn from the real backend edge list, not the
-                    per-node `connections` field — that field is sourced from
-                    node_metadata.connections, which is never populated, so it was
-                    always empty and no lines were ever drawn) */}
+                {/* Stage Column Guides in Causal / Barrier Modes */}
+                {columnHeaders.length > 0 && (
+                  <g opacity="0.8">
+                    {columnHeaders.map((h) => (
+                      <text
+                        key={`${layoutMode}-${h.label}`}
+                        x={h.x}
+                        y="36"
+                        textAnchor="middle"
+                        fill={h.color}
+                        fontFamily="IBM Plex Mono"
+                        fontSize="10"
+                        fontWeight="600"
+                        letterSpacing="0.08em"
+                      >
+                        {h.label}
+                      </text>
+                    ))}
+                  </g>
+                )}
+
+                {/* Connecting Curved Bézier Flow Edges */}
                 {edges.map((edge) => {
                   const source = layoutNodes.find((n) => n.id === (edge.from ?? edge.source));
                   const target = layoutNodes.find((n) => n.id === (edge.to ?? edge.target));
                   if (!source || !target) return null;
                   const isHighlighted = selectedNodeId === source.id || selectedNodeId === target.id;
+                  const halfW = cardW / 2 + 1;
+                  const halfH = cardH / 2 + 1;
+                  const goingRight = target.x >= source.x;
+                  const sameCol = Math.abs(target.x - source.x) < 40;
+                  const startX = sameCol ? source.x : source.x + (goingRight ? halfW : -halfW);
+                  const startY = sameCol ? source.y + (target.y >= source.y ? halfH : -halfH) : source.y;
+                  const endX = sameCol ? target.x : target.x + (goingRight ? -halfW : halfW);
+                  const endY = sameCol ? target.y + (target.y >= source.y ? -halfH : halfH) : target.y;
+                  const midX = (startX + endX) / 2;
+                  const midY = (startY + endY) / 2;
+                  const pathD = sameCol
+                    ? `M ${startX} ${startY} L ${endX} ${endY}`
+                    : `M ${startX} ${startY} C ${midX} ${startY}, ${midX} ${endY}, ${endX} ${endY}`;
+                  const edgeLabel = edge.label || edge.relation || '';
+                  const isLarge = nodes.length > 10;
+
                   return (
                     <g key={edge.id || `${source.id}-${target.id}`}>
-                      <line
-                        stroke={isHighlighted ? '#38bdf8' : '#31353e'}
-                        strokeDasharray={source.type === 'human_factor' ? '4 4' : undefined}
-                        strokeWidth={isHighlighted ? 2.5 : 1.2}
-                        x1={source.x}
-                        x2={target.x}
-                        y1={source.y}
-                        y2={target.y}
+                      {isHighlighted && (
+                        <path
+                          d={pathD}
+                          fill="none"
+                          stroke="#38bdf8"
+                          strokeOpacity="0.18"
+                          strokeWidth="7"
+                        />
+                      )}
+                      <path
+                        d={pathD}
+                        fill="none"
+                        stroke={isHighlighted ? '#38bdf8' : '#475569'}
+                        strokeDasharray={source.type === 'human_factor' ? '5 4' : undefined}
+                        strokeOpacity={isHighlighted ? 0.95 : isLarge ? 0.22 : 0.6}
+                        strokeWidth={isHighlighted ? 2.4 : isLarge ? 1.1 : 1.6}
+                        markerEnd={isHighlighted ? 'url(#kgArrowActive)' : isLarge ? undefined : 'url(#kgArrowMuted)'}
                       />
+                      {isHighlighted && (
+                        <circle r="3.5" fill="#7dd3fc" filter="url(#nodeGlow)">
+                          <animateMotion dur="2.2s" repeatCount="indefinite" path={pathD} />
+                        </circle>
+                      )}
+                      {edgeLabel && isHighlighted && (
+                        <g transform={`translate(${midX}, ${midY})`}>
+                          <rect x="-34" y="-9" width="68" height="17" rx="8.5" fill="#0b1526" stroke="#38bdf8" strokeOpacity="0.55" strokeWidth="1" />
+                          <text textAnchor="middle" y="3" fill="#bae6fd" fontFamily="IBM Plex Mono" fontSize="7.2" fontWeight="600">
+                            {String(edgeLabel).slice(0, 11).toUpperCase()}
+                          </text>
+                        </g>
+                      )}
                     </g>
                   );
                 })}
 
-                {/* Nodes */}
+                {/* Modern Glass-Card Flow Nodes */}
                 {filteredNodes.map((node) => {
                   const isSelected = selectedNodeId === node.id;
-                  let fillColor = '#1c2028';
-                  let strokeColor = '#38bdf8';
-                  let radius = 22;
+                  const halfW = cardW / 2;
+                  const halfH = cardH / 2;
+                  const compact = cardH <= 54;
+
+                  let fillColor = '#0f1c30';
+                  let accentColor = '#38bdf8';
+                  let badgeLabel = 'ENTITY';
+                  let statusText = node.status ? node.status.toUpperCase() : 'ACTIVE';
 
                   if (node.type === 'outcome') {
-                    fillColor = node.status === 'nominal' ? '#064e3b' : '#93000a';
-                    strokeColor = node.status === 'nominal' ? '#10b981' : '#ffb4ab';
-                    radius = 32;
+                    fillColor = node.status === 'nominal' ? '#10243d' : '#350d17';
+                    accentColor = node.status === 'nominal' ? '#f1f5f9' : '#f87171';
+                    badgeLabel = 'SIF OUTCOME';
                   } else if (node.type === 'hazard') {
-                    fillColor = '#4a1b24';
-                    strokeColor = '#f43f5e';
-                    radius = 24;
+                    fillColor = '#28111b';
+                    accentColor = '#f43f5e';
+                    badgeLabel = 'HAZARD';
                   } else if (node.type === 'barrier') {
-                    fillColor = node.status === 'failed' ? '#451a03' : '#064e3b';
-                    strokeColor = node.status === 'failed' ? '#fbbf24' : '#10b981';
-                    radius = 26;
+                    fillColor = node.status === 'failed' ? '#2c0f16' : '#0b223d';
+                    accentColor = node.status === 'failed' ? '#f87171' : '#38bdf8';
+                    badgeLabel = 'BARRIER';
                   } else if (node.type === 'human_factor') {
-                    fillColor = '#1e293b';
-                    strokeColor = '#94a3b8';
-                    radius = 20;
+                    fillColor = '#142033';
+                    accentColor = '#e2e8f0';
+                    badgeLabel = 'HUMAN FACTOR';
                   } else if (node.type === 'asset') {
-                    fillColor = '#311042';
-                    strokeColor = '#c084fc';
-                    radius = 24;
+                    fillColor = '#132238';
+                    accentColor = '#cbd5e1';
+                    badgeLabel = 'ASSET / HUB';
                   }
+
+                  const probLabel = node.metrics?.failureProb && node.metrics.failureProb !== 'N/A'
+                    ? node.metrics.failureProb
+                    : statusText;
 
                   return (
                     <g
                       key={node.id}
                       data-node="true"
                       className="cursor-pointer group"
+                      filter={isSelected ? 'url(#nodeGlow)' : 'url(#kgCardShadow)'}
                       onPointerDown={(e) => e.stopPropagation()}
                       onClick={(e) => {
                         e.stopPropagation();
@@ -582,49 +760,86 @@ export const KnowledgeGraphPage: React.FC = () => {
                         {`${node.name} [${node.type}]\nFailure Prob: ${node.metrics?.failureProb ?? 'N/A'}\nIncidents: ${node.metrics?.incidentsCount ?? 'N/A'}\nDecay Score: ${node.metrics?.decayScore ?? 'N/A'}`}
                       </title>
                       {isSelected && (
-                        <circle
-                          cx="0"
-                          cy="0"
+                        <rect
+                          x={-halfW - 5}
+                          y={-halfH - 5}
+                          width={cardW + 10}
+                          height={cardH + 10}
+                          rx="14"
                           fill="none"
-                          r={radius + 8}
                           stroke="#38bdf8"
-                          strokeDasharray="4 4"
-                          strokeWidth="2"
-                          className="animate-spin"
-                          style={{ animationDuration: '10s' }}
+                          strokeOpacity="0.85"
+                          strokeWidth="1.8"
+                          strokeDasharray="6 3"
                         />
                       )}
-                      <circle
-                        cx="0"
-                        cy="0"
+                      <rect
+                        x={-halfW}
+                        y={-halfH}
+                        width={cardW}
+                        height={cardH}
+                        rx="11"
                         fill={fillColor}
-                        r={radius}
-                        stroke={strokeColor}
-                        strokeWidth="2.5"
-                        className="transition-transform group-hover:scale-110"
+                        stroke={isSelected ? '#7dd3fc' : accentColor}
+                        strokeOpacity={isSelected ? 0.95 : 0.45}
+                        strokeWidth={isSelected ? 1.8 : 1.2}
+                        className="transition-all duration-150"
                       />
+                      {/* Left semantic accent bar */}
+                      <rect
+                        x={-halfW}
+                        y={-halfH + 8}
+                        width="3.5"
+                        height={cardH - 16}
+                        rx="2"
+                        fill={accentColor}
+                      />
+                      {/* Top row: category micro-label + status dot */}
                       <text
-                        className="select-none pointer-events-none"
-                        fill="#ffffff"
-                        fontFamily="Inter"
-                        fontSize={radius > 26 ? '11' : '9'}
-                        fontWeight="bold"
-                        textAnchor="middle"
-                        y="4"
+                        x={-halfW + 11}
+                        y={-halfH + (compact ? 14 : 17)}
+                        fill={accentColor}
+                        fontFamily="IBM Plex Mono"
+                        fontSize={compact ? '7.2' : '8'}
+                        fontWeight="700"
+                        letterSpacing="0.06em"
                       >
-                        {node.type === 'outcome' ? 'SIF' : node.type.toUpperCase().slice(0, 3)}
+                        {badgeLabel}
                       </text>
+                      <circle
+                        cx={halfW - 11}
+                        cy={-halfH + (compact ? 11.5 : 14)}
+                        r="2.8"
+                        fill={accentColor}
+                        className={node.status === 'failed' || node.status === 'critical' ? 'animate-pulse' : undefined}
+                      />
+                      {/* Main title */}
                       <text
-                        fill="#dfe2ee"
+                        x={-halfW + 11}
+                        y={compact ? 2.5 : 3}
+                        fill="#f8fafc"
                         fontFamily="Inter"
-                        fontSize="10"
+                        fontSize={compact ? '10.8' : '12'}
                         fontWeight="600"
-                        textAnchor="middle"
-                        y={radius + 14}
-                        className="pointer-events-none drop-shadow-md"
+                        className="select-none pointer-events-none"
                       >
-                        {node.name.length > 20 ? `${node.name.slice(0, 18)}...` : node.name}
+                        {node.name.length > 18 ? `${node.name.slice(0, 17)}…` : node.name}
                       </text>
+                      {/* Bottom metric / status tag */}
+                      <text
+                        x={-halfW + 11}
+                        y={halfH - (compact ? 8 : 11)}
+                        fill="#94a3b8"
+                        fontFamily="IBM Plex Mono"
+                        fontSize={compact ? '7.8' : '8.5'}
+                        fontWeight="500"
+                        className="select-none pointer-events-none"
+                      >
+                        {`${probLabel}${node.metrics?.incidentsCount && node.metrics.incidentsCount !== 'N/A' ? ` · ${node.metrics.incidentsCount} ev` : ''}`}
+                      </text>
+                      {/* Left & Right React-Flow connection ports */}
+                      <circle cx={-halfW} cy="0" r="3.5" fill="#0b1323" stroke={accentColor} strokeWidth="1.5" />
+                      <circle cx={halfW} cy="0" r="3.5" fill="#0b1323" stroke={accentColor} strokeWidth="1.5" />
                     </g>
                   );
                 })}
@@ -632,7 +847,7 @@ export const KnowledgeGraphPage: React.FC = () => {
             </svg>
 
             {/* Panning & Zoom Status Badge */}
-            <div className="absolute bottom-3 right-3 bg-surface-container-highest/80 backdrop-blur px-2.5 py-1 rounded text-[11px] font-mono text-on-surface-variant flex items-center gap-2 pointer-events-none border border-surface-container-high/40">
+            <div className="absolute top-3 right-3 bg-surface-container-highest/80 backdrop-blur px-2.5 py-1 rounded text-[11px] font-mono text-on-surface-variant flex items-center gap-2 pointer-events-none border border-surface-container-high/40">
               <span className="material-symbols-outlined text-[14px] text-primary">pan_tool</span>
               <span>Drag canvas to pan • Scroll to zoom</span>
               {(pan.x !== 0 || pan.y !== 0 || zoomLevel !== 1) && (

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { api, FacilityItem } from '../services/api';
 import { SiteAsset } from '../types';
 import { ChartHoverLayer, TooltipCard, TooltipLabel, TooltipRow } from '../components/charts/ChartHoverLayer';
+import { buildMonotoneAreaPath, buildMonotoneCurvePath } from '../components/charts/chartCurves';
 import { SeverityBadge, SeverityTone, toneFromLabel } from '../components/ui/Severity';
 import { Disclosure } from '../components/ui/Disclosure';
 
@@ -761,37 +762,50 @@ export const RiskIntelligencePage: React.FC = () => {
                     const y = height - paddingY - (normalizedRisk / 100) * usableHeight;
                     return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), risk: pt.risk, timestamp: pt.timestamp };
                   });
-                  const pathD = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
-                  const areaD = `${pathD} L${width},${height} L0,${height} Z`;
+                  const pathD = buildMonotoneCurvePath(points);
+                  const areaD = buildMonotoneAreaPath(points, height);
 
                   return (
                     <ChartHoverLayer
                       points={points}
                       viewBoxWidth={width}
                       viewBoxHeight={height}
-                      className="w-full h-32"
+                      className="w-full h-36"
                       renderTooltip={(p) => (
                         <TooltipCard>
                           <TooltipLabel>{p.timestamp ?? 'N/A'}</TooltipLabel>
-                          <TooltipRow label="Risk Density" value={p.risk != null ? `${p.risk}%` : 'N/A'} />
+                          <TooltipRow
+                            label="Risk Density"
+                            value={p.risk != null ? `${p.risk}%` : 'N/A'}
+                            valueClassName={p.risk != null && p.risk >= 65 ? 'text-rose-300' : p.risk != null && p.risk >= 35 ? 'text-sky-300' : 'text-slate-100'}
+                          />
                         </TooltipCard>
                       )}
                     >
                       {({ hoveredIndex }) => (
-                        <svg className="w-full h-32" preserveAspectRatio="none" viewBox="0 0 400 120">
-                          <line stroke="#262a33" strokeDasharray="2 2" strokeWidth="1" x1="0" x2="400" y1="20" y2="20" />
-                          <line stroke="#262a33" strokeDasharray="2 2" strokeWidth="1" x1="0" x2="400" y1="60" y2="60" />
-                          <line stroke="#262a33" strokeDasharray="2 2" strokeWidth="1" x1="0" x2="400" y1="100" y2="100" />
+                        <svg className="w-full h-36 overflow-visible" preserveAspectRatio="none" viewBox="0 0 400 120">
+                          <line stroke="#243147" strokeDasharray="3 4" strokeWidth="1" x1="0" x2="400" y1="20" y2="20" />
+                          <line stroke="#243147" strokeDasharray="3 4" strokeWidth="1" x1="0" x2="400" y1="60" y2="60" />
+                          <line stroke="#243147" strokeDasharray="3 4" strokeWidth="1" x1="0" x2="400" y1="100" y2="100" />
                           <defs>
                             <linearGradient id="riskChartGrad" x1="0" x2="0" y1="0" y2="1">
-                              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.3" />
+                              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.38" />
+                              <stop offset="65%" stopColor="#38bdf8" stopOpacity="0.08" />
                               <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
                             </linearGradient>
+                            <filter id="riskLineGlow" x="-5%" y="-30%" width="110%" height="160%">
+                              <feGaussianBlur stdDeviation="2.5" result="blur" />
+                              <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                              </feMerge>
+                            </filter>
                           </defs>
                           {hoveredIndex != null && points[hoveredIndex] && (
                             <line
-                              stroke="#38bdf8"
-                              strokeOpacity="0.35"
+                              stroke="#7dd3fc"
+                              strokeDasharray="3 3"
+                              strokeOpacity="0.55"
                               strokeWidth="1.5"
                               x1={points[hoveredIndex].x}
                               x2={points[hoveredIndex].x}
@@ -800,21 +814,26 @@ export const RiskIntelligencePage: React.FC = () => {
                             />
                           )}
                           <path d={areaD} fill="url(#riskChartGrad)" />
-                          <path d={pathD} fill="none" stroke="#38bdf8" strokeWidth="2.5" />
-                          {points.map((p, i) => (
-                            (i === 0 || i === points.length - 1 || p.risk >= 65 || hoveredIndex === i) ? (
+                          <path d={pathD} fill="none" stroke="#38bdf8" strokeWidth="2.75" strokeLinecap="round" filter="url(#riskLineGlow)" />
+                          {points.map((p, i) => {
+                            const isHigh = p.risk >= 65;
+                            const isMod = p.risk >= 35 && p.risk < 65;
+                            const isActive = hoveredIndex === i;
+                            const dotFill = isHigh ? '#f87171' : isMod ? '#38bdf8' : '#f1f5f9';
+                            const dotStroke = isActive ? '#ffffff' : isHigh ? '#7f1d1d' : '#0b1323';
+                            return (i === 0 || i === points.length - 1 || isHigh || isActive) ? (
                               <circle
                                 key={i}
                                 cx={p.x}
                                 cy={p.y}
-                                fill={hoveredIndex === i ? '#38bdf8' : '#ffb4ab'}
-                                r={hoveredIndex === i ? 5 : 3.5}
-                                stroke={hoveredIndex === i ? '#0a0e16' : '#93000a'}
-                                strokeWidth="1.5"
+                                fill={dotFill}
+                                r={isActive ? 5.5 : 3.5}
+                                stroke={dotStroke}
+                                strokeWidth={isActive ? 2.2 : 1.5}
                                 className="transition-all duration-100"
                               />
-                            ) : null
-                          ))}
+                            ) : null;
+                          })}
                         </svg>
                       )}
                     </ChartHoverLayer>
@@ -926,15 +945,15 @@ export const RiskIntelligencePage: React.FC = () => {
                     const isHotspot = row.level === 4 && freqLevel === 4;
                     const isSelected = selectedMatrixCell?.consequence === row.level && selectedMatrixCell?.frequency === freqLevel;
 
-                    let bgClass = 'bg-surface-container text-on-surface-variant';
+                    let bgClass = 'bg-white/[0.06] text-slate-200 border border-white/10';
                     if (row.level >= 4 && freqLevel >= 4) {
                       bgClass = isHotspot
-                        ? 'bg-error text-on-error font-bold shadow-md animate-pulse'
-                        : 'bg-error-container text-on-error-container font-bold';
+                        ? 'bg-rose-500 text-white font-bold shadow-[0_0_16px_rgba(244,63,94,0.45)] animate-pulse border border-rose-300/60'
+                        : 'bg-rose-950/80 text-rose-200 font-bold border border-rose-500/40';
                     } else if (count > 80) {
-                      bgClass = 'bg-amber-950/60 text-amber-300 font-semibold';
+                      bgClass = 'bg-sky-900/65 text-sky-200 font-semibold border border-sky-400/35';
                     } else if (count > 40) {
-                      bgClass = 'bg-surface-container-high text-on-surface';
+                      bgClass = 'bg-sky-950/55 text-sky-300 border border-sky-500/25';
                     }
 
                     return (
@@ -948,8 +967,8 @@ export const RiskIntelligencePage: React.FC = () => {
                             label: `[C${row.level} × F${freqLevel}] ${row.level >= 4 ? 'CRITICAL' : row.level === 3 ? 'MODERATE' : 'LOW'}`
                           })
                         }
-                        className={`h-10 rounded flex flex-col items-center justify-center font-label-code-sm text-label-code-sm transition-all cursor-pointer hover:scale-105 ${bgClass} ${
-                          isSelected ? 'ring-2 ring-primary scale-105' : ''
+                        className={`h-10 rounded-lg flex flex-col items-center justify-center font-label-code-sm text-label-code-sm transition-all cursor-pointer hover:scale-[1.04] hover:border-sky-300/70 ${bgClass} ${
+                          isSelected ? 'ring-2 ring-white scale-[1.04]' : ''
                         }`}
                       >
                         <span>{count}</span>
@@ -983,16 +1002,16 @@ export const RiskIntelligencePage: React.FC = () => {
                 RISK CALIBRATION:
               </span>
               <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded bg-surface-container"></span>
-                <span className="font-label-code-sm text-label-code-sm text-on-surface-variant">Low (&lt;20)</span>
+                <span className="w-3 h-3 rounded bg-white/15 border border-white/25"></span>
+                <span className="font-label-code-sm text-label-code-sm text-slate-200">Low (&lt;20)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded bg-amber-950/70"></span>
-                <span className="font-label-code-sm text-label-code-sm text-amber-300">Moderate</span>
+                <span className="w-3 h-3 rounded bg-sky-900/75 border border-sky-400/40"></span>
+                <span className="font-label-code-sm text-label-code-sm text-sky-300">Moderate</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded bg-error-container"></span>
-                <span className="font-label-code-sm text-label-code-sm text-error">Critical Zone</span>
+                <span className="w-3 h-3 rounded bg-rose-950/90 border border-rose-500/50"></span>
+                <span className="font-label-code-sm text-label-code-sm text-rose-300">Critical Zone</span>
               </div>
             </div>
             {selectedMatrixCell ? (

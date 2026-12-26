@@ -197,7 +197,7 @@ export const ReportAnalyzerPage: React.FC = () => {
           return {
             title: b.name,
             badge: `${b.status} BARRIER`,
-            badgeClass: b.status === 'FAILED' || b.status === 'BYPASSED' ? 'bg-rose-950 text-rose-300' : 'bg-emerald-950 text-emerald-300',
+            badgeClass: b.status === 'FAILED' || b.status === 'BYPASSED' ? 'bg-rose-950 text-rose-300' : 'bg-white/10 text-white border border-white/25',
             icon: 'shield_locked',
             text: b.description || 'Pre-event operational barrier record.'
           };
@@ -216,7 +216,7 @@ export const ReportAnalyzerPage: React.FC = () => {
           return {
             title: b.name,
             badge: `${b.status} BARRIER`,
-            badgeClass: b.status === 'FAILED' || b.status === 'BYPASSED' ? 'bg-rose-950 text-rose-300' : 'bg-emerald-950 text-emerald-300',
+            badgeClass: b.status === 'FAILED' || b.status === 'BYPASSED' ? 'bg-rose-950 text-rose-300' : 'bg-white/10 text-white border border-white/25',
             icon: 'lock_open',
             text: b.description || 'Secondary operational defense boundary.'
           };
@@ -235,7 +235,7 @@ export const ReportAnalyzerPage: React.FC = () => {
           return {
             title: m.name,
             badge: `${m.status} MITIGATION`,
-            badgeClass: m.status === 'EFFECTIVE' ? 'bg-emerald-950 text-emerald-300' : 'bg-surface-bright text-on-surface',
+            badgeClass: m.status === 'EFFECTIVE' ? 'bg-white/10 text-white border border-white/25' : 'bg-surface-bright text-on-surface',
             icon: 'front_hand',
             text: m.description || 'Mitigating action arrested exposure sequence.'
           };
@@ -254,7 +254,7 @@ export const ReportAnalyzerPage: React.FC = () => {
           return {
             title: m.name,
             badge: `${m.status} MITIGATION`,
-            badgeClass: m.status === 'EFFECTIVE' ? 'bg-emerald-950 text-emerald-300' : 'bg-surface-bright text-on-surface',
+            badgeClass: m.status === 'EFFECTIVE' ? 'bg-white/10 text-white border border-white/25' : 'bg-surface-bright text-on-surface',
             icon: 'emergency',
             text: m.description || 'Secondary mitigation control posture.'
           };
@@ -281,7 +281,7 @@ export const ReportAnalyzerPage: React.FC = () => {
         return {
           title: h?.name ? `Root Threat: ${h.name}` : 'Root Threat: Not identified',
           badge: h ? 'PRIMARY THREAT VECTOR' : 'NOT RECORDED',
-          badgeClass: 'bg-amber-950 text-amber-300',
+          badgeClass: 'bg-sky-950/70 text-sky-300 border border-sky-400/30',
           icon: 'warning',
           text: h?.threshold ? `Threshold parameter: ${h.threshold}` : 'No threshold parameter recorded.'
         };
@@ -291,7 +291,7 @@ export const ReportAnalyzerPage: React.FC = () => {
         return {
           title: h?.name ? `Root Threat: ${h.name}` : 'Root Threat: Not identified',
           badge: h ? 'SECONDARY THREAT VECTOR' : 'NOT RECORDED',
-          badgeClass: 'bg-amber-950 text-amber-300',
+          badgeClass: 'bg-sky-950/70 text-sky-300 border border-sky-400/30',
           icon: 'fluid',
           text: h?.threshold ? `Threshold parameter: ${h.threshold}` : 'No threshold parameter recorded.'
         };
@@ -301,7 +301,7 @@ export const ReportAnalyzerPage: React.FC = () => {
         return {
           title: c?.title ? `Mitigated Outcome: ${c.title}` : 'Mitigated Outcome: Not identified',
           badge: c ? 'CONTROLLED TERMINATION' : 'NOT RECORDED',
-          badgeClass: 'bg-emerald-950 text-emerald-300',
+          badgeClass: 'bg-white/10 text-white border border-white/25',
           icon: 'task_alt',
           text: c?.regulatoryTier ? `Operational tier: ${c.regulatoryTier}` : 'No regulatory tier data recorded.'
         };
@@ -334,9 +334,11 @@ export const ReportAnalyzerPage: React.FC = () => {
   const sifLevel = analysisResult?.sifPotential;
   const sifLevelLabel = sifLevel ? sifLevel.charAt(0) + sifLevel.slice(1).toLowerCase() : '';
   const sifTone =
-    sifLevel === 'CRITICAL' || sifLevel === 'HIGH' || sifLevel === 'MODERATE'
+    sifLevel === 'CRITICAL' || sifLevel === 'HIGH'
       ? { ring: 'text-rose-500', text: 'text-error', dot: 'bg-error', border: 'border-error/40' }
-      : { ring: 'text-primary-container', text: 'text-primary', dot: 'bg-primary-container', border: 'border-surface-container-high/40' };
+      : sifLevel === 'MODERATE'
+      ? { ring: 'text-sky-400', text: 'text-sky-300', dot: 'bg-sky-400', border: 'border-sky-400/40' }
+      : { ring: 'text-slate-100', text: 'text-slate-100', dot: 'bg-white', border: 'border-white/25' };
   const failedBarriers = (analysisResult?.barrierFailures || []).filter((b) => b.status === 'FAILED' || b.status === 'BYPASSED');
   const topPrecursors = [...(analysisResult?.precursors || [])].sort((a, b) => (b.weight ?? 0) - (a.weight ?? 0)).slice(0, 3);
   const failedBarrierCount = (analysisResult?.barrierFailures || []).filter((b) => b.status === 'FAILED' || b.status === 'BYPASSED').length;
@@ -372,9 +374,9 @@ export const ReportAnalyzerPage: React.FC = () => {
           <div
             className={`flex items-center gap-space-xs px-space-md py-1.5 rounded-lg border ${
               auditStatus === 'committed'
-                ? 'bg-emerald-950/70 border-emerald-500/40 text-emerald-300'
+                ? 'bg-white/10 border-white/25 text-white'
                 : auditStatus === 'reclassified'
-                ? 'bg-amber-950/70 border-amber-500/40 text-amber-300'
+                ? 'bg-sky-950/70 border-sky-500/40 text-sky-300'
                 : auditStatus === 'escalated'
                 ? 'bg-rose-950/70 border-rose-500/40 text-rose-300'
                 : 'bg-surface-container-high text-on-surface-variant border-surface-container-high'
@@ -739,12 +741,12 @@ export const ReportAnalyzerPage: React.FC = () => {
                         : 'bg-rose-950/70 text-rose-300 hover:bg-rose-900'
                       : tok.type === 'barrier-breach'
                       ? isSelected
-                        ? 'ring-2 ring-amber-400 bg-amber-900 text-amber-200'
-                        : 'bg-amber-950/70 text-amber-300 hover:bg-amber-900'
+                        ? 'ring-2 ring-sky-400 bg-sky-900 text-sky-100'
+                        : 'bg-sky-950/70 text-sky-300 hover:bg-sky-900'
                       : tok.type === 'mitigating-action'
                       ? isSelected
-                        ? 'ring-2 ring-sky-400 bg-sky-900 text-sky-200'
-                        : 'bg-sky-950/70 text-sky-300 hover:bg-sky-900'
+                        ? 'ring-2 ring-white bg-white/20 text-white'
+                        : 'bg-white/10 text-slate-100 hover:bg-white/20'
                       : isSelected
                       ? 'ring-2 ring-primary bg-primary/40 text-on-surface'
                       : 'bg-surface-container-high text-primary hover:bg-surface-bright';
@@ -753,9 +755,9 @@ export const ReportAnalyzerPage: React.FC = () => {
                     tok.type === 'critical-precursor'
                       ? 'bg-rose-400 animate-pulse'
                       : tok.type === 'barrier-breach'
-                      ? 'bg-amber-400'
-                      : tok.type === 'mitigating-action'
                       ? 'bg-sky-400'
+                      : tok.type === 'mitigating-action'
+                      ? 'bg-white'
                       : 'bg-primary';
 
                   return (
@@ -779,10 +781,10 @@ export const ReportAnalyzerPage: React.FC = () => {
                   <span className="w-2 h-2 rounded bg-rose-500"></span> SIF Precursor (Critical)
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded bg-amber-500"></span> Barrier Deviation
+                  <span className="w-2 h-2 rounded bg-sky-400"></span> Barrier Deviation
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded bg-sky-400"></span> Mitigating Action
+                  <span className="w-2 h-2 rounded bg-white"></span> Mitigating Action
                 </span>
               </div>
               <span className="text-outline">
@@ -921,7 +923,7 @@ export const ReportAnalyzerPage: React.FC = () => {
               </div>
               <div className="px-space-md py-1.5 rounded-lg bg-surface-container flex flex-wrap items-center justify-between gap-x-space-sm gap-y-0.5 border border-surface-container-high/40">
                 <span className="font-body-sm text-body-sm text-outline">Barriers impaired</span>
-                <span className={`font-label-code-md text-label-code-md font-semibold ${failedBarrierCount > 0 ? 'text-error' : impairedBarrierCount > 0 ? 'text-amber-300' : 'text-on-surface'}`}>
+                <span className={`font-label-code-md text-label-code-md font-semibold ${failedBarrierCount > 0 ? 'text-error' : impairedBarrierCount > 0 ? 'text-sky-300' : 'text-white'}`}>
                   {analysisResult?.barrierFailures ? impairedBarrierCount : 'N/A'}
                 </span>
               </div>
@@ -1071,12 +1073,12 @@ export const ReportAnalyzerPage: React.FC = () => {
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-space-xs">
-                  <span className="material-symbols-outlined text-amber-400 text-[18px]">flag</span>
+                  <span className="material-symbols-outlined text-sky-400 text-[18px]">flag</span>
                   <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
                     Precursor Flags
                   </span>
                 </div>
-                <span className="font-label-code-sm text-label-code-sm px-2 py-0.5 rounded-full bg-amber-950/60 text-amber-300 font-semibold">
+                <span className="font-label-code-sm text-label-code-sm px-2 py-0.5 rounded-full bg-sky-950/60 text-sky-300 border border-sky-400/30 font-semibold">
                   {analysisResult?.precursors ? `${analysisResult.precursors.length} Patterns` : 'N/A'}
                 </span>
               </div>
@@ -1088,7 +1090,7 @@ export const ReportAnalyzerPage: React.FC = () => {
                       key={i}
                       className="p-space-sm rounded-lg bg-surface-container flex items-start gap-space-sm"
                     >
-                      <span className="material-symbols-outlined text-amber-400 text-[16px] shrink-0 mt-0.5">
+                      <span className="material-symbols-outlined text-sky-400 text-[16px] shrink-0 mt-0.5">
                         error_outline
                       </span>
                       <div className="flex flex-col min-w-0">
@@ -1112,7 +1114,7 @@ export const ReportAnalyzerPage: React.FC = () => {
                 <span className="font-label-code-sm text-label-code-sm text-on-surface-variant font-medium">
                   Causal Vector
                 </span>
-                <span className="font-label-code-md text-label-code-md text-amber-400 font-semibold">
+                <span className="font-label-code-md text-label-code-md text-sky-400 font-semibold">
                   {analysisResult?.precursors?.[0]?.weight !== undefined ? `Weight Index: ${analysisResult.precursors[0].weight}` : (analysisResult ? 'Not Recorded' : 'N/A')}
                 </span>
               </div>
@@ -1153,8 +1155,8 @@ export const ReportAnalyzerPage: React.FC = () => {
                           b.status === 'FAILED'
                             ? 'bg-rose-950/80 text-rose-300'
                             : b.status === 'BYPASSED'
-                            ? 'bg-amber-950/80 text-amber-300'
-                            : 'bg-emerald-950/80 text-emerald-300'
+                            ? 'bg-sky-950/80 text-sky-300'
+                            : 'bg-white/10 text-white'
                         }`}
                       >
                         {b.status}
@@ -1213,7 +1215,7 @@ export const ReportAnalyzerPage: React.FC = () => {
                   <span className="font-body-sm text-body-sm text-on-surface">
                     Regulatory Reporting Tier
                   </span>
-                  <span className="font-label-code-sm text-label-code-sm text-amber-300 font-medium">
+                  <span className="font-label-code-sm text-label-code-sm text-sky-300 font-medium">
                     {analysisResult?.consequences?.[0]?.regulatoryTier || 'N/A'}
                   </span>
                 </div>
@@ -1223,7 +1225,7 @@ export const ReportAnalyzerPage: React.FC = () => {
                 <span className="font-label-code-sm text-label-code-sm text-on-surface-variant font-medium">
                   Intervention Action
                 </span>
-                <span className="font-label-code-md text-label-code-md text-emerald-400 font-semibold">
+                <span className="font-label-code-md text-label-code-md text-white font-semibold">
                   {analysisResult ? 'Precursor Isolated' : 'N/A'}
                 </span>
               </div>
@@ -1250,201 +1252,206 @@ export const ReportAnalyzerPage: React.FC = () => {
 
             {/* SVG Flow Container with Interactive Nodes */}
             <div className="relative w-full rounded-xl bg-surface-container-lowest p-space-md overflow-x-auto shadow-inner border border-surface-container-high/30">
-              <div className="min-w-[620px]">
-                <svg className="w-full h-44" fill="none" viewBox="0 0 620 170">
-                  {/* Grid Delimiter Guides */}
-                  <line
-                    className="text-surface-bright opacity-40"
-                    stroke="currentColor"
-                    strokeDasharray="4 4"
-                    x1="20"
-                    x2="600"
-                    y1="85"
-                    y2="85"
-                  />
-                  <line
-                    className="text-surface-bright opacity-50"
-                    stroke="currentColor"
-                    strokeDasharray="2 2"
-                    x1="310"
-                    x2="310"
-                    y1="15"
-                    y2="155"
-                  />
+              <div className="min-w-[500px] md:min-w-0">
+                <svg className="w-full h-auto max-h-[230px]" fill="none" viewBox="0 0 660 190">
+                  <defs>
+                    <pattern id="btGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <circle cx="1" cy="1" r="0.8" fill="#243147" />
+                    </pattern>
+                    <filter id="bowtieShadow" x="-15%" y="-20%" width="130%" height="150%">
+                      <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#000000" floodOpacity="0.5" />
+                    </filter>
+                    <filter id="btPulseGlow" x="-100%" y="-100%" width="300%" height="300%">
+                      <feGaussianBlur stdDeviation="2.5" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                    <marker id="btArrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
+                    </marker>
+                    <marker id="btArrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                    </marker>
+                    <marker id="btArrowWhite" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e2e8f0" />
+                    </marker>
+                  </defs>
 
-                  {/* Left Branch Lines (Threat to Top Event) */}
-                  <path d="M 90 40 L 190 40 L 310 85" stroke="#f43f5e" strokeWidth="2" strokeOpacity="0.6" />
-                  <path d="M 90 130 L 190 130 L 310 85" stroke="#f43f5e" strokeWidth="2" strokeOpacity="0.6" />
+                  <rect width="660" height="190" rx="8" fill="url(#btGrid)" opacity="0.55" />
 
-                  {/* Right Branch Lines (Top Event to Consequence) */}
-                  <path d="M 310 85 L 430 40 L 530 40" stroke="#10b981" strokeWidth="2" strokeOpacity="0.6" />
-                  <path d="M 310 85 L 430 130 L 530 130" stroke="#353942" strokeWidth="2" />
+                  {/* Column labels */}
+                  <text x="58" y="16" textAnchor="middle" fill="#64748b" fontFamily="IBM Plex Mono" fontSize="7.5" fontWeight="600" letterSpacing="0.08em">THREATS</text>
+                  <text x="198" y="16" textAnchor="middle" fill="#64748b" fontFamily="IBM Plex Mono" fontSize="7.5" fontWeight="600" letterSpacing="0.08em">PREVENTION</text>
+                  <text x="330" y="16" textAnchor="middle" fill="#7dd3fc" fontFamily="IBM Plex Mono" fontSize="7.5" fontWeight="600" letterSpacing="0.08em">TOP EVENT</text>
+                  <text x="462" y="16" textAnchor="middle" fill="#64748b" fontFamily="IBM Plex Mono" fontSize="7.5" fontWeight="600" letterSpacing="0.08em">MITIGATION</text>
+                  <text x="602" y="16" textAnchor="middle" fill="#64748b" fontFamily="IBM Plex Mono" fontSize="7.5" fontWeight="600" letterSpacing="0.08em">OUTCOMES</text>
+
+                  {/* Center delimiter guide */}
+                  <line stroke="#38bdf8" strokeOpacity="0.22" strokeDasharray="3 4" x1="330" x2="330" y1="22" y2="178" />
+
+                  {/* Smooth S-curve connectors with directional arrows */}
+                  <path d="M 104 56 L 140 56" stroke="#f87171" strokeWidth="2" strokeOpacity="0.7" markerEnd="url(#btArrowRed)" />
+                  <path d="M 104 146 L 140 146" stroke="#38bdf8" strokeWidth="2" strokeOpacity="0.7" markerEnd="url(#btArrowBlue)" />
+                  <path d="M 254 56 C 280 56, 282 101, 297 101" stroke="#f87171" strokeWidth="2.2" strokeOpacity="0.8" markerEnd="url(#btArrowRed)" />
+                  <path d="M 254 146 C 280 146, 282 101, 297 101" stroke="#38bdf8" strokeWidth="2.2" strokeOpacity="0.75" markerEnd="url(#btArrowBlue)" />
+
+                  <path d="M 362 101 C 378 101, 380 56, 404 56" stroke="#e2e8f0" strokeWidth="2.2" strokeOpacity="0.8" markerEnd="url(#btArrowWhite)" />
+                  <path d="M 362 101 C 378 101, 380 146, 404 146" stroke="#f87171" strokeWidth="2" strokeOpacity="0.65" markerEnd="url(#btArrowRed)" />
+                  <path d="M 518 56 L 552 56" stroke="#e2e8f0" strokeWidth="2" strokeOpacity="0.75" markerEnd="url(#btArrowWhite)" />
+                  <path d="M 518 146 L 552 146" stroke="#f87171" strokeWidth="2" strokeOpacity="0.65" markerEnd="url(#btArrowRed)" />
+
+                  {/* Subtle animated signal pulses */}
+                  <circle r="2.6" fill="#f87171" filter="url(#btPulseGlow)">
+                    <animateMotion dur="2.1s" repeatCount="indefinite" path="M 254 56 C 280 56, 282 101, 297 101" />
+                  </circle>
+                  <circle r="2.6" fill="#38bdf8" filter="url(#btPulseGlow)">
+                    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 254 146 C 280 146, 282 101, 297 101" />
+                  </circle>
+                  <circle r="2.6" fill="#f87171" filter="url(#btPulseGlow)">
+                    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 362 101 C 378 101, 380 146, 404 146" />
+                  </circle>
 
                   {/* Threat Nodes Left */}
-                  <g className="cursor-pointer" onClick={() => setSelectedBarrierNode('threat_1')}>
-                    <rect
-                      className="fill-surface-container hover:fill-surface-container-high transition-colors"
-                      height="32"
-                      rx="4"
-                      width="85"
-                      x="10"
-                      y="24"
-                    />
-                    <text fill="#dfe2ee" fontFamily="IBM Plex Mono" fontSize="9" fontWeight="600" textAnchor="middle" x="52" y="44">
+                  <g className="cursor-pointer group" filter="url(#bowtieShadow)" onClick={() => setSelectedBarrierNode('threat_1')}>
+                    <rect className="fill-[#0e192b] group-hover:fill-[#172740] transition-colors stroke-sky-400/40" height="40" rx="8" width="92" x="12" y="36" />
+                    <rect fill="#38bdf8" height="40" rx="2" width="3" x="12" y="36" />
+                    <circle cx="104" cy="56" r="2.8" fill="#0e192b" stroke="#f87171" strokeWidth="1.4" />
+                    <text fill="#f1f5f9" fontFamily="IBM Plex Mono" fontSize="8.5" fontWeight="600" textAnchor="middle" x="59" y="59">
                       {(analysisResult?.hazards?.[0]?.name ? analysisResult.hazards[0].name.slice(0, 13) : (analysisResult ? 'NOT RECORDED' : 'AWAITING')).toUpperCase()}
                     </text>
                   </g>
 
-                  <g className="cursor-pointer" onClick={() => setSelectedBarrierNode('threat_2')}>
-                    <rect
-                      className="fill-surface-container hover:fill-surface-container-high transition-colors"
-                      height="32"
-                      rx="4"
-                      width="85"
-                      x="10"
-                      y="114"
-                    />
-                    <text fill="#dfe2ee" fontFamily="IBM Plex Mono" fontSize="9" fontWeight="600" textAnchor="middle" x="52" y="134">
+                  <g className="cursor-pointer group" filter="url(#bowtieShadow)" onClick={() => setSelectedBarrierNode('threat_2')}>
+                    <rect className="fill-[#0e192b] group-hover:fill-[#172740] transition-colors stroke-sky-400/40" height="40" rx="8" width="92" x="12" y="126" />
+                    <rect fill="#38bdf8" height="40" rx="2" width="3" x="12" y="126" />
+                    <circle cx="104" cy="146" r="2.8" fill="#0e192b" stroke="#38bdf8" strokeWidth="1.4" />
+                    <text fill="#f1f5f9" fontFamily="IBM Plex Mono" fontSize="8.5" fontWeight="600" textAnchor="middle" x="59" y="149">
                       {(analysisResult?.hazards?.[1]?.name ? analysisResult.hazards[1].name.slice(0, 13) : (analysisResult ? 'NOT RECORDED' : 'AWAITING')).toUpperCase()}
                     </text>
                   </g>
 
                   {/* Prevention Barrier 1 */}
-                  <g className="cursor-pointer group" onClick={() => setSelectedBarrierNode('barrier_prevention_1')}>
+                  <g className="cursor-pointer group" filter="url(#bowtieShadow)" onClick={() => setSelectedBarrierNode('barrier_prevention_1')}>
                     <rect
                       className={`transition-colors ${
                         selectedBarrierNode === 'barrier_prevention_1' || selectedBarrierNode === 'barrier_gas'
-                          ? 'fill-rose-900 stroke-rose-400 stroke-2'
-                          : 'fill-rose-950/80 stroke-rose-500'
+                          ? 'fill-[#4a121f] stroke-rose-400 stroke-2'
+                          : 'fill-[#280e16] stroke-rose-500/75 group-hover:fill-[#38121e]'
                       }`}
-                      height="36"
-                      rx="4"
-                      width="105"
-                      x="140"
-                      y="22"
+                      height="44"
+                      rx="9"
+                      width="110"
+                      x="144"
+                      y="34"
                     />
-                    <text fill="#ffb4ab" fontFamily="Inter" fontSize="9" fontWeight="600" textAnchor="middle" x="192" y="38">
+                    <text fill="#fecaca" fontFamily="Inter" fontSize="9.5" fontWeight="600" textAnchor="middle" x="199" y="53">
                       {(analysisResult?.barrierFailures?.[0]?.name || (analysisResult ? 'Not identified' : 'Awaiting')).slice(0, 16)}
                     </text>
-                    <text fill="#fca5a5" fontFamily="IBM Plex Mono" fontSize="8" textAnchor="middle" x="192" y="50">
-                      [{analysisResult?.barrierFailures?.[0]?.status || (analysisResult ? 'Not available' : 'N/A')}]
+                    <text fill="#f87171" fontFamily="IBM Plex Mono" fontSize="7.5" fontWeight="600" textAnchor="middle" x="199" y="67">
+                      {analysisResult?.barrierFailures?.[0]?.status || (analysisResult ? 'NOT AVAILABLE' : 'N/A')}
                     </text>
                   </g>
 
                   {/* Prevention Barrier 2 */}
-                  <g className="cursor-pointer group" onClick={() => setSelectedBarrierNode('barrier_prevention_2')}>
+                  <g className="cursor-pointer group" filter="url(#bowtieShadow)" onClick={() => setSelectedBarrierNode('barrier_prevention_2')}>
                     <rect
                       className={`transition-colors ${
                         selectedBarrierNode === 'barrier_prevention_2' || selectedBarrierNode === 'barrier_loto'
-                          ? 'fill-rose-900 stroke-rose-400 stroke-2'
-                          : 'fill-rose-950/80 stroke-rose-500'
+                          ? 'fill-[#4a121f] stroke-rose-400 stroke-2'
+                          : 'fill-[#280e16] stroke-rose-500/75 group-hover:fill-[#38121e]'
                       }`}
-                      height="36"
-                      rx="4"
-                      width="105"
-                      x="140"
-                      y="112"
+                      height="44"
+                      rx="9"
+                      width="110"
+                      x="144"
+                      y="124"
                     />
-                    <text fill="#ffb4ab" fontFamily="Inter" fontSize="9" fontWeight="600" textAnchor="middle" x="192" y="128">
+                    <text fill="#fecaca" fontFamily="Inter" fontSize="9.5" fontWeight="600" textAnchor="middle" x="199" y="143">
                       {(analysisResult?.barrierFailures?.[1]?.name || (analysisResult ? 'Not identified' : 'Awaiting')).slice(0, 16)}
                     </text>
-                    <text fill="#fca5a5" fontFamily="IBM Plex Mono" fontSize="8" textAnchor="middle" x="192" y="140">
-                      [{analysisResult?.barrierFailures?.[1]?.status || (analysisResult ? 'Not available' : 'N/A')}]
+                    <text fill="#f87171" fontFamily="IBM Plex Mono" fontSize="7.5" fontWeight="600" textAnchor="middle" x="199" y="157">
+                      {analysisResult?.barrierFailures?.[1]?.status || (analysisResult ? 'NOT AVAILABLE' : 'N/A')}
                     </text>
                   </g>
 
-                  {/* Central Top Event (Knot) */}
-                  <g className="cursor-pointer group" onClick={() => setSelectedBarrierNode('top_event')}>
-                    <circle
-                      className="fill-surface-container-high group-hover:fill-surface-bright transition-colors stroke-primary"
-                      cx="310"
-                      cy="85"
-                      r="28"
-                    />
-                    <circle className="fill-rose-500/20 stroke-rose-500 animate-pulse" cx="310" cy="85" r="12" />
-                    <text fill="#dfe2ee" fontFamily="Inter" fontSize="8" fontWeight="700" textAnchor="middle" x="310" y="81">
+                  {/* Central Top Event Hub (Knot) */}
+                  <g className="cursor-pointer group" filter="url(#bowtieShadow)" onClick={() => setSelectedBarrierNode('top_event')}>
+                    <circle className="fill-rose-500/10 stroke-rose-400/40" strokeDasharray="3 3" cx="330" cy="101" r="38" />
+                    <circle className="fill-[#0c1a2e] group-hover:fill-[#142742] transition-colors stroke-sky-400" strokeWidth="2.2" cx="330" cy="101" r="31" />
+                    <circle className="fill-rose-500/20 stroke-rose-500 animate-pulse" cx="330" cy="101" r="16" />
+                    <text fill="#ffffff" fontFamily="Inter" fontSize="8" fontWeight="700" textAnchor="middle" x="330" y="97">
                       TOP EVENT
                     </text>
-                    <text fill="#38bdf8" fontFamily="IBM Plex Mono" fontSize="7" textAnchor="middle" x="310" y="93">
-                      {(analysisResult?.title ? analysisResult.title.slice(0, 14) : (analysisResult ? 'Not Recorded' : 'Awaiting'))}
+                    <text fill="#7dd3fc" fontFamily="IBM Plex Mono" fontSize="6.8" textAnchor="middle" x="330" y="109">
+                      {(analysisResult?.title ? analysisResult.title.slice(0, 13) : (analysisResult ? 'Not Recorded' : 'Awaiting'))}
                     </text>
                   </g>
 
                   {/* Mitigating Barrier 1 */}
-                  <g className="cursor-pointer group" onClick={() => setSelectedBarrierNode('barrier_mitigation_1')}>
+                  <g className="cursor-pointer group" filter="url(#bowtieShadow)" onClick={() => setSelectedBarrierNode('barrier_mitigation_1')}>
                     <rect
                       className={`transition-colors ${
                         selectedBarrierNode === 'barrier_mitigation_1' || selectedBarrierNode === 'barrier_swa'
-                          ? 'fill-emerald-900 stroke-emerald-400 stroke-2'
-                          : 'fill-emerald-950/80 stroke-emerald-500'
+                          ? 'fill-[#123050] stroke-sky-300 stroke-2'
+                          : 'fill-[#0c2038] stroke-sky-400/75 group-hover:fill-[#112a48]'
                       }`}
-                      height="36"
-                      rx="4"
-                      width="105"
-                      x="375"
-                      y="22"
+                      height="44"
+                      rx="9"
+                      width="110"
+                      x="408"
+                      y="34"
                     />
-                    <text fill="#a7f3d0" fontFamily="Inter" fontSize="9" fontWeight="600" textAnchor="middle" x="427" y="38">
+                    <text fill="#e0f2fe" fontFamily="Inter" fontSize="9.5" fontWeight="600" textAnchor="middle" x="463" y="53">
                       {(analysisResult?.mitigatingControls?.[0]?.name || (analysisResult ? 'Not identified' : 'Awaiting')).slice(0, 16)}
                     </text>
-                    <text fill="#34d399" fontFamily="IBM Plex Mono" fontSize="8" textAnchor="middle" x="427" y="50">
-                      [{analysisResult?.mitigatingControls?.[0]?.status || (analysisResult ? 'Not available' : 'N/A')}]
+                    <text fill="#7dd3fc" fontFamily="IBM Plex Mono" fontSize="7.5" fontWeight="600" textAnchor="middle" x="463" y="67">
+                      {analysisResult?.mitigatingControls?.[0]?.status || (analysisResult ? 'NOT AVAILABLE' : 'N/A')}
                     </text>
                   </g>
 
                   {/* Mitigating Barrier 2 */}
-                  <g className="cursor-pointer group" onClick={() => setSelectedBarrierNode('barrier_mitigation_2')}>
+                  <g className="cursor-pointer group" filter="url(#bowtieShadow)" onClick={() => setSelectedBarrierNode('barrier_mitigation_2')}>
                     <rect
                       className={`transition-colors ${
                         selectedBarrierNode === 'barrier_mitigation_2' || selectedBarrierNode === 'barrier_rescue'
-                          ? 'fill-surface-container-high stroke-primary stroke-2'
-                          : 'fill-surface-container stroke-surface-bright'
+                          ? 'fill-[#1a293f] stroke-white stroke-2'
+                          : 'fill-[#111c2d] stroke-white/30 group-hover:fill-[#17253a]'
                       }`}
-                      height="36"
-                      rx="4"
-                      width="105"
-                      x="375"
-                      y="112"
+                      height="44"
+                      rx="9"
+                      width="110"
+                      x="408"
+                      y="124"
                     />
-                    <text fill="#bdc8d1" fontFamily="Inter" fontSize="9" fontWeight="600" textAnchor="middle" x="427" y="128">
+                    <text fill="#f1f5f9" fontFamily="Inter" fontSize="9.5" fontWeight="600" textAnchor="middle" x="463" y="143">
                       {(analysisResult?.mitigatingControls?.[1]?.name || (analysisResult ? 'Not identified' : 'Awaiting')).slice(0, 16)}
                     </text>
-                    <text fill="#87929a" fontFamily="IBM Plex Mono" fontSize="8" textAnchor="middle" x="427" y="140">
-                      [{analysisResult?.mitigatingControls?.[1]?.status || (analysisResult ? 'Not available' : 'N/A')}]
+                    <text fill="#cbd5e1" fontFamily="IBM Plex Mono" fontSize="7.5" fontWeight="600" textAnchor="middle" x="463" y="157">
+                      {analysisResult?.mitigatingControls?.[1]?.status || (analysisResult ? 'NOT AVAILABLE' : 'N/A')}
                     </text>
                   </g>
 
                   {/* Outcomes Right */}
-                  <g className="cursor-pointer" onClick={() => setSelectedBarrierNode('outcome_controlled')}>
-                    <rect
-                      className="fill-surface-container hover:fill-surface-container-high transition-colors"
-                      height="32"
-                      rx="4"
-                      width="85"
-                      x="525"
-                      y="24"
-                    />
-                    <text fill="#38bdf8" fontFamily="Inter" fontSize="9" fontWeight="600" textAnchor="middle" x="567" y="38">
+                  <g className="cursor-pointer group" filter="url(#bowtieShadow)" onClick={() => setSelectedBarrierNode('outcome_controlled')}>
+                    <rect className="fill-[#101c2d] group-hover:fill-[#172840] transition-colors stroke-white/35" height="40" rx="8" width="92" x="556" y="36" />
+                    <rect fill="#e2e8f0" height="40" rx="2" width="3" x="645" y="36" />
+                    <text fill="#ffffff" fontFamily="Inter" fontSize="9" fontWeight="600" textAnchor="middle" x="601" y="53">
                       {(analysisResult?.consequences?.[1]?.title || (analysisResult ? 'Not identified' : 'Awaiting')).slice(0, 13)}
                     </text>
-                    <text fill="#93ccff" fontFamily="IBM Plex Mono" fontSize="8" textAnchor="middle" x="567" y="49">
+                    <text fill="#cbd5e1" fontFamily="IBM Plex Mono" fontSize="7.5" textAnchor="middle" x="601" y="66">
                       {analysisResult ? (analysisResult.consequences?.[1]?.regulatoryTier || 'Outcome Tier') : 'No Data'}
                     </text>
                   </g>
 
-                  <g className="cursor-pointer" onClick={() => setSelectedBarrierNode('outcome_fatal')}>
-                    <rect
-                      className="fill-surface-container hover:fill-surface-container-high transition-colors"
-                      height="32"
-                      rx="4"
-                      width="85"
-                      x="525"
-                      y="114"
-                    />
-                    <text fill="#ffb4ab" fontFamily="Inter" fontSize="9" fontWeight="600" textAnchor="middle" x="567" y="128">
+                  <g className="cursor-pointer group" filter="url(#bowtieShadow)" onClick={() => setSelectedBarrierNode('outcome_fatal')}>
+                    <rect className="fill-[#300d15] group-hover:fill-[#42101c] transition-colors stroke-rose-500/75" height="40" rx="8" width="92" x="556" y="126" />
+                    <rect fill="#f87171" height="40" rx="2" width="3" x="645" y="126" />
+                    <text fill="#fecaca" fontFamily="Inter" fontSize="9" fontWeight="600" textAnchor="middle" x="601" y="143">
                       {(analysisResult?.consequences?.[0]?.title || (analysisResult ? 'Not identified' : 'Awaiting')).slice(0, 13)}
                     </text>
-                    <text fill="#fca5a5" fontFamily="IBM Plex Mono" fontSize="8" textAnchor="middle" x="567" y="139">
+                    <text fill="#f87171" fontFamily="IBM Plex Mono" fontSize="7.5" textAnchor="middle" x="601" y="156">
                       {analysisResult ? (analysisResult.consequences?.[0]?.severity || 'Consequence') : 'No Data'}
                     </text>
                   </g>

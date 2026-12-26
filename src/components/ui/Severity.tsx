@@ -2,10 +2,9 @@ import React from 'react';
 
 /**
  * Colour semantics used across the app:
- *  - red (error)   : genuinely critical hazards and failed barriers only
- *  - amber         : warnings / high / moderate
- *  - green         : verified effective controls, completed actions
- *  - cyan / grey   : neutral information
+ *  - red (error)   : critical hazards and failed barriers (danger)
+ *  - blue (sky)    : medium danger / warnings / elevated / moderate
+ *  - white / slate : low danger / baseline / completed / neutral information
  */
 export type SeverityTone = 'critical' | 'warning' | 'good' | 'neutral';
 
@@ -25,21 +24,21 @@ export const toneClasses: Record<SeverityTone, { badge: string; dot: string; tex
     border: 'border-error/40',
   },
   warning: {
-    badge: 'bg-amber-950/40 text-amber-300 border-amber-400/30',
-    dot: 'bg-amber-300',
-    text: 'text-amber-300',
-    border: 'border-amber-400/30',
+    badge: 'bg-sky-950/50 text-sky-300 border-sky-400/35',
+    dot: 'bg-sky-400',
+    text: 'text-sky-300',
+    border: 'border-sky-400/35',
   },
   good: {
-    badge: 'bg-emerald-950/40 text-emerald-300 border-emerald-400/30',
-    dot: 'bg-emerald-300',
-    text: 'text-emerald-300',
-    border: 'border-emerald-400/30',
+    badge: 'bg-white/10 text-slate-100 border-white/25',
+    dot: 'bg-white',
+    text: 'text-slate-100',
+    border: 'border-white/25',
   },
   neutral: {
-    badge: 'bg-surface-container-high text-on-surface-variant border-outline-variant/60',
-    dot: 'bg-outline',
-    text: 'text-on-surface-variant',
+    badge: 'bg-surface-container-high text-slate-200 border-outline-variant/60',
+    dot: 'bg-slate-200',
+    text: 'text-slate-200',
     border: 'border-outline-variant/60',
   },
 };

@@ -89,13 +89,13 @@ export const TelemetryNetworkCanvas: React.FC = () => {
         } else {
           const rand = Math.random();
           if (rand > 0.88) {
-            color = 'rgba(248, 113, 113, 0.7)'; // SIF warning ruby
+            color = 'rgba(248, 113, 113, 0.7)'; // SIF warning red
             type = 'sif_trigger';
           } else if (rand > 0.75) {
-            color = 'rgba(251, 191, 36, 0.7)'; // Drift amber
+            color = 'rgba(186, 230, 253, 0.75)'; // Drift ice-blue
             type = 'drift';
           } else if (rand > 0.55) {
-            color = 'rgba(52, 211, 153, 0.7)'; // Nominal barrier emerald
+            color = 'rgba(241, 245, 249, 0.65)'; // Nominal cool-white
             type = 'nominal';
           }
         }
