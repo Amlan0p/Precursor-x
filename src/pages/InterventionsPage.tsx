@@ -3,6 +3,7 @@ import { api, FacilityItem } from '../services/api';
 import { Intervention } from '../types';
 import { toneClasses } from '../components/ui/Severity';
 import { Disclosure } from '../components/ui/Disclosure';
+import { Icon } from '../components/ui/Icon';
 
 export const InterventionsPage: React.FC = () => {
   // Backend data state
@@ -287,7 +288,7 @@ export const InterventionsPage: React.FC = () => {
             {/* Card Actions */}
             <div className="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs border-t border-surface-container-high/40">
               <div className="flex items-center gap-1 font-label-code-sm text-label-code-sm text-outline">
-                <span className="material-symbols-outlined text-[16px]">schedule</span>
+                <Icon name="schedule" className="text-[16px]" />
                 <span>Due: {item.dueDate || 'Not recorded'}</span>
               </div>
 
@@ -323,7 +324,7 @@ export const InterventionsPage: React.FC = () => {
       {/* Toast */}
       {toastMsg && (
         <div className="fixed bottom-6 right-6 z-50 bg-surface-container-highest border border-primary/40 text-on-surface px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 font-label-code-sm text-label-code-sm">
-          <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
+          <Icon name="verified" className="text-primary text-[18px]" />
           <span>{toastMsg}</span>
         </div>
       )}
@@ -345,14 +346,14 @@ export const InterventionsPage: React.FC = () => {
               onClick={handleExportRegister}
               className="px-space-md py-1.5 rounded bg-surface-container-high text-on-surface hover:bg-surface-bright font-headline-sm text-headline-sm flex items-center gap-space-xs transition-colors border border-surface-container-high/40"
             >
-              <span className="material-symbols-outlined text-[18px]">download</span>
+              <Icon name="download" className="text-[18px]" />
               <span>Export register</span>
             </button>
             <button
               onClick={() => setShowNewModal(true)}
               className="px-space-md py-1.5 rounded bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center gap-space-xs hover:bg-primary-container transition-colors shadow-md font-semibold"
             >
-              <span className="material-symbols-outlined text-[18px]">add_task</span>
+              <Icon name="add_task" className="text-[18px]" />
               <span>Dispatch new CAPA</span>
             </button>
           </div>
@@ -382,9 +383,7 @@ export const InterventionsPage: React.FC = () => {
           </div>
 
           <div className="relative w-full sm:w-auto sm:min-w-[220px]">
-            <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[16px]">
-              search
-            </span>
+            <Icon name="search" className="absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[16px]" />
             <input
               type="text"
               value={searchQuery}
@@ -400,14 +399,14 @@ export const InterventionsPage: React.FC = () => {
       {error && (
         <div className="p-4 rounded-xl bg-error-container/30 border border-error/50 flex items-center justify-between gap-3 text-on-surface">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-error text-[20px]">error</span>
+            <Icon name="error" className="text-error text-[20px]" />
             <span className="font-body-md text-body-md text-error">{error}</span>
           </div>
           <button
             onClick={loadInterventions}
             className="px-3 py-1 rounded bg-error text-on-error font-label-code-sm text-label-code-sm flex items-center gap-1 hover:bg-error/90 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[14px]">refresh</span>
+            <Icon name="refresh" className="text-[14px]" />
             <span>Retry</span>
           </button>
         </div>
@@ -451,7 +450,7 @@ export const InterventionsPage: React.FC = () => {
       {/* CAPA Register Cards */}
       {filteredInterventions.length === 0 ? (
         <div className="bg-surface-container-low p-space-2xl rounded-xl border border-surface-container-high/40 text-center flex flex-col items-center justify-center gap-space-sm">
-          <span className="material-symbols-outlined text-outline text-[48px]">assignment_late</span>
+          <Icon name="assignment_late" className="text-outline text-[48px]" />
           <h3 className="font-headline-md text-headline-md text-on-surface font-semibold">
             No interventions match your active filter
           </h3>
@@ -506,7 +505,7 @@ export const InterventionsPage: React.FC = () => {
           <div className="bg-surface-container-low border border-surface-container-high/60 rounded-xl p-space-xl max-w-lg w-full shadow-2xl flex flex-col gap-space-md animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-space-xs border-b border-surface-container-high/40">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-primary text-[22px]">add_task</span>
+                <Icon name="add_task" className="text-primary text-[22px]" />
                 <h3 className="font-headline-md text-headline-md text-on-surface font-bold">
                   Dispatch Preventive CAPA
                 </h3>
@@ -515,7 +514,7 @@ export const InterventionsPage: React.FC = () => {
                 onClick={() => setShowNewModal(false)}
                 className="text-outline hover:text-on-surface"
               >
-                <span className="material-symbols-outlined text-[20px]">close</span>
+                <Icon name="close" className="text-[20px]" />
               </button>
             </div>
 

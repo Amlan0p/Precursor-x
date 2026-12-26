@@ -287,8 +287,8 @@ main section.bg-surface-container-low:hover {
   translate: 0 -2px;
   box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.28), 0 20px 44px rgba(0,0,0,0.4);
 }
-aside nav a .material-symbols-outlined { transition: scale 0.2s ease; }
-aside nav a:hover .material-symbols-outlined { scale: 1.18; }
+aside nav a .app-icon { transition: scale 0.2s ease; }
+aside nav a:hover .app-icon { scale: 1.18; }
 main button:active { scale: 0.97; }
 
 /* ---------- Motion, extended ---------- */
@@ -338,11 +338,12 @@ button.bg-primary, button.bg-primary-container, button.bg-cyan-500 {
 }
 
 /* Icons respond to the pointer; empty-state icons float */
-button .material-symbols-outlined { transition: rotate .3s ease, scale .2s ease; }
-button:hover .material-symbols-outlined { scale: 1.15; }
-header button[aria-label="System Settings"]:hover .material-symbols-outlined { rotate: 90deg; }
-header button[aria-label="Notifications"]:hover .material-symbols-outlined { rotate: -18deg; }
-main .material-symbols-outlined[class*="text-[3"], main .material-symbols-outlined[class*="text-[4"] { animation: float 3.5s ease-in-out infinite; }
+.app-icon { width: 1em; height: 1em; display: inline-block; flex-shrink: 0; vertical-align: middle; }
+button .app-icon { transition: rotate .3s ease, scale .2s ease; }
+button:hover .app-icon { scale: 1.15; }
+header button[aria-label="System Settings"]:hover .app-icon { rotate: 90deg; }
+header button[aria-label="Notifications"]:hover .app-icon { rotate: -18deg; }
+main .app-icon[class*="text-[3"], main .app-icon[class*="text-[4"] { animation: float 3.5s ease-in-out infinite; }
 
 /* Charts and graph */
 main svg path[fill="none"] { animation: draw 1.4s ease-out backwards; }

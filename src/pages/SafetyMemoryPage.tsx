@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { api, FacilityItem } from '../services/api';
 import { SafetyMemoryItem } from '../types';
 import { Disclosure } from '../components/ui/Disclosure';
+import { Icon } from '../components/ui/Icon';
 
 export const SafetyMemoryPage: React.FC = () => {
   const navigate = useNavigate();
@@ -191,7 +192,7 @@ export const SafetyMemoryPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-space-xs mt-space-xs border-t border-surface-container-high/30">
           <div className="flex flex-col gap-1 bg-surface-container-lowest/60 p-space-sm rounded-lg">
             <div className="flex items-center gap-1.5 text-error">
-              <span className="material-symbols-outlined text-[16px]">cancel</span>
+              <Icon name="cancel" className="text-[16px]" />
               <span className="font-label-code-sm text-label-code-sm font-semibold uppercase">
                 Barrier that failed
               </span>
@@ -203,7 +204,7 @@ export const SafetyMemoryPage: React.FC = () => {
 
           <div className="flex flex-col gap-1 bg-surface-container-lowest/60 p-space-sm rounded-lg">
             <div className="flex items-center gap-1.5 text-primary">
-              <span className="material-symbols-outlined text-[16px]">lightbulb</span>
+              <Icon name="lightbulb" className="text-[16px]" />
               <span className="font-label-code-sm text-label-code-sm font-semibold uppercase">
                 Key lesson
               </span>
@@ -224,7 +225,7 @@ export const SafetyMemoryPage: React.FC = () => {
               onClick={() => setSelectedPrecedent(item)}
               className="px-space-sm py-1 rounded bg-surface-container text-on-surface hover:bg-surface-bright font-label-code-sm text-label-code-sm flex items-center gap-1"
             >
-              <span className="material-symbols-outlined text-[16px]">visibility</span>
+              <Icon name="visibility" className="text-[16px]" />
               <span>Full root cause analysis</span>
             </button>
             <button
@@ -234,7 +235,7 @@ export const SafetyMemoryPage: React.FC = () => {
               }}
               className="px-space-sm py-1 rounded bg-primary-container text-on-primary-container font-label-code-sm text-label-code-sm font-semibold hover:bg-primary transition-colors flex items-center gap-1"
             >
-              <span className="material-symbols-outlined text-[16px]">add_task</span>
+              <Icon name="add_task" className="text-[16px]" />
               <span>Generate CAPA</span>
             </button>
           </div>
@@ -248,7 +249,7 @@ export const SafetyMemoryPage: React.FC = () => {
       {/* Toast */}
       {toastMsg && (
         <div className="fixed bottom-6 right-6 z-50 bg-surface-container-highest border border-primary/40 text-on-surface px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 font-label-code-sm text-label-code-sm">
-          <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
+          <Icon name="verified" className="text-primary text-[18px]" />
           <span>{toastMsg}</span>
         </div>
       )}
@@ -257,14 +258,14 @@ export const SafetyMemoryPage: React.FC = () => {
       {error && (
         <div className="p-4 rounded-xl bg-error-container/30 border border-error/50 flex items-center justify-between gap-3 text-on-surface">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-error text-[20px]">error</span>
+            <Icon name="error" className="text-error text-[20px]" />
             <span className="font-body-md text-body-md text-error">{error}</span>
           </div>
           <button
             onClick={handleSearchClick}
             className="px-3 py-1 rounded bg-error text-on-error font-label-code-sm text-label-code-sm flex items-center gap-1 hover:bg-error/90 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[14px]">refresh</span>
+            <Icon name="refresh" className="text-[14px]" />
             <span>Retry</span>
           </button>
         </div>
@@ -287,7 +288,7 @@ export const SafetyMemoryPage: React.FC = () => {
               onClick={handleExportPrecedentDossier}
               className="px-space-md py-1.5 rounded bg-surface-container-high text-on-surface hover:bg-surface-bright font-headline-sm text-headline-sm flex items-center gap-space-xs transition-colors border border-surface-container-high/40"
             >
-              <span className="material-symbols-outlined text-[18px]">download</span>
+              <Icon name="download" className="text-[18px]" />
               <span>Export dossier</span>
             </button>
             <button
@@ -296,7 +297,7 @@ export const SafetyMemoryPage: React.FC = () => {
               }}
               className="px-space-md py-1.5 rounded bg-surface-container-high text-on-surface font-headline-sm text-headline-sm flex items-center gap-space-xs hover:bg-surface-brightainer transition-colors shadow-md"
             >
-              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+              <Icon name="arrow_forward" className="text-[18px]" />
               <span>Back to dashboard</span>
             </button>
           </div>
@@ -305,9 +306,7 @@ export const SafetyMemoryPage: React.FC = () => {
         {/* Large Search Console */}
         <div className="bg-surface-container-low p-space-lg rounded-xl shadow-md flex flex-col gap-space-md border border-surface-container-high/40">
           <div className="relative flex items-center">
-            <span className="material-symbols-outlined absolute left-space-md text-primary text-[24px]">
-              manage_search
-            </span>
+            <Icon name="manage_search" className="absolute left-space-md text-primary text-[24px]" />
             <input
               type="text"
               aria-label="Search safety memory corpus"
@@ -323,7 +322,7 @@ export const SafetyMemoryPage: React.FC = () => {
                 className="absolute right-24 text-outline hover:text-on-surface transition-colors"
                 title="Clear search query"
               >
-                <span className="material-symbols-outlined text-[18px]">close</span>
+                <Icon name="close" className="text-[18px]" />
               </button>
             )}
             <button
@@ -385,7 +384,7 @@ export const SafetyMemoryPage: React.FC = () => {
           {/* Filtering Bar */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-space-sm pt-space-xs border-t border-surface-container-high/30">
             <div className="flex items-center gap-space-xs bg-surface-container px-space-sm py-1.5 rounded">
-              <span className="material-symbols-outlined text-outline text-[16px]">factory</span>
+              <Icon name="factory" className="text-outline text-[16px]" />
               <select
                 aria-label="Filter by Facility"
                 value={selectedFacility}
@@ -402,7 +401,7 @@ export const SafetyMemoryPage: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-space-xs bg-surface-container px-space-sm py-1.5 rounded">
-              <span className="material-symbols-outlined text-outline text-[16px]">category</span>
+              <Icon name="category" className="text-outline text-[16px]" />
               <select
                 aria-label="Filter by Category"
                 value={selectedCategory}
@@ -417,7 +416,7 @@ export const SafetyMemoryPage: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-space-xs bg-surface-container px-space-sm py-1.5 rounded">
-              <span className="material-symbols-outlined text-outline text-[16px]">bolt</span>
+              <Icon name="bolt" className="text-outline text-[16px]" />
               <select
                 aria-label="Filter by Severity"
                 value={selectedSeverity}
@@ -439,7 +438,7 @@ export const SafetyMemoryPage: React.FC = () => {
       {/* Result Analytics Summary Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md p-space-md rounded-lg bg-surface-container border border-surface-container-high/40">
         <div className="flex items-center gap-space-sm flex-wrap">
-          <span className="material-symbols-outlined text-primary text-[20px]">psychology</span>
+          <Icon name="psychology" className="text-primary text-[20px]" />
           <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
             {results.length} matching case{results.length === 1 ? '' : 's'}
           </span>
@@ -457,7 +456,7 @@ export const SafetyMemoryPage: React.FC = () => {
       {/* Precedent Cards List */}
       {results.length === 0 ? (
         <div className="bg-surface-container-low p-space-2xl rounded-xl border border-surface-container-high/40 text-center flex flex-col items-center justify-center gap-space-sm">
-          <span className="material-symbols-outlined text-outline text-[48px]">search_off</span>
+          <Icon name="search_off" className="text-outline text-[48px]" />
           <h3 className="font-headline-md text-headline-md text-on-surface font-semibold">
             No institutional precedents found
           </h3>
@@ -498,7 +497,7 @@ export const SafetyMemoryPage: React.FC = () => {
                       onClick={() => setSelectedPrecedent(item)}
                       className="self-start px-space-sm py-1 rounded bg-surface-container text-on-surface hover:bg-surface-bright font-label-code-sm text-label-code-sm flex items-center gap-1 shrink-0"
                     >
-                      <span className="material-symbols-outlined text-[16px]">visibility</span>
+                      <Icon name="visibility" className="text-[16px]" />
                       <span>Open case</span>
                     </button>
                   </li>
@@ -529,7 +528,7 @@ export const SafetyMemoryPage: React.FC = () => {
                 onClick={() => setSelectedPrecedent(null)}
                 className="p-1 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors"
               >
-                <span className="material-symbols-outlined">close</span>
+                <Icon name="close" className="" />
               </button>
             </div>
 

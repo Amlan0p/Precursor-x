@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
 import { PrecursorPattern } from '../types';
 import { Disclosure } from '../components/ui/Disclosure';
+import { Icon } from '../components/ui/Icon';
 
 export const SafetyDnaPage: React.FC = () => {
   const navigate = useNavigate();
@@ -107,14 +108,14 @@ export const SafetyDnaPage: React.FC = () => {
       {error && (
         <div className="p-4 rounded-xl bg-error-container/30 border border-error/50 flex items-center justify-between gap-3 text-on-surface">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-error text-[20px]">error</span>
+            <Icon name="error" className="text-error text-[20px]" />
             <span className="font-body-md text-body-md text-error">{error}</span>
           </div>
           <button
             onClick={fetchDnaData}
             className="px-3 py-1 rounded bg-error text-on-error font-label-code-sm text-label-code-sm flex items-center gap-1 hover:bg-error/90 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[14px]">refresh</span>
+            <Icon name="refresh" className="text-[14px]" />
             <span>Retry</span>
           </button>
         </div>
@@ -123,7 +124,7 @@ export const SafetyDnaPage: React.FC = () => {
       {/* Toast Feedback */}
       {toastMsg && (
         <div className="fixed bottom-6 right-6 z-50 bg-surface-container-highest border border-primary/40 text-on-surface px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 font-label-code-sm text-label-code-sm">
-          <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
+          <Icon name="verified" className="text-primary text-[18px]" />
           <span>{toastMsg}</span>
         </div>
       )}
@@ -148,14 +149,14 @@ export const SafetyDnaPage: React.FC = () => {
               }}
               className="flex items-center gap-space-xs px-space-md py-space-sm rounded bg-surface-container-high text-on-surface font-body-md text-body-md hover:bg-surface-bright transition-colors shadow-sm border border-surface-container-high/40"
             >
-              <span className="material-symbols-outlined text-[16px] text-primary">autorenew</span>
+              <Icon name="autorenew" className="text-[16px] text-primary" />
               <span>Refresh patterns</span>
             </button>
             <button
               onClick={handleExportPatternGenome}
               className="flex items-center gap-space-xs px-space-md py-space-sm rounded bg-primary text-on-primary font-headline-sm text-headline-sm hover:bg-primary-fixed transition-colors shadow-md"
             >
-              <span className="material-symbols-outlined text-[16px]">strikethrough_s</span>
+              <Icon name="strikethrough_s" className="text-[16px]" />
               <span>Export patterns</span>
             </button>
           </div>
@@ -163,7 +164,7 @@ export const SafetyDnaPage: React.FC = () => {
 
         {/* Pattern search */}
         <div className="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg bg-surface-container-low border border-surface-container-high/40 max-w-xl">
-          <span className="material-symbols-outlined text-outline text-[18px]">search</span>
+          <Icon name="search" className="text-outline text-[18px]" />
           <input
             aria-label="Search patterns"
             className="w-full bg-transparent font-body-sm text-body-sm text-on-surface placeholder-outline focus:outline-none"
@@ -186,7 +187,7 @@ export const SafetyDnaPage: React.FC = () => {
               <span className="font-label-code-sm text-label-code-sm uppercase tracking-wider text-outline font-semibold">
                 Total Precursor Patterns
               </span>
-              <span className="material-symbols-outlined text-primary text-[20px]">bubble_chart</span>
+              <Icon name="bubble_chart" className="text-primary text-[20px]" />
             </div>
             <div className="flex items-baseline gap-space-xs mt-space-md">
               <span className="font-label-code-lg text-headline-xl text-on-surface font-bold tracking-tight">
@@ -197,7 +198,7 @@ export const SafetyDnaPage: React.FC = () => {
               </span>
             </div>
             <div className="flex items-center gap-space-xs mt-space-sm">
-              <span className="material-symbols-outlined text-[14px] text-primary">sensors</span>
+              <Icon name="sensors" className="text-[14px] text-primary" />
               <span className="font-body-sm text-body-sm text-on-surface-variant">
                 Continuously mapped across facilities
               </span>
@@ -224,7 +225,7 @@ export const SafetyDnaPage: React.FC = () => {
               </span>
             </div>
             <div className="flex items-center gap-space-xs mt-space-sm">
-              <span className="material-symbols-outlined text-[14px] text-error">warning</span>
+              <Icon name="warning" className="text-[14px] text-error" />
               <span className="font-body-sm text-body-sm text-on-surface-variant">
                 Immediate intervention recommended
               </span>
@@ -236,7 +237,7 @@ export const SafetyDnaPage: React.FC = () => {
               <span className="font-label-code-sm text-label-code-sm uppercase tracking-wider text-outline font-semibold">
                 Stability index
               </span>
-              <span className="material-symbols-outlined text-tertiary text-[20px]">share_location</span>
+              <Icon name="share_location" className="text-tertiary text-[20px]" />
             </div>
             <div className="flex items-baseline gap-space-xs mt-space-md">
               <span className="font-label-code-lg text-headline-xl text-on-surface font-bold tracking-tight">
@@ -247,7 +248,7 @@ export const SafetyDnaPage: React.FC = () => {
               </span>
             </div>
             <div className="flex items-center gap-space-xs mt-space-sm">
-              <span className="material-symbols-outlined text-[14px] text-outline">schema</span>
+              <Icon name="schema" className="text-[14px] text-outline" />
               <span className="font-body-sm text-body-sm text-on-surface-variant">
                 Mean recurrence: {metrics?.meanTimeToPrecursorRecurrenceDays != null ? `${metrics.meanTimeToPrecursorRecurrenceDays} days` : 'N/A'}
               </span>
@@ -259,7 +260,7 @@ export const SafetyDnaPage: React.FC = () => {
               <span className="font-label-code-sm text-label-code-sm uppercase tracking-wider text-outline font-semibold">
                 Barrier Circumvention Velocity
               </span>
-              <span className="material-symbols-outlined text-error text-[20px]">speed</span>
+              <Icon name="speed" className="text-error text-[20px]" />
             </div>
             <div className="flex items-baseline gap-space-xs mt-space-md">
               <span className="font-label-code-lg text-headline-xl text-error font-bold tracking-tight">
@@ -270,7 +271,7 @@ export const SafetyDnaPage: React.FC = () => {
               </span>
             </div>
             <div className="flex items-center gap-space-xs mt-space-sm">
-              <span className="material-symbols-outlined text-[14px] text-error">trending_up</span>
+              <Icon name="trending_up" className="text-[14px] text-error" />
               <span className="font-body-sm text-body-sm text-on-surface-variant">
                 Calculated from pattern observations
               </span>
@@ -299,7 +300,7 @@ export const SafetyDnaPage: React.FC = () => {
           {isLoading ? (
             <div className="md:col-span-2 py-12 text-center text-on-surface-variant font-label-code-sm">
               <div className="flex items-center justify-center gap-2">
-                <span className="material-symbols-outlined animate-spin text-primary text-[20px]">progress_activity</span>
+                <Icon name="progress_activity" className="animate-spin text-primary text-[20px]" />
                 <span>Loading patterns…</span>
               </div>
             </div>
@@ -381,9 +382,7 @@ export const SafetyDnaPage: React.FC = () => {
                       pattern.trend30dPct > 0 ? 'text-error' : 'text-primary'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[14px]">
-                      {pattern.trend30dPct > 0 ? 'arrow_upward' : 'arrow_downward'}
-                    </span>{' '}
+                    <Icon name={pattern.trend30dPct > 0 ? 'arrow_upward' : 'arrow_downward'} className="text-[14px]" />{' '}
                     {Math.abs(pattern.trend30dPct)}%
                   </span>
                 </div>
@@ -400,7 +399,7 @@ export const SafetyDnaPage: React.FC = () => {
               <div className="flex flex-col gap-space-xs text-body-sm text-body-sm text-on-surface-variant mb-space-md">
                 <div className="flex items-start justify-between gap-space-sm">
                   <div className="flex items-start gap-space-xs min-w-0">
-                    <span className="material-symbols-outlined text-outline text-[16px] shrink-0 mt-0.5">domain</span>
+                    <Icon name="domain" className="text-outline text-[16px] shrink-0 mt-0.5" />
                     <span className="break-words">
                       {pattern.affectedSites && pattern.affectedSites.length > 0 ? pattern.affectedSites.join(', ') : 'No affected sites recorded'}
                     </span>
@@ -420,7 +419,7 @@ export const SafetyDnaPage: React.FC = () => {
                 className="w-full flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-primary transition-colors"
               >
                 <span>View pattern evidence</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                <Icon name="arrow_forward" className="text-[16px]" />
               </button>
             </div>
           )))}
@@ -439,12 +438,12 @@ export const SafetyDnaPage: React.FC = () => {
         <section className="flex flex-col items-center justify-center p-space-xl rounded-xl bg-surface-container-low border border-surface-container-high/40 text-on-surface-variant min-h-[260px]">
           {isLoading ? (
             <div className="flex items-center gap-3 font-label-code-sm">
-              <span className="material-symbols-outlined animate-spin text-primary text-[24px]">progress_activity</span>
+              <Icon name="progress_activity" className="animate-spin text-primary text-[24px]" />
               <span>Loading patterns…</span>
             </div>
           ) : (
             <div className="flex flex-col items-center gap-2 font-label-code-sm text-outline">
-              <span className="material-symbols-outlined text-[36px]">filter_alt_off</span>
+              <Icon name="filter_alt_off" className="text-[36px]" />
               <span>No matching precursor patterns found for search query.</span>
             </div>
           )}
@@ -483,7 +482,7 @@ export const SafetyDnaPage: React.FC = () => {
               }`}
               title="Toggle Detailed Topology"
             >
-              <span className="material-symbols-outlined text-[20px]">account_tree</span>
+              <Icon name="account_tree" className="text-[20px]" />
             </button>
           </div>
         </div>
@@ -648,7 +647,7 @@ export const SafetyDnaPage: React.FC = () => {
         {/* Node Explanatory Mini-Drawer Banner */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-space-md mt-space-md p-space-md rounded bg-surface-container border border-surface-container-high/40">
           <div className="flex items-center gap-space-md">
-            <span className="material-symbols-outlined text-primary text-[22px]">lightbulb</span>
+            <Icon name="lightbulb" className="text-primary text-[22px]" />
             <div className="flex flex-col">
               <span className="font-headline-sm text-headline-sm text-on-surface">
                 Algorithmic Correlation Insight
@@ -703,7 +702,7 @@ export const SafetyDnaPage: React.FC = () => {
               </span>
             </div>
             <div className="py-6 px-4 w-full mt-space-xs flex flex-col items-center justify-center text-center bg-surface-container-lowest rounded-lg border border-surface-container-high/20">
-              <span className="material-symbols-outlined text-outline text-[28px] mb-1">show_chart</span>
+              <Icon name="show_chart" className="text-outline text-[28px] mb-1" />
               <span className="font-label-code-sm text-label-code-sm text-on-surface-variant font-medium">
                 Insufficient historical observations to generate recurrence curve
               </span>
@@ -753,7 +752,7 @@ export const SafetyDnaPage: React.FC = () => {
           {/* Actionable Barrier Reinforcement Policy */}
           <div className="flex flex-col gap-space-xs p-space-md rounded-lg bg-surface-container-high border border-surface-container-high/60">
             <div className="flex items-center gap-space-xs text-primary">
-              <span className="material-symbols-outlined text-[18px]">verified</span>
+              <Icon name="verified" className="text-[18px]" />
               <span className="font-label-code-sm text-label-code-sm uppercase font-bold">
                 Prescriptive Barrier Reinforcement Directive
               </span>

@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { api, API_BASE_URL } from '../services/api';
 import { useAuth } from '../auth/AuthProvider';
 import { ErrorBoundary } from '../components/ErrorBoundary';
+import { Icon } from '../components/ui/Icon';
 
 export const AppShell: React.FC = () => {
   const location = useLocation();
@@ -146,7 +147,7 @@ export const AppShell: React.FC = () => {
         <div className="h-16 px-space-xl flex items-center justify-between shrink-0 border-b border-surface-container-high/40">
           <div className="flex items-center gap-space-sm">
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-on-primary text-[20px]">security</span>
+              <Icon name="security" className="text-on-primary text-[20px]" />
             </div>
             <div className="flex flex-col">
               <span className="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">
@@ -161,7 +162,7 @@ export const AppShell: React.FC = () => {
             className="lg:hidden text-outline hover:text-on-surface p-1 rounded"
             onClick={() => setMobileMenuOpen(false)}
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <Icon name="close" className="text-[20px]" />
           </button>
         </div>
 
@@ -188,7 +189,7 @@ export const AppShell: React.FC = () => {
                   }
                 >
                   <div className="flex items-center gap-space-md">
-                    <span className="material-symbols-outlined text-[18px]">{item.icon}</span>
+                    <Icon name={item.icon} className="text-[18px]" />
                     <span className="font-body-md text-body-md">{item.label}</span>
                   </div>
                   {item.countBadge !== undefined && item.countBadge > 0 && (
@@ -258,9 +259,7 @@ export const AppShell: React.FC = () => {
             {/* Specialist Profile */}
             <div className="p-space-sm rounded-xl bg-surface-container flex items-center gap-space-md">
               <div className="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-primary text-[20px]">
-                  person
-                </span>
+                <Icon name="person" className="text-primary text-[20px]" />
               </div>
               <div className="flex flex-col min-w-0 flex-1">
                 <span className="font-headline-sm text-headline-sm text-on-surface break-words">
@@ -270,7 +269,7 @@ export const AppShell: React.FC = () => {
                   {user?.role || 'Safety engineer'}
                 </span>
               </div>
-              <span className="material-symbols-outlined text-outline text-[18px]">terminal</span>
+              <Icon name="terminal" className="text-outline text-[18px]" />
             </div>
           </div>
         </div>
@@ -300,14 +299,12 @@ export const AppShell: React.FC = () => {
                 className="lg:hidden p-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors shrink-0"
                 onClick={() => setMobileMenuOpen(true)}
               >
-                <span className="material-symbols-outlined text-[20px]">menu</span>
+                <Icon name="menu" className="text-[20px]" />
               </button>
 
               {/* Global Search Bar */}
               <div className="relative flex-1 min-w-0 max-w-2xl">
-                <span className="material-symbols-outlined absolute left-2.5 sm:left-space-md top-1/2 -translate-y-1/2 text-outline text-[16px] sm:text-[18px]">
-                  search
-                </span>
+                <Icon name="search" className="absolute left-2.5 sm:left-space-md top-1/2 -translate-y-1/2 text-outline text-[16px] sm:text-[18px]" />
                 <input
                   ref={searchInputRef}
                   className="w-full bg-surface-container-low pl-8 sm:pl-10 pr-7 sm:pr-10 py-2.5 rounded-full text-on-surface placeholder-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container transition-colors border border-transparent focus:border-primary/30"
@@ -408,7 +405,7 @@ export const AppShell: React.FC = () => {
                     : 'Connecting…'}
                 </span>
                 {backendHealth.status === 'offline' && (
-                  <span className="material-symbols-outlined text-[14px]">refresh</span>
+                  <Icon name="refresh" className="text-[14px]" />
                 )}
               </button>
 
@@ -422,7 +419,7 @@ export const AppShell: React.FC = () => {
                     setShowSettings(false);
                   }}
                 >
-                  <span className="material-symbols-outlined text-[20px]">notifications</span>
+                  <Icon name="notifications" className="text-[20px]" />
                   {pendingReviewsCount > 0 && (
                     <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-error text-on-error font-label-code-sm text-[9px] font-bold flex items-center justify-center">
                       {pendingReviewsCount > 99 ? '99+' : pendingReviewsCount}
@@ -494,7 +491,7 @@ export const AppShell: React.FC = () => {
                     setShowNotifications(false);
                   }}
                 >
-                  <span className="material-symbols-outlined text-[20px]">settings</span>
+                  <Icon name="settings" className="text-[20px]" />
                 </button>
 
                 {showSettings && (
@@ -529,7 +526,7 @@ export const AppShell: React.FC = () => {
               {/* User Avatar & Logout */}
               <div className="flex items-center gap-space-sm shrink-0">
                 <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center font-bold text-on-primary">
-                  <span className="material-symbols-outlined text-[18px]">person</span>
+                  <Icon name="person" className="text-[18px]" />
                 </div>
                 <div className="hidden xl:flex flex-col">
                   <span className="font-label-code-md text-label-code-md text-on-surface font-semibold leading-tight">
@@ -548,7 +545,7 @@ export const AppShell: React.FC = () => {
                   }}
                   className="p-1.5 rounded-lg text-outline hover:text-error hover:bg-error-container/20 transition-colors ml-1 cursor-pointer flex items-center justify-center"
                 >
-                  <span className="material-symbols-outlined text-[18px]">logout</span>
+                  <Icon name="logout" className="text-[18px]" />
                 </button>
               </div>
             </div>
@@ -561,7 +558,7 @@ export const AppShell: React.FC = () => {
             <div className="mb-6 p-4 rounded-xl bg-error-container/30 border border-error/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-on-surface shadow-md">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-error/20 flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-error text-[22px]">cloud_off</span>
+                  <Icon name="cloud_off" className="text-error text-[22px]" />
                 </div>
                 <div>
                   <div className="font-headline-sm text-headline-sm font-bold text-error flex items-center gap-2">
@@ -579,7 +576,7 @@ export const AppShell: React.FC = () => {
                 onClick={verifyBackendHealth}
                 className="px-4 py-2 rounded-lg bg-error text-on-error font-headline-sm text-headline-sm flex items-center justify-center gap-2 hover:bg-error/90 transition-colors shadow-sm shrink-0 self-start sm:self-auto cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[18px]">refresh</span>
+                <Icon name="refresh" className="text-[18px]" />
                 <span>Retry Connection</span>
               </button>
             </div>

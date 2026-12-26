@@ -4,6 +4,7 @@ import { HumanReviewItem, SifPotentialLevel } from '../types';
 import { useAuth } from '../auth/AuthProvider';
 import { Disclosure } from '../components/ui/Disclosure';
 import { toneClasses, SeverityTone } from '../components/ui/Severity';
+import { Icon } from '../components/ui/Icon';
 
 export const HumanReviewPage: React.FC = () => {
   const { user } = useAuth();
@@ -239,7 +240,7 @@ export const HumanReviewPage: React.FC = () => {
       {/* Toast */}
       {toastMsg && (
         <div className="fixed bottom-6 right-6 z-50 bg-surface-container-highest border border-primary/40 text-on-surface px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 font-label-code-sm text-label-code-sm">
-          <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
+          <Icon name="verified" className="text-primary text-[18px]" />
           <span>{toastMsg}</span>
         </div>
       )}
@@ -248,14 +249,14 @@ export const HumanReviewPage: React.FC = () => {
       {error && (
         <div className="p-4 rounded-xl bg-error-container/30 border border-error/50 flex items-center justify-between gap-3 text-on-surface">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-error text-[20px]">error</span>
+            <Icon name="error" className="text-error text-[20px]" />
             <span className="font-body-md text-body-md text-error">{error}</span>
           </div>
           <button
             onClick={loadReviews}
             className="px-3 py-1 rounded bg-error text-on-error font-label-code-sm text-label-code-sm flex items-center gap-1 hover:bg-error/90 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[14px]">refresh</span>
+            <Icon name="refresh" className="text-[14px]" />
             <span>Retry</span>
           </button>
         </div>
@@ -348,7 +349,7 @@ export const HumanReviewPage: React.FC = () => {
           <div className="flex-1 min-h-0 overflow-y-auto pr-1.5 space-y-space-sm overscroll-contain">
             {filteredReviews.length === 0 ? (
               <div className="p-space-lg rounded-xl bg-surface-container text-center flex flex-col items-center justify-center gap-space-xs border border-surface-container-high/40 py-10">
-                <span className="material-symbols-outlined text-outline text-[36px]">task_alt</span>
+                <Icon name="task_alt" className="text-outline text-[36px]" />
                 <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
                   Queue Cleared
                 </span>
@@ -428,12 +429,12 @@ export const HumanReviewPage: React.FC = () => {
             <div className="flex flex-col items-center justify-center p-12 text-center text-outline gap-3 min-h-[240px]">
               {isLoading ? (
                 <>
-                  <span className="material-symbols-outlined animate-spin text-primary text-[32px]">progress_activity</span>
+                  <Icon name="progress_activity" className="animate-spin text-primary text-[32px]" />
                   <span className="font-label-code-sm text-label-code-sm">Loading review queue…</span>
                 </>
               ) : (
                 <>
-                  <span className="material-symbols-outlined text-[42px]">fact_check</span>
+                  <Icon name="fact_check" className="text-[42px]" />
                   <span className="font-headline-sm text-headline-sm text-on-surface">No Incident Selected</span>
                   <span className="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
                     Select an incident report from the review queue on the left to inspect AI inferences and certify safety classifications.
@@ -588,7 +589,7 @@ export const HumanReviewPage: React.FC = () => {
                 </div>
               ) : (
                 <div className="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg bg-surface-container/60 border border-surface-container-high/40 text-outline">
-                  <span className="material-symbols-outlined text-[18px]">no_photography</span>
+                  <Icon name="no_photography" className="text-[18px]" />
                   <span className="font-label-code-sm text-label-code-sm">
                     No optical evidence recorded.
                   </span>
@@ -602,7 +603,7 @@ export const HumanReviewPage: React.FC = () => {
               <div className="flex flex-col gap-space-md p-space-lg rounded-xl bg-surface-container-high/50 border border-surface-container-high">
                 <div className="flex flex-wrap items-center justify-between gap-space-sm">
                   <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-primary text-[20px]">tune</span>
+                    <Icon name="tune" className="text-primary text-[20px]" />
                     <h3 className="font-headline-sm text-headline-sm text-on-surface font-bold">
                       Your decision
                     </h3>
@@ -619,7 +620,7 @@ export const HumanReviewPage: React.FC = () => {
                   </label>
                   <div className="bg-surface-container px-3 py-2 rounded text-on-surface font-body-sm text-body-sm flex items-center justify-between border border-surface-container-high/50">
                     <div className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+                      <Icon name="verified_user" className="text-primary text-[18px]" />
                       <span className="font-semibold text-white">{user?.full_name || user?.email || 'Authenticated Operator'}</span>
                     </div>
                     <span className="font-label-code-sm text-[10px] text-primary uppercase bg-primary-container px-2 py-0.5 rounded font-mono">
@@ -702,28 +703,28 @@ export const HumanReviewPage: React.FC = () => {
                       onClick={handleApprove}
                       className="px-space-lg py-2 min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-container font-headline-sm text-headline-sm font-semibold transition-colors flex items-center gap-1.5"
                     >
-                      <span className="material-symbols-outlined text-[18px]">check_circle</span>
+                      <Icon name="check_circle" className="text-[18px]" />
                       <span>Certify AI classification</span>
                     </button>
                     <button
                       onClick={handleReclassify}
                       className="px-space-md py-2 min-h-[44px] rounded bg-surface-container-highest hover:bg-surface-bright text-on-surface font-headline-sm text-headline-sm font-semibold transition-colors flex items-center gap-1.5"
                     >
-                      <span className="material-symbols-outlined text-[18px]">edit_note</span>
+                      <Icon name="edit_note" className="text-[18px]" />
                       <span>Reclassify</span>
                     </button>
                     <button
                       onClick={handleEscalate}
                       className="px-space-md py-2 min-h-[44px] rounded bg-surface-container hover:bg-surface-container-highest text-error font-headline-sm text-headline-sm font-semibold transition-colors flex items-center gap-1.5"
                     >
-                      <span className="material-symbols-outlined text-[18px]">gavel</span>
+                      <Icon name="gavel" className="text-[18px]" />
                       <span>Escalate to board</span>
                     </button>
                     <button
                       onClick={handleReject}
                       className="px-space-md py-2 min-h-[44px] rounded bg-surface-container hover:bg-surface-container-highest text-outline hover:text-error font-headline-sm text-headline-sm transition-colors flex items-center gap-1.5"
                     >
-                      <span className="material-symbols-outlined text-[18px]">cancel</span>
+                      <Icon name="cancel" className="text-[18px]" />
                       <span>Reject AI flag</span>
                     </button>
                   </div>

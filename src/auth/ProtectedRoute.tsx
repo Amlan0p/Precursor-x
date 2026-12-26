@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from './AuthProvider';
+import { Icon } from '../components/ui/Icon';
 
 export const ProtectedRoute: React.FC = () => {
   const { isAuthenticated, isLoading, openLoginModal } = useAuth();
@@ -12,7 +13,7 @@ export const ProtectedRoute: React.FC = () => {
         <div className="relative w-16 h-16">
           <div className="w-16 h-16 rounded-full border-2 border-[#262a33] border-t-[#38bdf8] animate-spin" />
           <div className="absolute inset-0 flex items-center justify-center">
-            <span className="material-symbols-outlined text-[20px] text-[#8ed5ff]">shield</span>
+            <Icon name="shield" className="text-[20px] text-[#8ed5ff]" />
           </div>
         </div>
         <div className="text-center font-label-code-sm text-label-code-sm text-[#87929a]">

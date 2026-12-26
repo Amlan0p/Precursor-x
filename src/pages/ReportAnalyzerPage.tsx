@@ -4,6 +4,7 @@ import { api } from '../services/api';
 import { AIAnalysisResult } from '../services/aiService';
 import { useAuth } from '../auth/AuthProvider';
 import { Disclosure } from '../components/ui/Disclosure';
+import { Icon } from '../components/ui/Icon';
 
 // Pre-defined scenarios matching the Stitch design
 const SCENARIOS = {
@@ -352,7 +353,7 @@ export const ReportAnalyzerPage: React.FC = () => {
           toast.show ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'
         }`}
       >
-        <span className="material-symbols-outlined text-primary text-[20px]">verified</span>
+        <Icon name="verified" className="text-primary text-[20px]" />
         <div className="flex flex-col">
           <span className="font-headline-sm text-headline-sm text-on-surface">{toast.title}</span>
           <span className="font-label-code-sm text-label-code-sm text-on-surface-variant">
@@ -382,9 +383,7 @@ export const ReportAnalyzerPage: React.FC = () => {
                 : 'bg-surface-container-high text-on-surface-variant border-surface-container-high'
             }`}
           >
-            <span className="material-symbols-outlined text-[16px]">
-              {auditStatus === 'committed' ? 'check_circle' : auditStatus === 'escalated' ? 'gavel' : 'pending_actions'}
-            </span>
+            <Icon name={auditStatus === 'committed' ? 'check_circle' : auditStatus === 'escalated' ? 'gavel' : 'pending_actions'} className="text-[16px]" />
             <span className="font-label-code-md text-label-code-md font-semibold">
               {auditStatus === 'committed'
                 ? 'Verified and committed'
@@ -404,7 +403,7 @@ export const ReportAnalyzerPage: React.FC = () => {
             }}
             className="px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface text-body-sm font-body-sm transition-colors flex items-center gap-space-xs border border-surface-container-high/40"
           >
-            <span className="material-symbols-outlined text-[16px]">refresh</span>
+            <Icon name="refresh" className="text-[16px]" />
             <span>Clear</span>
           </button>
         </div>
@@ -414,7 +413,7 @@ export const ReportAnalyzerPage: React.FC = () => {
       {analysisError && (
         <div role="alert" className="mb-space-lg p-space-md rounded-xl bg-error/15 border border-error/40 text-error flex flex-wrap items-center justify-between gap-space-sm animate-fade-in">
           <div className="flex items-center gap-space-sm">
-            <span className="material-symbols-outlined text-[22px]">cloud_off</span>
+            <Icon name="cloud_off" className="text-[22px]" />
             <div className="flex flex-col">
               <span className="font-headline-sm text-sm font-semibold">Analysis unavailable</span>
               <span className="font-body-sm text-xs opacity-90">{analysisError}</span>
@@ -424,7 +423,7 @@ export const ReportAnalyzerPage: React.FC = () => {
             onClick={() => executeAnalysis()}
             className="px-space-md py-1 rounded bg-error text-on-error font-label-code-sm text-xs font-semibold hover:bg-error/90 flex items-center gap-1 cursor-pointer transition-colors"
           >
-            <span className="material-symbols-outlined text-[14px]">refresh</span>
+            <Icon name="refresh" className="text-[14px]" />
             <span>Retry Analysis</span>
           </button>
         </div>
@@ -617,13 +616,7 @@ export const ReportAnalyzerPage: React.FC = () => {
                 onClick={() => executeAnalysis()}
                 className="flex-1 py-2.5 px-space-lg rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-primary transition-all flex items-center justify-center gap-space-sm shadow-lg shadow-primary-container/20 active:scale-[0.99] disabled:opacity-50"
               >
-                <span
-                  className={`material-symbols-outlined text-[18px] ${
-                    isAnalyzing ? 'animate-spin' : ''
-                  }`}
-                >
-                  psychology
-                </span>
+                <Icon name="psychology" className={`text-[18px] ${ isAnalyzing ? 'animate-spin' : '' }`} />
                 <span>
                   {isAnalyzing ? 'Parsing Latent Precursors...' : 'Execute Precursor Analysis'}
                 </span>
@@ -634,7 +627,7 @@ export const ReportAnalyzerPage: React.FC = () => {
                 className="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors shadow-sm border border-surface-container-high/40"
                 title="Clear text"
               >
-                <span className="material-symbols-outlined text-[18px]">backspace</span>
+                <Icon name="backspace" className="text-[18px]" />
               </button>
             </div>
 
@@ -659,7 +652,7 @@ export const ReportAnalyzerPage: React.FC = () => {
           <div className={`${ORD_ACTIVE[3]} bg-surface-container-low rounded-xl p-space-lg shadow-md flex flex-col gap-space-md border border-surface-container-high/40`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-space-xs">
-                <span className="material-symbols-outlined text-primary text-[18px]">find_in_page</span>
+                <Icon name="find_in_page" className="text-primary text-[18px]" />
                 <span className="font-headline-sm text-headline-sm text-on-surface">
                   Extracted Causal Tokens
                 </span>
@@ -797,9 +790,7 @@ export const ReportAnalyzerPage: React.FC = () => {
           <div id="human-decision" className={`${ORD_ACTIVE[4]} bg-surface-container-low rounded-xl p-space-lg shadow-md flex flex-col gap-space-md border border-surface-container-high/40`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-space-xs">
-                <span className="material-symbols-outlined text-primary text-[18px]">
-                  verified_user
-                </span>
+                <Icon name="verified_user" className="text-primary text-[18px]" />
                 <span className="font-headline-sm text-headline-sm text-on-surface">
                   Human decision
                 </span>
@@ -827,14 +818,14 @@ export const ReportAnalyzerPage: React.FC = () => {
                 onClick={() => handleCommit('committed')}
                 className="py-2.5 px-space-sm rounded-lg bg-primary hover:bg-primary-fixed-dim text-on-primary font-headline-sm text-headline-sm font-semibold transition-all flex flex-col items-center justify-center gap-1 shadow-md active:scale-[0.98]"
               >
-                <span className="material-symbols-outlined text-[18px]">thumb_up</span>
+                <Icon name="thumb_up" className="text-[18px]" />
                 <span className="text-[12px] text-center leading-tight">Commit and sync</span>
               </button>
               <button
                 onClick={() => handleCommit('reclassified')}
                 className="py-2.5 px-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-headline-sm text-headline-sm font-semibold transition-all flex flex-col items-center justify-center gap-1 shadow-sm active:scale-[0.98] border border-surface-container-high/50"
               >
-                <span className="material-symbols-outlined text-[18px]">edit_note</span>
+                <Icon name="edit_note" className="text-[18px]" />
                 <span className="text-[12px] text-center leading-tight">Modify score</span>
               </button>
               <button
@@ -844,7 +835,7 @@ export const ReportAnalyzerPage: React.FC = () => {
                 }}
                 className="py-2.5 px-space-sm rounded-lg bg-error-container hover:bg-rose-900 text-on-error-container font-headline-sm text-headline-sm font-semibold transition-all flex flex-col items-center justify-center gap-1 shadow-md active:scale-[0.98]"
               >
-                <span className="material-symbols-outlined text-[18px]">gavel</span>
+                <Icon name="gavel" className="text-[18px]" />
                 <span className="text-[12px] text-center leading-tight">Send to human review</span>
               </button>
             </div>
@@ -1018,7 +1009,7 @@ export const ReportAnalyzerPage: React.FC = () => {
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-space-xs">
-                  <span className="material-symbols-outlined text-rose-400 text-[18px]">warning</span>
+                  <Icon name="warning" className="text-rose-400 text-[18px]" />
                   <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
                     Identified Hazards
                   </span>
@@ -1043,9 +1034,7 @@ export const ReportAnalyzerPage: React.FC = () => {
                           {h.threshold}
                         </span>
                       </div>
-                      <span className="material-symbols-outlined text-rose-400 text-[16px] shrink-0">
-                        priority_high
-                      </span>
+                      <Icon name="priority_high" className="text-rose-400 text-[16px] shrink-0" />
                     </div>
                   ))
                 ) : (
@@ -1073,7 +1062,7 @@ export const ReportAnalyzerPage: React.FC = () => {
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-space-xs">
-                  <span className="material-symbols-outlined text-sky-400 text-[18px]">flag</span>
+                  <Icon name="flag" className="text-sky-400 text-[18px]" />
                   <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
                     Precursor Flags
                   </span>
@@ -1090,9 +1079,7 @@ export const ReportAnalyzerPage: React.FC = () => {
                       key={i}
                       className="p-space-sm rounded-lg bg-surface-container flex items-start gap-space-sm"
                     >
-                      <span className="material-symbols-outlined text-sky-400 text-[16px] shrink-0 mt-0.5">
-                        error_outline
-                      </span>
+                      <Icon name="error_outline" className="text-sky-400 text-[16px] shrink-0 mt-0.5" />
                       <div className="flex flex-col min-w-0">
                         <span className="font-body-sm text-body-sm text-on-surface font-medium break-words [overflow-wrap:anywhere]">
                           {p.name}
@@ -1130,9 +1117,7 @@ export const ReportAnalyzerPage: React.FC = () => {
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-space-xs">
-                  <span className="material-symbols-outlined text-primary text-[18px]">
-                    health_and_safety
-                  </span>
+                  <Icon name="health_and_safety" className="text-primary text-[18px]" />
                   <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
                     Barrier Status
                   </span>
@@ -1184,7 +1169,7 @@ export const ReportAnalyzerPage: React.FC = () => {
             <div className="bg-surface-container-low rounded-xl p-space-md shadow-md flex flex-col justify-between gap-space-sm border border-surface-container-high/40">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-space-xs">
-                  <span className="material-symbols-outlined text-rose-400 text-[18px]">skull</span>
+                  <Icon name="skull" className="text-rose-400 text-[18px]" />
                   <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
                     Potential Consequence
                   </span>
@@ -1239,7 +1224,7 @@ export const ReportAnalyzerPage: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-space-sm">
               <div className="flex flex-col">
                 <div className="flex items-center gap-space-xs">
-                  <span className="material-symbols-outlined text-primary text-[18px]">hub</span>
+                  <Icon name="hub" className="text-primary text-[18px]" />
                   <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
                     Bowtie diagram: threats, barriers, consequences
                   </span>
@@ -1463,9 +1448,7 @@ export const ReportAnalyzerPage: React.FC = () => {
             <div className="p-space-md rounded-lg bg-surface-container flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md shadow-sm border border-surface-container-high/40">
               <div className="flex items-start gap-space-sm">
                 <div className="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center shrink-0 mt-0.5">
-                  <span className="material-symbols-outlined text-primary text-[18px]">
-                    {activeBarrierDetail.icon}
-                  </span>
+                  <Icon name={activeBarrierDetail.icon} className="text-primary text-[18px]" />
                 </div>
                 <div className="flex flex-col">
                   <div className="flex items-center gap-space-xs">

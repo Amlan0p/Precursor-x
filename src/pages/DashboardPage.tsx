@@ -7,6 +7,7 @@ import { buildMonotoneAreaPath, buildMonotoneCurvePath } from '../components/cha
 import { Disclosure } from '../components/ui/Disclosure';
 import { PageHeader } from '../components/ui/PageHeader';
 import { SeverityBadge, SeverityTone, toneClasses, toneFromLabel } from '../components/ui/Severity';
+import { Icon } from '../components/ui/Icon';
 
 const PRIORITY_RANK: Record<string, number> = { critical: 0, high: 1, moderate: 2, medium: 2, low: 3 };
 const rankOf = (p?: string | null) => (p ? PRIORITY_RANK[p.toLowerCase()] ?? 4 : 5);
@@ -362,12 +363,12 @@ export const DashboardPage: React.FC = () => {
           <span>No source record</span>
         ) : dispatched ? (
           <>
-            <span className="material-symbols-outlined text-[16px]">done</span>
+            <Icon name="done" className="text-[16px]" />
             <span>Dispatched {action.dispatchedInterventionCode ? `(${action.dispatchedInterventionCode})` : '- open CAPA'}</span>
           </>
         ) : dispatchingId === action.id ? (
           <>
-            <span className="material-symbols-outlined text-[16px] animate-spin">refresh</span>
+            <Icon name="refresh" className="text-[16px] animate-spin" />
             <span>Dispatching…</span>
           </>
         ) : (
@@ -413,14 +414,14 @@ export const DashboardPage: React.FC = () => {
       {error && (
         <div role="alert" className="p-4 rounded-xl bg-error-container/30 border border-error/50 flex flex-wrap items-center justify-between gap-3 text-on-surface">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="material-symbols-outlined text-error text-[20px] shrink-0">error</span>
+            <Icon name="error" className="text-error text-[20px] shrink-0" />
             <span className="font-body-md text-body-md text-error break-words">{error}</span>
           </div>
           <button
             onClick={fetchDashboardData}
             className="px-3 py-1 rounded bg-error text-on-error font-label-code-sm text-label-code-sm flex items-center gap-1 hover:bg-error/90 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[14px]">refresh</span>
+            <Icon name="refresh" className="text-[14px]" />
             <span>Retry</span>
           </button>
         </div>
@@ -451,9 +452,7 @@ export const DashboardPage: React.FC = () => {
                   </option>
                 ))}
               </select>
-              <span className="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[18px]">
-                expand_more
-              </span>
+              <Icon name="expand_more" className="absolute right-2.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[18px]" />
             </div>
 
             <div role="group" aria-label="Timeframe" className="flex items-center bg-surface-container p-1 rounded-lg border border-surface-container-high/40">
@@ -478,9 +477,7 @@ export const DashboardPage: React.FC = () => {
               disabled={exportStatus === 'compiling'}
               className="flex items-center gap-space-xs bg-surface-container hover:bg-surface-container-high text-on-surface border border-surface-container-high/60 font-label-code-md text-label-code-md font-semibold px-space-md py-space-sm rounded-lg transition-colors disabled:opacity-60"
             >
-              <span className={`material-symbols-outlined text-[18px] ${exportStatus === 'compiling' ? 'animate-spin' : ''}`}>
-                {exportStatus === 'compiling' ? 'sync' : exportStatus === 'ready' ? 'verified' : 'download'}
-              </span>
+              <Icon name={exportStatus === 'compiling' ? 'sync' : exportStatus === 'ready' ? 'verified' : 'download'} className={`text-[18px] ${exportStatus === 'compiling' ? 'animate-spin' : ''}`} />
               <span>{exportStatus === 'compiling' ? 'Preparing…' : exportStatus === 'ready' ? 'Dossier ready' : 'Export dossier'}</span>
             </button>
           </>
@@ -492,7 +489,7 @@ export const DashboardPage: React.FC = () => {
         {priorityActionsError ? (
           <div role="alert" className="bg-surface-container-low p-space-xl rounded-xl border border-error/30 flex flex-wrap items-center justify-between gap-space-md">
             <div className="flex items-center gap-space-sm min-w-0">
-              <span className="material-symbols-outlined text-error text-[24px] shrink-0">cloud_off</span>
+              <Icon name="cloud_off" className="text-error text-[24px] shrink-0" />
               <div>
                 <p className="font-headline-sm text-headline-sm text-error font-semibold">Priority actions unavailable</p>
                 <p className="font-body-sm text-body-sm text-on-surface-variant">
@@ -509,9 +506,7 @@ export const DashboardPage: React.FC = () => {
           </div>
         ) : !topAction ? (
           <div className="bg-surface-container-low p-space-xl rounded-xl border border-surface-container-high/40 flex items-start gap-space-md">
-            <span className="material-symbols-outlined text-primary text-[28px] shrink-0">
-              {isLoading ? 'progress_activity' : 'check_circle'}
-            </span>
+            <Icon name={isLoading ? 'progress_activity' : 'check_circle'} className="text-primary text-[28px] shrink-0" />
             <div className="min-w-0">
               <p className="font-headline-md text-headline-md text-on-surface font-semibold">
                 {isLoading ? 'Checking for priority risks…' : 'No priority actions right now'}
@@ -709,7 +704,7 @@ export const DashboardPage: React.FC = () => {
             <div className="w-full bg-surface-container-lowest p-space-lg rounded-xl relative overflow-visible">
               {telemetryData.length === 0 ? (
                 <div className="h-64 w-full flex flex-col items-center justify-center gap-space-sm text-center p-space-lg">
-                  <span className="material-symbols-outlined text-outline text-[36px]">show_chart</span>
+                  <Icon name="show_chart" className="text-outline text-[36px]" />
                   <span className="font-headline-sm text-on-surface font-semibold">No SIF telemetry available</span>
                   <p className="font-body-sm text-on-surface-variant max-w-sm">
                     No precursor history is recorded for the selected timeframe.
@@ -717,7 +712,7 @@ export const DashboardPage: React.FC = () => {
                 </div>
               ) : telemetryData.length === 1 ? (
                 <div className="h-64 w-full flex flex-col items-center justify-center gap-space-sm text-center p-space-lg">
-                  <span className="material-symbols-outlined text-outline text-[36px]">timeline</span>
+                  <Icon name="timeline" className="text-outline text-[36px]" />
                   <span className="font-headline-sm text-on-surface font-semibold">Insufficient historical data</span>
                   <p className="font-body-sm text-on-surface-variant max-w-sm">
                     A minimum of two telemetry intervals is required to calculate escalation dynamics.
@@ -740,7 +735,7 @@ export const DashboardPage: React.FC = () => {
                   <div className="relative h-64 w-full flex items-center justify-center">
                     {dynamicSvg.insufficientData ? (
                       <div className="flex flex-col items-center justify-center gap-2 text-on-surface-variant font-label-code-sm text-label-code-sm p-space-lg text-center">
-                        <span className="material-symbols-outlined text-outline text-[32px]">query_stats</span>
+                        <Icon name="query_stats" className="text-outline text-[32px]" />
                         <span className="text-on-surface font-semibold">Insufficient Telemetry History</span>
                         <span className="text-outline text-xs">Fewer than 2 validated numeric observations recorded for this timeframe.</span>
                       </div>
@@ -910,7 +905,7 @@ export const DashboardPage: React.FC = () => {
         defaultOpen
         actions={
           <div className="relative">
-            <span className="material-symbols-outlined absolute left-space-sm top-1/2 -translate-y-1/2 text-outline text-[16px]">search</span>
+            <Icon name="search" className="absolute left-space-sm top-1/2 -translate-y-1/2 text-outline text-[16px]" />
             <input
               aria-label="Filter facilities"
               className="bg-surface-container font-body-sm text-body-sm text-on-surface pl-8 pr-space-md py-1.5 rounded-lg focus:outline-none focus:bg-surface-container-high w-40 sm:w-64 border border-surface-container-high/50"
@@ -924,7 +919,7 @@ export const DashboardPage: React.FC = () => {
       >
         {isLoading ? (
           <div className="py-8 text-center text-on-surface-variant font-body-sm flex items-center justify-center gap-2">
-            <span className="material-symbols-outlined animate-spin text-primary text-[20px]">progress_activity</span>
+            <Icon name="progress_activity" className="animate-spin text-primary text-[20px]" />
             Loading facilities…
           </div>
         ) : rankedSites.length === 0 ? (
@@ -1074,7 +1069,7 @@ export const DashboardPage: React.FC = () => {
               <div key={rule.id} className="flex flex-col gap-1.5">
                 <div className="flex items-start justify-between gap-space-md">
                   <span className="font-body-md text-body-md text-on-surface flex items-start gap-2 min-w-0">
-                    <span className="material-symbols-outlined text-primary text-[18px] shrink-0">{rule.icon}</span>
+                    <Icon name={rule.icon} className="text-primary text-[18px] shrink-0" />
                     <span className="break-words">{rule.name}</span>
                   </span>
                   <span className="font-body-sm text-body-sm text-on-surface-variant shrink-0 text-right">
@@ -1093,7 +1088,7 @@ export const DashboardPage: React.FC = () => {
       {/* Floating Toast Notification */}
       {toastMsg && (
         <div role="status" className="fixed bottom-6 left-3 right-3 sm:left-auto sm:right-6 z-50 px-4 py-3 rounded-lg shadow-xl bg-surface-container-highest border border-primary/40 text-on-surface flex items-center gap-2 font-body-sm animate-fade-in">
-          <span className="material-symbols-outlined text-primary text-[18px]">info</span>
+          <Icon name="info" className="text-primary text-[18px]" />
           <span className="break-words min-w-0">{toastMsg}</span>
         </div>
       )}

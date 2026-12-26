@@ -1,4 +1,5 @@
 import React from 'react';
+import { Icon } from './ui/Icon';
 
 interface Props {
   children: React.ReactNode;
@@ -48,7 +49,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
       const name = this.props.moduleName || 'This module';
       return (
         <div className="flex flex-col items-center justify-center gap-space-md p-space-2xl rounded-xl bg-surface-container-low border border-error/40 text-center max-w-2xl mx-auto mt-space-2xl">
-          <span className="material-symbols-outlined text-error text-[48px]">report</span>
+          <Icon name="report" className="text-error text-[48px]" />
           <h2 className="font-headline-md text-headline-md text-on-surface font-bold uppercase">
             {name} Error
           </h2>
@@ -61,7 +62,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
               onClick={this.handleRetry}
               className="px-space-md py-2 rounded-lg bg-primary-container text-on-primary-container font-label-code-sm text-label-code-sm font-semibold hover:bg-primary transition-colors flex items-center gap-1"
             >
-              <span className="material-symbols-outlined text-[16px]">refresh</span>
+              <Icon name="refresh" className="text-[16px]" />
               <span>Retry</span>
             </button>
             <button

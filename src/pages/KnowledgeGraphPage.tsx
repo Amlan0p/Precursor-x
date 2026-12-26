@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
+import { Icon } from '../components/ui/Icon';
 
 interface GraphNode {
   id: string;
@@ -455,14 +456,14 @@ export const KnowledgeGraphPage: React.FC = () => {
       {error && (
         <div className="p-4 rounded-xl bg-error-container/30 border border-error/50 flex items-center justify-between gap-3 text-on-surface">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-error text-[20px]">error</span>
+            <Icon name="error" className="text-error text-[20px]" />
             <span className="font-body-md text-body-md text-error">{error}</span>
           </div>
           <button
             onClick={fetchGraph}
             className="px-3 py-1 rounded bg-error text-on-error font-label-code-sm text-label-code-sm flex items-center gap-1 hover:bg-error/90 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[14px]">refresh</span>
+            <Icon name="refresh" className="text-[14px]" />
             <span>Retry</span>
           </button>
         </div>
@@ -471,7 +472,7 @@ export const KnowledgeGraphPage: React.FC = () => {
       {/* Toast */}
       {toastMsg && (
         <div className="fixed bottom-6 right-6 z-50 bg-surface-container-highest border border-primary/40 text-on-surface px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 font-label-code-sm text-label-code-sm">
-          <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
+          <Icon name="verified" className="text-primary text-[18px]" />
           <span>{toastMsg}</span>
         </div>
       )}
@@ -516,7 +517,7 @@ export const KnowledgeGraphPage: React.FC = () => {
               className="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors"
               title="Zoom In"
             >
-              <span className="material-symbols-outlined text-[18px]">zoom_in</span>
+              <Icon name="zoom_in" className="text-[18px]" />
             </button>
             <button
               onClick={handleResetView}
@@ -530,7 +531,7 @@ export const KnowledgeGraphPage: React.FC = () => {
               className="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors"
               title="Zoom Out"
             >
-              <span className="material-symbols-outlined text-[18px]">zoom_out</span>
+              <Icon name="zoom_out" className="text-[18px]" />
             </button>
             <div className="w-[1px] h-4 bg-outline-variant/40 mx-0.5" />
             <button
@@ -538,7 +539,7 @@ export const KnowledgeGraphPage: React.FC = () => {
               className="px-2 py-1 rounded text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors flex items-center gap-1 font-label-code-sm text-label-code-sm"
               title="Reset View (Zoom 100% & Center Pan)"
             >
-              <span className="material-symbols-outlined text-[16px]">restart_alt</span>
+              <Icon name="restart_alt" className="text-[16px]" />
               <span>Reset view</span>
             </button>
           </div>
@@ -552,9 +553,7 @@ export const KnowledgeGraphPage: React.FC = () => {
           {/* Canvas Filter Header */}
           <div className="flex items-center justify-between gap-space-sm flex-wrap">
             <div className="relative w-full sm:w-auto sm:min-w-[240px]">
-              <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[16px]">
-                search
-              </span>
+              <Icon name="search" className="absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[16px]" />
               <input
                 type="text"
                 value={searchFilter}
@@ -848,7 +847,7 @@ export const KnowledgeGraphPage: React.FC = () => {
 
             {/* Panning & Zoom Status Badge */}
             <div className="absolute top-3 right-3 bg-surface-container-highest/80 backdrop-blur px-2.5 py-1 rounded text-[11px] font-mono text-on-surface-variant flex items-center gap-2 pointer-events-none border border-surface-container-high/40">
-              <span className="material-symbols-outlined text-[14px] text-primary">pan_tool</span>
+              <Icon name="pan_tool" className="text-[14px] text-primary" />
               <span>Drag canvas to pan • Scroll to zoom</span>
               {(pan.x !== 0 || pan.y !== 0 || zoomLevel !== 1) && (
                 <span className="text-primary font-semibold">({Math.round(zoomLevel * 100)}% | {pan.x}px, {pan.y}px)</span>
@@ -874,7 +873,7 @@ export const KnowledgeGraphPage: React.FC = () => {
             <div className="p-8 text-center text-outline font-label-code-sm flex flex-col items-center justify-center gap-2 min-h-[300px]">
               {isLoading ? (
                 <>
-                  <span className="material-symbols-outlined animate-spin text-primary text-[28px]">progress_activity</span>
+                  <Icon name="progress_activity" className="animate-spin text-primary text-[28px]" />
                   <span>Loading graph…</span>
                 </>
               ) : (
@@ -1008,9 +1007,7 @@ export const KnowledgeGraphPage: React.FC = () => {
                     className="p-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors flex items-start justify-between gap-2 cursor-pointer border border-surface-container-high/30"
                   >
                     <div className="flex items-start gap-2 min-w-0">
-                      <span className="material-symbols-outlined text-[16px] text-primary shrink-0">
-                        chevron_right
-                      </span>
+                      <Icon name="chevron_right" className="text-[16px] text-primary shrink-0" />
                       <span className="font-body-sm text-body-sm text-on-surface break-words">
                         {target.name}
                       </span>
@@ -1051,9 +1048,7 @@ export const KnowledgeGraphPage: React.FC = () => {
                     : 'bg-surface-container-high hover:bg-surface-bright text-on-surface'
                 }`}
               >
-                <span className="material-symbols-outlined text-[16px]">
-                  {selectedNode.status === 'failed' ? 'build_circle' : 'undo'}
-                </span>
+                <Icon name={selectedNode.status === 'failed' ? 'build_circle' : 'undo'} className="text-[16px]" />
                 <span>
                   {selectedNode.status === 'failed' ? 'Simulate restoring this barrier' : 'Reset to failed state'}
                 </span>

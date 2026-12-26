@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { api, WhatChangedResult } from '../services/api';
 import { ChartXGuideLayer, TooltipCard, TooltipLabel, TooltipRow } from '../components/charts/ChartHoverLayer';
 import { Disclosure } from '../components/ui/Disclosure';
+import { Icon } from '../components/ui/Icon';
 
 export const WhatChangedPage: React.FC = () => {
   const navigate = useNavigate();
@@ -76,7 +77,7 @@ export const WhatChangedPage: React.FC = () => {
       {/* Toast */}
       {toastMsg && (
         <div className="fixed bottom-6 right-6 z-50 bg-surface-container-highest border border-primary/40 text-on-surface px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 font-label-code-sm text-label-code-sm">
-          <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
+          <Icon name="verified" className="text-primary text-[18px]" />
           <span>{toastMsg}</span>
         </div>
       )}
@@ -85,14 +86,14 @@ export const WhatChangedPage: React.FC = () => {
       {error && (
         <div className="p-4 rounded-xl bg-error-container/30 border border-error/50 flex items-center justify-between gap-3 text-on-surface">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-error text-[20px]">error</span>
+            <Icon name="error" className="text-error text-[20px]" />
             <span className="font-body-md text-body-md text-error">{error}</span>
           </div>
           <button
             onClick={() => computeDifferential(baselinePeriod, activePeriod)}
             className="px-3 py-1 rounded bg-error text-on-error font-label-code-sm text-label-code-sm flex items-center gap-1 hover:bg-error/90 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[14px]">refresh</span>
+            <Icon name="refresh" className="text-[14px]" />
             <span>Retry</span>
           </button>
         </div>
@@ -149,9 +150,7 @@ export const WhatChangedPage: React.FC = () => {
               disabled={isComputing}
               className="px-space-md py-1.5 rounded bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center gap-space-xs hover:bg-primary transition-colors shadow-md font-semibold disabled:opacity-60 cursor-pointer"
             >
-              <span className={`material-symbols-outlined text-[18px] ${isComputing ? 'animate-spin' : ''}`}>
-                {isComputing ? 'sync' : 'difference'}
-              </span>
+              <Icon name={isComputing ? 'sync' : 'difference'} className={`text-[18px] ${isComputing ? 'animate-spin' : ''}`} />
               <span>{isComputing ? 'Calculating...' : 'Run Velocity Differential'}</span>
             </button>
           </div>
@@ -162,18 +161,18 @@ export const WhatChangedPage: React.FC = () => {
         <div className="p-12 text-center flex flex-col items-center justify-center gap-3 bg-surface-container-low rounded-xl border border-surface-container-high/40 min-h-[300px]">
           {isComputing ? (
             <>
-              <span className="material-symbols-outlined animate-spin text-primary text-[36px]">progress_activity</span>
+              <Icon name="progress_activity" className="animate-spin text-primary text-[36px]" />
               <span className="font-label-code-sm text-label-code-sm text-outline">Comparing the two periods…</span>
             </>
           ) : error ? (
             <>
-              <span className="material-symbols-outlined text-error text-[36px]">error</span>
+              <Icon name="error" className="text-error text-[36px]" />
               <span className="font-headline-sm text-headline-sm text-error">{error}</span>
               <button
                 onClick={() => computeDifferential(baselinePeriod, activePeriod)}
                 className="mt-2 px-3 py-1 rounded bg-error text-on-error font-label-code-sm text-label-code-sm flex items-center gap-1 cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[14px]">refresh</span>
+                <Icon name="refresh" className="text-[14px]" />
                 <span>Retry</span>
               </button>
             </>
@@ -196,7 +195,7 @@ export const WhatChangedPage: React.FC = () => {
                 <span className="font-label-code-sm text-label-code-sm uppercase tracking-wider text-outline font-semibold">
                   Precursor Acceleration
                 </span>
-                <span className="material-symbols-outlined text-error text-[20px]">speed</span>
+                <Icon name="speed" className="text-error text-[20px]" />
               </div>
               <div className="flex items-baseline gap-space-xs mt-space-md">
                 <span className="font-label-code-lg text-headline-xl text-error font-bold tracking-tight">
@@ -216,7 +215,7 @@ export const WhatChangedPage: React.FC = () => {
                 <span className="font-label-code-sm text-label-code-sm uppercase tracking-wider text-outline font-semibold">
                   Barrier Integrity Drop
                 </span>
-                <span className="material-symbols-outlined text-error text-[20px]">trending_down</span>
+                <Icon name="trending_down" className="text-error text-[20px]" />
               </div>
               <div className="flex items-baseline gap-space-xs mt-space-md">
                 <span className="font-label-code-lg text-headline-xl text-error font-bold tracking-tight">
@@ -236,7 +235,7 @@ export const WhatChangedPage: React.FC = () => {
                 <span className="font-label-code-sm text-label-code-sm uppercase tracking-wider text-outline font-semibold">
                   Emergent Failure Modes
                 </span>
-                <span className="material-symbols-outlined text-error text-[20px]">new_releases</span>
+                <Icon name="new_releases" className="text-error text-[20px]" />
               </div>
               <div className="flex items-baseline gap-space-xs mt-space-md">
                 <span className="font-label-code-lg text-headline-xl text-error font-bold tracking-tight">
@@ -256,7 +255,7 @@ export const WhatChangedPage: React.FC = () => {
                 <span className="font-label-code-sm text-label-code-sm uppercase tracking-wider text-outline font-semibold">
                   High-Energy Spikes
                 </span>
-                <span className="material-symbols-outlined text-secondary text-[20px]">bolt</span>
+                <Icon name="bolt" className="text-secondary text-[20px]" />
               </div>
               <div className="flex items-baseline gap-space-xs mt-space-md">
                 <span className="font-label-code-lg text-headline-xl text-secondary font-bold tracking-tight">
@@ -296,7 +295,7 @@ export const WhatChangedPage: React.FC = () => {
             {/* SVG Velocity Divergence Chart or Empty State */}
             {(!data.divergenceCurve?.baselinePath || !data.divergenceCurve?.activePath) ? (
               <div className="w-full bg-surface-container-lowest p-space-xl rounded-xl flex flex-col items-center justify-center min-h-[180px] border border-surface-container-high/30 text-center gap-2">
-                <span className="material-symbols-outlined text-outline text-[32px]">query_stats</span>
+                <Icon name="query_stats" className="text-outline text-[32px]" />
                 <span className="font-headline-sm text-headline-sm text-on-surface">No Divergence Telemetry Recorded</span>
                 <span className="font-body-sm text-body-sm text-outline">
                   Insufficient precursor observation records for the selected periods.
@@ -470,7 +469,7 @@ export const WhatChangedPage: React.FC = () => {
                           onClick={() => handleDeployCapa(item)}
                           className="px-space-sm py-1 rounded bg-primary-container text-on-primary-container font-label-code-sm text-label-code-sm font-semibold hover:bg-primary transition-colors inline-flex items-center gap-1"
                         >
-                          <span className="material-symbols-outlined text-[14px]">send</span>
+                          <Icon name="send" className="text-[14px]" />
                           <span>Deploy CAPA</span>
                         </button>
                       </td>
@@ -497,7 +496,7 @@ export const WhatChangedPage: React.FC = () => {
                     onClick={() => handleDeployCapa(item)}
                     className="self-start px-space-md py-1.5 rounded bg-primary-container text-on-primary-container font-label-code-sm text-label-code-sm font-semibold hover:bg-primary transition-colors inline-flex items-center gap-1"
                   >
-                    <span className="material-symbols-outlined text-[14px]">send</span>
+                    <Icon name="send" className="text-[14px]" />
                     <span>Deploy CAPA</span>
                   </button>
                 </li>

@@ -6,6 +6,7 @@ import { ChartHoverLayer, TooltipCard, TooltipLabel, TooltipRow } from '../compo
 import { buildMonotoneAreaPath, buildMonotoneCurvePath } from '../components/charts/chartCurves';
 import { SeverityBadge, SeverityTone, toneFromLabel } from '../components/ui/Severity';
 import { Disclosure } from '../components/ui/Disclosure';
+import { Icon } from '../components/ui/Icon';
 
 export const RiskIntelligencePage: React.FC = () => {
   const navigate = useNavigate();
@@ -269,7 +270,7 @@ export const RiskIntelligencePage: React.FC = () => {
       {/* Toast */}
       {actionFeedback && (
         <div className="fixed bottom-6 right-6 z-50 bg-surface-container-highest border border-primary/40 text-on-surface px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 font-label-code-sm text-label-code-sm">
-          <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
+          <Icon name="verified" className="text-primary text-[18px]" />
           <span>{actionFeedback}</span>
         </div>
       )}
@@ -278,14 +279,14 @@ export const RiskIntelligencePage: React.FC = () => {
       {error && (
         <div className="p-4 rounded-xl bg-error-container/30 border border-error/50 flex items-center justify-between gap-3 text-on-surface">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-error text-[20px]">error</span>
+            <Icon name="error" className="text-error text-[20px]" />
             <span className="font-body-md text-body-md text-error">{error}</span>
           </div>
           <button
             onClick={fetchRiskIntelligence}
             className="px-3 py-1 rounded bg-error text-on-error font-label-code-sm text-label-code-sm flex items-center gap-1 hover:bg-error/90 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[14px]">refresh</span>
+            <Icon name="refresh" className="text-[14px]" />
             <span>Retry</span>
           </button>
         </div>
@@ -312,21 +313,21 @@ export const RiskIntelligencePage: React.FC = () => {
               }}
               className="px-space-md py-1.5 rounded bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center gap-space-xs hover:bg-primary transition-colors shadow-sm font-semibold"
             >
-              <span className="material-symbols-outlined text-[18px]">filter_alt</span>
+              <Icon name="filter_alt" className="text-[18px]" />
               <span>Apply Filters</span>
             </button>
             <button
               onClick={handleResetFilters}
               className="px-space-md py-1.5 rounded bg-surface-container-high text-on-surface hover:bg-surface-bright font-headline-sm text-headline-sm flex items-center gap-space-xs transition-colors border border-surface-container-high/40"
             >
-              <span className="material-symbols-outlined text-[18px]">restart_alt</span>
+              <Icon name="restart_alt" className="text-[18px]" />
               <span>Reset Filters</span>
             </button>
             <button
               onClick={handleExportHeatmap}
               className="px-space-md py-1.5 rounded bg-surface-container-high text-primary hover:bg-surface-bright font-headline-sm text-headline-sm flex items-center gap-space-xs transition-colors border border-surface-container-high/40"
             >
-              <span className="material-symbols-outlined text-[18px]">grid_on</span>
+              <Icon name="grid_on" className="text-[18px]" />
               <span>Export Heatmap</span>
             </button>
           </div>
@@ -371,7 +372,7 @@ export const RiskIntelligencePage: React.FC = () => {
         <div className="bg-surface-container-low p-space-md rounded-xl shadow-md flex flex-wrap items-center gap-space-sm border border-surface-container-high/40">
           {/* Date Range Filter */}
           <div className="flex items-center gap-space-xs bg-surface-container px-space-sm py-1 rounded border border-surface-container-high/40">
-            <span className="material-symbols-outlined text-outline text-[16px]">calendar_today</span>
+            <Icon name="calendar_today" className="text-outline text-[16px]" />
             <span className="font-label-code-sm text-label-code-sm text-outline uppercase font-semibold">Range:</span>
             <select
               aria-label="Date Range"
@@ -388,7 +389,7 @@ export const RiskIntelligencePage: React.FC = () => {
 
           {/* Site Filter */}
           <div className="flex items-center gap-space-xs bg-surface-container px-space-sm py-1 rounded border border-surface-container-high/40">
-            <span className="material-symbols-outlined text-outline text-[16px]">factory</span>
+            <Icon name="factory" className="text-outline text-[16px]" />
             <span className="font-label-code-sm text-label-code-sm text-outline uppercase font-semibold">Site:</span>
             <select
               aria-label="Site"
@@ -409,7 +410,7 @@ export const RiskIntelligencePage: React.FC = () => {
 
           {/* Activity Filter */}
           <div className="flex items-center gap-space-xs bg-surface-container px-space-sm py-1 rounded border border-surface-container-high/40">
-            <span className="material-symbols-outlined text-outline text-[16px]">engineering</span>
+            <Icon name="engineering" className="text-outline text-[16px]" />
             <span className="font-label-code-sm text-label-code-sm text-outline uppercase font-semibold">Activity:</span>
             <select
               aria-label="Activity"
@@ -428,7 +429,7 @@ export const RiskIntelligencePage: React.FC = () => {
 
           {/* LSR Filter */}
           <div className="flex items-center gap-space-xs bg-surface-container px-space-sm py-1 rounded border border-surface-container-high/40">
-            <span className="material-symbols-outlined text-outline text-[16px]">verified_user</span>
+            <Icon name="verified_user" className="text-outline text-[16px]" />
             <span className="font-label-code-sm text-label-code-sm text-outline uppercase font-semibold">LSR:</span>
             <select
               aria-label="Life Saving Rule"
@@ -480,9 +481,7 @@ export const RiskIntelligencePage: React.FC = () => {
 
           <div className="flex items-center gap-space-sm flex-wrap">
             <div className="relative">
-              <span className="material-symbols-outlined absolute left-2.5 top-2 text-outline text-[18px]">
-                search
-              </span>
+              <Icon name="search" className="absolute left-2.5 top-2 text-outline text-[18px]" />
               <input
                 aria-label="Filter facilities"
                 className="bg-surface-container pl-9 pr-space-md py-1.5 rounded text-on-surface font-label-code-sm text-label-code-sm placeholder-outline focus:outline-none focus:ring-1 focus:ring-primary border border-surface-container-high/50"
@@ -496,7 +495,7 @@ export const RiskIntelligencePage: React.FC = () => {
               onClick={handleExportFacilityCsv}
               className="px-space-sm py-1.5 rounded bg-surface-container text-on-surface hover:bg-surface-bright font-label-code-sm text-label-code-sm flex items-center gap-1 border border-surface-container-high/40"
             >
-              <span className="material-symbols-outlined text-[16px]">download</span> Export CSV
+              <Icon name="download" className="text-[16px]" /> Export CSV
             </button>
           </div>
         </div>
@@ -521,7 +520,7 @@ export const RiskIntelligencePage: React.FC = () => {
               {filteredFacilities.length === 0 ? (
                 <tr>
                   <td colSpan={9} className="py-12 text-center text-outline font-label-code-sm">
-                    <span className="material-symbols-outlined text-[36px] text-outline/50 block mb-2">filter_alt_off</span>
+                    <Icon name="filter_alt_off" className="text-[36px] text-outline/50 block mb-2" />
                     No facilities match the active filter criteria. Try relaxing Activity, LSR, or Site filters.
                   </td>
                 </tr>
@@ -596,13 +595,11 @@ export const RiskIntelligencePage: React.FC = () => {
                               : 'text-outline'
                           }`}
                         >
-                          <span className="material-symbols-outlined text-[16px]">
-                            {site.trendDirection === 'up'
+                          <Icon name={site.trendDirection === 'up'
                               ? 'trending_up'
                               : site.trendDirection === 'down'
                               ? 'trending_down'
-                              : 'horizontal_rule'}
-                          </span>{' '}
+                              : 'horizontal_rule'} className="text-[16px]" />{' '}
                           {site.trend30d}
                         </span>
                       </td>
@@ -678,7 +675,7 @@ export const RiskIntelligencePage: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-space-xs">
               <div className="flex items-center gap-space-xs">
-                <span className="material-symbols-outlined text-primary text-[20px]">account_tree</span>
+                <Icon name="account_tree" className="text-primary text-[20px]" />
                 <h2 className="font-headline-md text-headline-md text-on-surface font-bold">
                   Precursor Causal Factors Breakdown
                 </h2>
@@ -725,7 +722,7 @@ export const RiskIntelligencePage: React.FC = () => {
               className="text-primary hover:underline flex items-center gap-1 font-semibold"
             >
               <span>See how causes connect</span>
-              <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+              <Icon name="arrow_forward" className="text-[14px]" />
             </button>
           </div>
         </div>
@@ -735,7 +732,7 @@ export const RiskIntelligencePage: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-space-sm">
               <div className="flex items-center gap-space-xs">
-                <span className="material-symbols-outlined text-primary text-[20px]">analytics</span>
+                <Icon name="analytics" className="text-primary text-[20px]" />
                 <h2 className="font-headline-md text-headline-md text-on-surface font-bold">
                   Precursor Telemetry Density
                 </h2>
@@ -841,7 +838,7 @@ export const RiskIntelligencePage: React.FC = () => {
                 })()
               ) : (
                 <div className="h-32 flex flex-col items-center justify-center text-outline font-label-code-sm">
-                  <span className="material-symbols-outlined text-[24px] mb-1 text-outline">show_chart</span>
+                  <Icon name="show_chart" className="text-[24px] mb-1 text-outline" />
                   No Risk Telemetry Available
                 </div>
               )}
@@ -888,7 +885,7 @@ export const RiskIntelligencePage: React.FC = () => {
           <div className="flex items-start justify-between mb-space-md">
             <div>
               <div className="flex items-center gap-space-xs">
-                <span className="material-symbols-outlined text-primary text-[20px]">bubble_chart</span>
+                <Icon name="bubble_chart" className="text-primary text-[20px]" />
                 <h2 className="font-headline-md text-headline-md text-on-surface font-bold">
                   SIF Precursor Density Matrix
                 </h2>
@@ -913,7 +910,7 @@ export const RiskIntelligencePage: React.FC = () => {
                     title="Clear cell filter"
                     className="p-1 rounded bg-surface-container hover:bg-surface-bright text-outline hover:text-on-surface"
                   >
-                    <span className="material-symbols-outlined text-[16px]">close</span>
+                    <Icon name="close" className="text-[16px]" />
                   </button>
                 </div>
               ) : (
@@ -1016,7 +1013,7 @@ export const RiskIntelligencePage: React.FC = () => {
             </div>
             {selectedMatrixCell ? (
               <span className="font-label-code-sm text-label-code-sm text-error font-semibold flex items-center gap-1">
-                <span className="material-symbols-outlined text-[16px]">filter_list</span>
+                <Icon name="filter_list" className="text-[16px]" />
                 <span>Active Cell: [C{selectedMatrixCell.consequence} × F{selectedMatrixCell.frequency}]</span>
               </span>
             ) : (
@@ -1034,7 +1031,7 @@ export const RiskIntelligencePage: React.FC = () => {
           <div className="flex flex-col flex-1 min-h-0">
             <div className="flex items-center justify-between mb-space-xs">
               <div className="flex items-center gap-space-xs">
-                <span className="material-symbols-outlined text-primary text-[20px]">data_usage</span>
+                <Icon name="data_usage" className="text-primary text-[20px]" />
                 <h2 className="font-headline-md text-headline-md text-on-surface font-bold">
                   Precursor Density by Asset
                 </h2>
@@ -1054,7 +1051,7 @@ export const RiskIntelligencePage: React.FC = () => {
             <div className="flex-1 min-h-0 overflow-y-auto pr-space-xs space-y-space-md [scrollbar-width:thin]">
               {filteredFacilities.length === 0 ? (
                 <div className="p-6 rounded-lg bg-surface-container text-center text-on-surface-variant font-label-code-sm border border-dashed border-outline-variant/50">
-                  <span className="material-symbols-outlined text-[28px] text-outline block mb-1">domain_disabled</span>
+                  <Icon name="domain_disabled" className="text-[28px] text-outline block mb-1" />
                   No facilities match the combined filter criteria.
                 </div>
               ) : (
