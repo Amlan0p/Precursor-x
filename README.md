@@ -1,105 +1,211 @@
-# PRECURSOR-X — Safety Intelligence Platform
+<div align="center">
 
-> **Seeded demo data.** The frontend talks to the FastAPI backend (`/api/v1`), which stores data in PostgreSQL and uses Groq for report analysis. See `backend/README.md` for setup and `UX_CHANGES.md` for the latest interface changes.
+# PRECURSOR-X
 
+**AI-Powered Safety Intelligence Platform for Serious Injury & Fatality (SIF) Precursor Detection**
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-precursor--x--front--end.onrender.com-0891B2?style=for-the-badge&logo=render&logoColor=white)](https://precursor-x-front-end.onrender.com)
+[![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org)
+[![Groq](https://img.shields.io/badge/Groq_LLM-F55036?style=for-the-badge&logo=openai&logoColor=white)](https://groq.com)
+
+[Live Platform](https://precursor-x-front-end.onrender.com) · [Platform Views](#-product-screenshots) · [Features](#-key-features) · [Architecture](#-architecture) · [API](#-api-overview) · [Local Setup](#-local-setup)
+
+<br />
+
+<img src="docs/screenshots/hero.png" alt="PRECURSOR-X Safety Intelligence Platform Hero" width="100%" />
+
+</div>
 
 ---
-
-
-<p align="center">
-  <a href="https://precursor-x-front-end.onrender.com">
-    <img src="https://img.shields.io/badge/LIVE_DEMO-Visit_PRECURSOR--X-38bdf8?style=for-the-badge&logo=render&logoColor=white" alt="Live Demo">
-  </a>
-</p>
-
-
----
-
 
 ## Overview
 
-PRECURSOR-X transforms unstructured incident reports, near-misses, and barrier telemetry into actionable precursor intelligence to prevent Serious Injuries and Fatalities (SIF).
+**PRECURSOR-X** is a full-stack industrial safety intelligence platform inspired by **CCPS Process Safety** and **IOGP Life-Saving Rules**. It converts unstructured incident reports, near-misses, and operational barrier telemetry into structured **SIF (Serious Injury & Fatality)** precursor diagnostics, relational ontology graphs, risk heatmaps, and auditable **CAPA** (Corrective and Preventive Action) workflows.
 
-The platform implements 9 specialized operational workspaces derived from Google Stitch UI/UX specifications:
-
-1. **/dashboard** — Executive Risk Command with live pulse telemetry, facility filtering (14 global assets), trajectory curves, and real JSON dossier export.
-2. **/report-analyzer** — Interactive NLP Diagnostics extracting precursors, hazards, barrier breaches, mitigating controls (SWA), and an interactive Bowtie Model SVG.
-3. **/risk-intelligence** — Multi-dimensional risk vector console featuring a dynamic 5×5 Consequence Severity vs Probability Frequency Matrix, asset benchmark ratios, and facility leading indicator tables.
-4. **/safety-dna** — Precursor Pattern Discovery with genomic clustering (DBSCAN), causal-chain topological pathways, and phenotype failure mode inspection.
-5. **/safety-memory** — Institutional Corpus Search across 142,890 historical records with three distinct search modes:
-   - **Semantic**: Multi-field weighted matching (precursors, narrative, title, LSR, facility) with dynamic similarity scoring.
-   - **Keyword**: Exact and partial term frequency filtering.
-   - **Fingerprint**: Precursor and failure-vector Jaccard similarity.
-6. **/knowledge-graph** — Relational Safety Ontology featuring Force-Directed, Causal Chain, and Barrier Tree layouts, node search, and a live Barrier Restoration Simulation propagating risk adjustments across connected nodes.
-7. **/what-changed** — Precursor Velocity Shift Monitor providing 2-interval differential comparisons (e.g. 7D vs 30D baseline, 24h emergency windows), divergence SVG charts, and direct CAPA dispatch.
-8. **/interventions** — Preventive Action Dispatch & CAPA Tracker lifecycle status transitions (Proposed → Approved → In Progress → Completed), quick verification, and new CAPA authoring.
-9. **/human-review** — Specialist Sign-Off & AI Governance queue supporting certified approval, calibration adjustments, and board escalation workflows.
+> [!NOTE]
+> The hosted demo uses a free-tier Render instance — the first load may take **30–60 seconds** while the service wakes up. All seeded facility, incident, and telemetry records are **synthetic demonstration data**.
 
 ---
 
-## Architecture & Data Flow
+## Key Features
 
-```
-React view layer (Tailwind CSS)
-   ↓
-Service layer (`src/services/api.ts`, `httpClient.ts`)
-   ↓
-FastAPI backend (`backend/app`) → PostgreSQL, Groq
-```
-
-- **Frontend**: React 19 + TypeScript + Vite + Tailwind CSS v4 + React Router v7
+- **Executive Safety Dashboard (`/dashboard`)** — Live KPI summary, 16-week precursor velocity curve, facility risk rankings across **23 seeded facilities**, recent events feed, Life-Saving Rules (LSR) compliance bars, priority actions, and one-click JSON dossier export.
+- **AI Report Analyzer (`/report-analyzer`)** — Submits unstructured field narratives to FastAPI → **Groq LLM** (JSON mode, grounded with real DB rules, patterns, and barriers). Responses are validated with **Pydantic**, persisted as `SafetyReport` records, automatically queued for human review on `CRITICAL`/`HIGH` findings, and visualized with annotated tokens and an interactive **Bowtie Barrier Model** SVG.
+- **Risk Intelligence Matrix (`/risk-intelligence`)** — Dynamic **5×5 consequence/frequency matrix**, causal-factor breakdown, filtered facility registry, and CSV exports (`sif_risk_heatmap_5x5_*.csv`, `facility_telemetry_*.csv`).
+- **Safety DNA (`/safety-dna`)** — Tracks recurring `PrecursorPattern` and `PrecursorObservation` records with 30-day vs. prior-30-day trends, MTBO (Mean Time Between Observations), causal-chain triads, barrier-decay radar, and JSON export.
+- **Safety Memory (`/safety-memory`)** — Searchable institutional incident archive with facility, severity, and LSR filters plus SQL token matching and keyword-overlap scoring.
+- **Relational Knowledge Graph (`/knowledge-graph`)** — Interactive SVG ontology explorer over PostgreSQL nodes & edges with `force`, `causal`, and `barrier` layouts, server-side degree & Brandes betweenness centrality, and **persistent Barrier Simulation** that recalculates downstream SIF risk.
+- **Temporal Drift Analysis (`/what-changed`)** — Compares baseline (`30d_prev`, `90d_prev`, `q2_2024`) vs. active (`today`, `7d_curr`, `14d_curr`) windows from event and observation telemetry.
+- **CAPA Interventions (`/interventions`)** — Create, track, and update Corrective & Preventive Actions directly from precursors, with CSV register export.
+- **Human-in-the-Loop Review (`/human-review`)** — Triage queue where authenticated safety specialists inspect AI-flagged reports and record certified decisions to an `audit_trail` ledger.
+- **Hardened Cookie Authentication** — Argon2id password hashing (with bcrypt/PBKDF2 verify fallback), HS256 JWT stored exclusively in `HttpOnly` cookies (never `localStorage`), CSRF `OriginGuardMiddleware`, and same-origin Express streaming proxy.
 
 ---
 
-## Production architecture
+## Product Screenshots
 
-```
-Browser -> same-origin Node/Express web service (server/) -> FastAPI -> PostgreSQL
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/operational-process.png" alt="PRECURSOR-X Operational Process" />
+      <p align="center"><strong>Closed-Loop Operational Process</strong> — Observe → Extract → Connect → Intelligence → Intervene</p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/enterprise-modules.png" alt="PRECURSOR-X Enterprise Modules" />
+      <p align="center"><strong>Enterprise Modules</strong> — Knowledge Graph, Risk Intelligence & CAPA Dispatch</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <img src="docs/screenshots/human-governance.png" alt="PRECURSOR-X Human Oversight & Governance" />
+      <p align="center"><strong>Human Oversight & Governance</strong> — Specialist audit dock requiring human certification before committing to the safety ledger</p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser["Browser<br/>React 19 + Vite + Tailwind v4"] -->|"Same-origin HTTP<br/>HttpOnly Cookie"| Proxy["Node / Express 5 Proxy<br/>server/proxy.js"]
+    Proxy -->|"/api/* stream"| API["FastAPI Backend<br/>OriginGuard + JWT Auth"]
+    API --> DB[("PostgreSQL (Neon)<br/>SQLAlchemy + Alembic")]
+    API -->|"Server-side only<br/>JSON Mode"| Groq["Groq Cloud API<br/>openai/gpt-oss-120b"]
 ```
 
-The browser only calls its own origin's `/api/v1/...`. `server/index.js` serves the compiled Vite app from `dist/`
-(with React Router fallback) and forwards `/api/*` to FastAPI, preserving methods, query strings, bodies, the `Cookie`
-request header and every `Set-Cookie` response header. It returns JSON 502/504 when the backend is down or slow (never
-the SPA HTML for an API call), blocks cross-origin state-changing requests, and never logs cookies, bodies or queries.
+Using a same-origin **Express 5** server in front of **FastAPI** avoids cross-site cookie pitfalls, keeps `GROQ_API_KEY` completely server-side, and ships the compiled SPA cleanly on Render.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 19, TypeScript 7, Vite 8, Tailwind CSS v4, React Router v7, `lucide-react`, `motion` |
+| **Web Host & Proxy** | Node.js 22, Express 5, native streaming HTTP/HTTPS proxy (`server/proxy.js`) |
+| **Backend API** | Python, FastAPI, Uvicorn, Pydantic v2, `pydantic-settings`, `httpx` |
+| **Database** | PostgreSQL (Neon), SQLAlchemy 2, `psycopg[binary]` v3, Alembic (5 migrations) |
+| **AI Inference** | Groq Chat Completions API (`openai/gpt-oss-120b`, structured JSON mode) |
+| **Auth & Security** | Argon2id (`argon2-cffi`), custom HS256 JWT in `HttpOnly` cookies, `OriginGuardMiddleware` |
+| **Testing** | `pytest` (77 backend tests), `node --test` (19 proxy/server tests), `tsc --noEmit` |
+| **Deployment** | Render Blueprint (`render.yaml`) + external Neon PostgreSQL |
+
+---
+
+## API Overview
+
+All operational routes are mounted under `/api/v1` and protected by cookie/Bearer JWT authentication.
+
+| Group | Endpoints |
+| :--- | :--- |
+| **Public & Health** | `GET /health` · `GET /api/v1/health` · `GET /api/v1/public/knowledge-graph/summary` |
+| **Authentication** | `POST /auth/register` · `POST /auth/login` · `POST /auth/logout` · `GET /auth/me` |
+| **Dashboard & Facilities** | `GET /dashboard/{summary,telemetry,facilities,events,rules,priority-actions}` · `GET /facilities` |
+| **AI Report Analyzer** | `POST /reports/analyze` · `POST /reports/governance` |
+| **Risk & Memory** | `GET /risk-intelligence/{telemetry,matrix,facilities}` · `GET /safety-dna/{patterns,causal-chain,metrics}` · `GET /safety-memory/search` |
+| **Ontology & Drift** | `GET /knowledge-graph` · `POST /knowledge-graph/barrier-simulation` · `GET /what-changed` |
+| **CAPA & Reviews** | `GET/POST/PATCH /interventions` · `POST /interventions/from-precursor` · `GET /reviews` · `POST /reviews/{id}/decision` |
+
+> OpenAPI docs (`/docs`, `/redoc`) are available in development and automatically disabled when `APP_ENV=production`.
+
+---
+
+## Local Setup
+
+### 1. Backend (FastAPI + PostgreSQL)
 
 ```bash
-npm ci && npm run build        # build the SPA
-BACKEND_URL=http://127.0.0.1:8000 npm start   # serve it and proxy /api/*
-npm run test:server            # proxy + Express tests (Express tests need npm install first)
-npm run check:config           # render.yaml / package.json / server consistency
-npm run check:lock             # package.json and package-lock.json agree
+git clone https://github.com/Amlan0p/Precursor-x.git
+cd Precursor-x/backend
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Configure required environment variables
+export DATABASE_URL="postgresql://user:pass@localhost:5432/precursorx"
+export GROQ_API_KEY="your_groq_api_key"
+export APP_ENV="development"
+
+alembic upgrade head
+python -m app.db.seed
+uvicorn app.main:app --reload --port 8000
 ```
 
-## Render configuration and migration
+> In `development`, `seed.py` creates a local operator account (`operator.dev@precursorx.internal` / `PrecursorX#Dev2026!`) when the `users` table is empty. In `production`, no default account is seeded unless `INITIAL_OPERATOR_EMAIL` and `INITIAL_OPERATOR_PASSWORD` are explicitly set.
 
-`render.yaml` now describes the frontend as a **Node web service** (`runtime: node`, `npm start`). Editing the Blueprint
-does **not** convert an existing service: if `precursor-x-frontend` currently exists as a **Static Site**, do this once:
-
-1. On a machine with network access run `npm install` and commit the updated `package-lock.json`
-   (it must contain `express`; `npm run check:lock` verifies this). The Render build uses `npm ci`, which fails otherwise.
-2. In the Render dashboard, delete the old `precursor-x-frontend` **Static Site** (or keep it and give the new service a
-   different `name` in `render.yaml`). A service's type cannot be changed in place.
-3. Sync the Blueprint (or create the service from it). Keep the existing backend service and the single `precursor-x-db`
-   database; do not create another database.
-4. Frontend service environment: set `BACKEND_URL` to the backend's public URL, origin only
-   (e.g. `https://precursor-x-backend.onrender.com`). Make sure `VITE_API_BASE_URL` is **not** set (delete it if an
-   earlier deployment set it; Blueprint syncs do not remove variables that were dropped from the file).
-5. Backend service environment: set `CORS_ORIGINS` to the frontend's actual public URL (e.g.
-   `https://precursor-x-frontend.onrender.com`) and delete any old `AUTH_COOKIE_SAMESITE=none` override so the cookie
-   uses the new `SameSite=Lax` default. Keep `GROQ_API_KEY` and `GROQ_MODEL=openai/gpt-oss-120b`.
-6. After deploy, `GET https://<frontend>/api/v1/health` must return the backend's JSON health response, and
-   `GET https://<frontend>/healthz` the frontend's own `{"status":"ok"}`. Sign in, reload the page (you must stay signed
-   in), then sign out.
-
-## Development & Verification
+### 2. Frontend (Vite Dev or Production Proxy)
 
 ```bash
-# Start development server
+cd Precursor-x
+npm ci --include=dev
+
+# Development server (http://localhost:3000)
 npm run dev
 
-# Validate TypeScript type safety and linting
-npm run lint
-
-# Build production bundle
+# Production build + same-origin Express proxy
 npm run build
+BACKEND_URL=http://127.0.0.1:8000 npm start
 ```
+
+### 3. Tests & Checks
+
+```bash
+cd backend && pytest -v
+cd .. && npm run lint && npm run test:server
+```
+
+---
+
+## Environment Variables
+
+| Variable | Service | Purpose |
+| :--- | :--- | :--- |
+| `DATABASE_URL` | Backend | PostgreSQL connection string (auto-adapted for `psycopg` v3) |
+| `GROQ_API_KEY` | Backend | Groq Cloud API key (returns `503` on `/reports/analyze` if unset; no fake fallback) |
+| `GROQ_MODEL` | Backend | Default: `openai/gpt-oss-120b` |
+| `AUTH_SECRET_KEY` | Backend | JWT signing key (required ≥ 32 chars in production) |
+| `CORS_ORIGINS` | Backend | Explicit `https://` origin allowlist in production |
+| `APP_ENV` | Backend | `development` or `production` |
+| `BACKEND_URL` | Frontend Proxy | Origin URL of FastAPI backend for `/api/*` forwarding |
+
+---
+
+## Project Structure
+
+```text
+Precursor-x/
+├── render.yaml                  # Render Blueprint (frontend proxy + FastAPI API)
+├── server/                      # Express 5 static host & streaming /api/* proxy + tests
+├── src/
+│   ├── auth/                    # AuthProvider, AuthModal, ProtectedRoute
+│   ├── components/              # Charts, landing visuals, canvases, shared UI
+│   ├── layouts/AppShell.tsx     # Authenticated workspace shell
+│   ├── pages/                   # LandingPage + 9 operational workspaces
+│   └── services/                # Typed API client & AI service wrapper
+└── backend/
+    ├── alembic/versions/        # Schema migrations (001–005)
+    ├── app/ai/                  # Groq client & Pydantic-validated report analyzer
+    ├── app/api/routes/          # 13 FastAPI route modules
+    ├── app/core/                # Settings, Argon2/JWT security, OriginGuardMiddleware
+    ├── app/data/                # Synthetic seed data (23 facilities, 9 patterns, 480 obs)
+    ├── app/models/entities.py   # 14 SQLAlchemy ORM tables
+    ├── app/services/            # Graph centrality, risk, memory, interventions, reviews
+    └── tests/                   # 77 pytest tests
+```
+
+---
+
+## Author
+
+Built by **Amlan Kar** — B.Tech CSE Student, Narula Institute of Technology
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-amlan0p.github.io-6D28D9?style=flat-square&logo=googlechrome&logoColor=white)](https://amlan0p.github.io/Portfolio/)
+[![GitHub](https://img.shields.io/badge/GitHub-Amlan0p-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Amlan0p)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Amlan_Kar-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/amlan-kar-961b7b43b)
+[![Email](https://img.shields.io/badge/Email-amlankar00%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:amlankar00@gmail.com)
